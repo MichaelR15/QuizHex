@@ -11,7 +11,7 @@ function party(host,r){
  const kids=[...host.children],roster=kids.find(n=>n.querySelector('.qh36-members')),ballot=kids.find(n=>n.classList.contains('qh51-ballot'));
  if(!roster||!ballot)return;
  roster.prepend(box('div','q602-party-meta',el('span','',r.players.length+' '+T('players','Spieler')),el('span','',r.visibility==='public'?T('Public room','Öffentlicher Raum'):T('Private room','Privater Raum'))));
- const left=box('aside','q602-party-roster',roster),right=box('section','q602-party-main',...kids.filter(n=>n!==roster));host.replaceChildren(left,right);host.classList.add('q602-party-layout');
+ const left=box('aside','q602-party-roster',roster),right=box('section','q602-party-main',...kids.filter(n=>n!==roster));host.replaceChildren(right,left);host.classList.add('q602-party-layout');
 }
 function head(r,family,phase=r.phase){
  const name=family==='conquest'?'Hex Conquest':family==='interactive'?'Interactive Arena':family==='classic'?'Classic':'QuizHex Arcade';

@@ -88,3 +88,15 @@ body.q60-active #q17Dialog:has(.q34-wrap[data-q605-phase=lobby]){width:min(1240p
 .q602-match-primary .q38-map{max-width:100%;height:auto}
 .q602-match-side .qh36a-scoreboard,.q602-match-side .q38-players{max-height:min(65dvh,560px);overflow-y:auto;overscroll-behavior:contain}
 @media(max-width:680px){.q602-match-side .qh36a-scoreboard,.q602-match-side .q38-players{max-height:220px}.q602-match-primary{min-width:0}.q602-match-layout .q602-match-head{padding:10px 12px}.q602-match-primary .q605-winner-details{padding:10px}}
+
+/* V60.17 — voting-first mobile lobby and compact room directory. */
+.q602-party-roster{grid-column:1;grid-row:1}
+.q602-party-main{grid-column:2;grid-row:1}
+#qh36Hub .q617-stage{font-size:11px;font-weight:750;letter-spacing:.09em;color:var(--muted)}
+#qh36Hub .q617-party-settings{border-top:1px solid var(--line);padding-top:8px}
+#qh36Hub .q617-party-settings summary{min-height:44px;align-content:center;cursor:pointer;font-weight:650}
+#qh36Hub .q617-party-settings[open] .qh36-actions{padding-top:8px}
+#qh36Hub .qh36-room button,#qh36Hub .qh36-actions button{min-height:44px}
+#qh36Hub .q617-room-count{font-variant-numeric:tabular-nums;color:var(--muted)}
+#qh36Hub .qh51-options button[aria-pressed=true]{background:color-mix(in srgb,var(--green) 18%,var(--white));color:var(--ink)}
+@media(max-width:680px){.q602-party-main{grid-column:1;grid-row:1}.q602-party-roster{grid-column:1;grid-row:2}body.q60-active #qh36Hub .qh36-tabs button{min-width:0;flex:1 1 40%}.q602-party-main .qh51-options button{min-height:60px}}
