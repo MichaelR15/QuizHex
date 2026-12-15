@@ -170,3 +170,22 @@ body.q60-native #landing>.qc-home-nav,body.q60-active main:has(#landing.hidden) 
 #q601 .ws-theme span{height:50px}
 @media(max-width:1000px){#q60 .account>button{font-size:12px}}
 @media(max-width:680px){#q60 .player .actions{grid-template-columns:repeat(2,minmax(0,1fr))}#q60 .account>button.q609-options{min-height:44px}#q60 .player .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#q60 .player .metric[data-metric=rank]{grid-column:1/-1}#q60 .player .metric[data-metric=rank]:has(.q52-shield){grid-template-columns:44px minmax(0,1fr)}}
+
+/* V60.12 — catalogue discovery, accessible feedback and restrained page actions. */
+#q60 .q612-library-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#q60 .q612-library-tools>button{min-width:0}
+#q60 .q612-filter{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:10px}
+#q60 .q612-library-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#q60 .q612-library-meta button{font-size:13px}
+#q60 .q612-count{font-variant-numeric:tabular-nums}
+#q60 .q612-pagination{display:flex;justify-content:center}
+#q60 .q612-pagination button{min-width:min(240px,100%)}
+#q60 .q612-pagination button[hidden],#q60 .q612-library-meta button[hidden]{display:none!important}
+#q60-library-grid>.empty{grid-column:1/-1}
+#q60 .pack-art .favorite[aria-pressed=true]{background:var(--q22-spark);color:#29231a;border-color:transparent}
+#q60 .q612-join-error{color:#fff!important;font-weight:650;font-size:13px;line-height:1.4}
+#q60 .q612-join-error:empty{display:none}
+#q60 .join input[aria-invalid=true]{outline:2px solid var(--q22-spark);outline-offset:2px}
+#q60 .hero summary{min-height:40px;display:flex;align-items:center;justify-content:space-between}
+@media(max-width:800px){#q60 .q612-filter{grid-template-columns:repeat(2,minmax(0,1fr))}#q60 .q612-filter input{grid-column:1/-1}#q60 .q612-library-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:370px){#q60 .q612-filter{grid-template-columns:minmax(0,1fr)}}
