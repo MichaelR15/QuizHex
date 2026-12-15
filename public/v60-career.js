@@ -50,8 +50,8 @@ function enhance(){
  p.dataset.q603='1';const identity=q('.identity',p);const rank=q('#landing [data-metric=rank]');const sh=q('.q52-shield',rank);const rankTile=q('.metric[data-metric=rank]',p);if(rankTile&&sh&&!q('.q52-shield',rankTile))rankTile.prepend(sh.cloneNode(true));else if(!rankTile&&identity&&sh&&!q('.q52-shield',identity))identity.append(sh.cloneNode(true));
  const caption=q('.q50-xp-caption',q('#landing')),legacyProgress=q('.q50-meter',q('#landing'));const xp=meter(legacyProgress?.value||0,legacyProgress?.max||200,T('Career level progress','Karriere-Stufenfortschritt'));xp.classList.add('q603-profile-xp');xp.hidden=!cloudProfile||!caption?.textContent;p.insertBefore(xp,p.lastElementChild)
  const actions=q('.actions',p);if(actions){actions.append(direct(T('Edit profile','Profil bearbeiten'),()=>account('edit'),'user'),direct(T('Match history','Spielverlauf'),()=>account('history'),'clock'))}
- const section=box('section','section q603-profile-tools',el('h2','',T('Practice & personal progress','Training & persönlicher Fortschritt')),box('div','cards',panel(T('Insights','Leistungsanalyse'),direct(T('Performance insights','Leistungsanalyse'),()=>q17Insights(),'chart')),panel(T('Saved questions','Gespeicherte Fragen'),direct(T('Bookmarks','Lesezeichen'),()=>q17Flashcards('bookmarks'),'star'),direct(T('Practice mistakes','Fehler üben'),()=>q17Mistakes(),'clock')),panel(T('Friends & collections','Freunde & Sammlungen'),direct(T('Friends','Freunde'),()=>q18Friends(),'users'),direct(T('My collections','Meine Sammlungen'),()=>QuizHexStudioV42.collections(),'layers'))));
- view.append(section)
+ // Learning, friends and collections are reachable from their dedicated destinations.
+
  }
  // Friends & requests already has its own Social card; avoid duplicating the action.
  if(q('#q60-nav [data-route=home][aria-current=page]')&&!q('.q603-home-tools',view)){const r=box('div','q603-home-tools',direct(T('Solo practice','Einzeltraining'),()=>q17Config(),'target'),direct(T('Public games','Öffentliche Spiele'),()=>QuizHexHub.open('play'),'users'),direct(T('What’s new','Was ist neu'),()=>q30Open(true),'star'));view.append(r)}
