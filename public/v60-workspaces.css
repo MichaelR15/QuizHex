@@ -11,15 +11,15 @@
 #q601 .ws-panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);display:grid;gap:12px;min-width:0}
 #q601 .ws-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 #q601 .ws-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-#q601 .ws-hero{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-radius:18px;background:linear-gradient(120deg,#35216c,#794aca);padding:20px;color:white;box-shadow:0 3px 0 #2a184f60}
-#q601 .ws-hero h2{color:#fff}#q601 .ws-hero p{color:#fff}#q601 .ws-wallet{color:#ffdc7a;font-size:26px;font-weight:900;display:flex;align-items:center;gap:8px}
+#q601 .ws-hero{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-radius:18px;background:linear-gradient(120deg,var(--q22-stage-a),var(--q22-stage-b));padding:20px;color:white;box-shadow:0 3px 0 color-mix(in srgb,var(--q22-edge) 40%,transparent)}
+#q601 .ws-hero h2{color:#fff}#q601 .ws-hero p{color:#fff}#q601 .ws-wallet{color:var(--q22-spark);font-size:26px;font-weight:900;display:flex;align-items:center;gap:8px}
 #q601 .q601-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 #q601 .q601-item{display:flex;flex-direction:column;gap:9px;align-items:stretch;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:13px;min-width:0;box-shadow:var(--shadow)}
 #q601 .q601-item h3{overflow-wrap:anywhere}
 #q601 .q601-item .q601-art{display:grid;place-items:center;border-radius:12px;min-height:120px;background:linear-gradient(145deg,var(--soft),var(--white));position:relative}
 #q601 .q601-item .q39-art{width:78px;height:78px;flex:none}
 #q601 .q601-art .qh-icon{width:48px;height:48px;color:var(--green)}
-#q601 .q601-item .q601-state{position:absolute;top:8px;right:8px;border-radius:7px;background:#ffdc7a;color:#352244;font-size:11px;font-weight:850;padding:4px 7px}
+#q601 .q601-item .q601-state{position:absolute;top:8px;right:8px;border-radius:7px;background:var(--q22-spark);color:#29231a;font-size:11px;font-weight:850;padding:4px 7px}
 #q601 .q601-item button{margin-top:auto;align-self:stretch}
 #q601 .ws-progress{width:100%;height:12px;accent-color:var(--green)}
 #q601 .ws-line{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}

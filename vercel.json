@@ -9,5 +9,5 @@
     "fra1"
   ],
   "outputDirectory": "public",
-  "buildCommand": "npm run check"
+  "buildCommand": "node scripts/vercel-build.mjs"
 }

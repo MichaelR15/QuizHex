@@ -34,10 +34,10 @@ body.q60-active :is(#qh36Arcade,#q38Arena)[data-stage=game]{width:min(1380px,cal
 .q602-match-side>h3{margin:0;font-size:16px}
 .q602-match-primary>:is(.qh36a-topline,.q38-top){display:flex;justify-content:space-between;align-items:center;gap:10px}
 .q602-match-primary :is(button,input,select,textarea){max-width:100%;min-width:0}
-.q602-result{background:linear-gradient(125deg,#35216c,#794aca);color:#fff;border-radius:18px;padding:22px;display:grid;gap:12px;min-width:0}
+.q602-result{background:linear-gradient(125deg,var(--q22-stage-a),var(--q22-stage-b));color:#fff;border-radius:18px;padding:22px;display:grid;gap:12px;min-width:0}
 .q602-result[data-outcome=win]{background:linear-gradient(125deg,#69440f,#ac782b)}
 .q602-result .q602-result-title{display:flex;align-items:center;gap:12px}
-.q602-result .q602-result-title svg{width:42px;height:42px;flex:none;color:#ffdc7a}
+.q602-result .q602-result-title svg{width:42px;height:42px;flex:none;color:var(--q22-spark)}
 .q602-result h2{font-size:clamp(24px,4vw,35px);margin:0;color:white}
 .q602-result p{margin:0;color:white;font-size:13px}
 .q602-result-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}

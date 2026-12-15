@@ -1,5 +1,5 @@
 /* V60.3: career, rank gallery and direct utility actions. */
-#q601 .q603-rank-hero{display:flex;align-items:center;gap:20px;padding:24px;background:linear-gradient(125deg,#292040,color-mix(in srgb,var(--career-tone) 48%,#292040));color:#fff;border-radius:20px;box-shadow:0 3px 0 #25163d55}
+#q601 .q603-rank-hero{display:flex;align-items:center;gap:20px;padding:24px;background:linear-gradient(125deg,#292b32,color-mix(in srgb,var(--career-tone) 48%,#292b32));color:#fff;border-radius:20px;box-shadow:0 3px 0 #25163d55}
 #q601 .q603-rank-hero .q40-rank-badge{width:88px;height:96px;flex:none}
 #q601 .q603-rank-hero .q40-rank-badge svg{width:100%;height:100%}
 #q601 .q603-rank-copy{display:grid;gap:7px;flex:1;min-width:0}

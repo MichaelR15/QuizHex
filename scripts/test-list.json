@@ -62,5 +62,6 @@
   "test-career-v603.mjs",
   "test-social-v604.mjs",
   "test-map-preview-v605.mjs",
-  "test-onboarding-v6010.mjs"
+  "test-onboarding-v6010.mjs",
+  "test-theme-v6011.mjs"
 ]
