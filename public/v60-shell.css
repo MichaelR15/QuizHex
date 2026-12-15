@@ -189,3 +189,8 @@ body.q60-native #landing>.qc-home-nav,body.q60-active main:has(#landing.hidden) 
 #q60 .hero summary{min-height:40px;display:flex;align-items:center;justify-content:space-between}
 @media(max-width:800px){#q60 .q612-filter{grid-template-columns:repeat(2,minmax(0,1fr))}#q60 .q612-filter input{grid-column:1/-1}#q60 .q612-library-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:370px){#q60 .q612-filter{grid-template-columns:minmax(0,1fr)}}
+
+/* V60.14 — avoid blank profile rows and stale rank colours. */
+#q60 .q614-xp-caption:empty,#q60 .q614-country:empty,#q60 .q603-profile-xp[hidden]{display:none!important}
+#q60 .q614-country{font-size:13px}
+#q60 .player .metric[data-metric=rank] strong{color:#fff}

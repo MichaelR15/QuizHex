@@ -93,3 +93,14 @@
   #q601 .ws-setting-row:has(select){align-items:stretch;flex-direction:column}
   #q601 .ws-setting-row select{max-width:100%;width:100%}
 }
+
+/* V60.14 — full-width theme gallery and inline custom palette. */
+#q601 .q614-settings{align-items:start}
+#q601 .q614-settings .q614-appearance{grid-column:1/-1}
+#q601 .q614-appearance .ws-theme-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#q601 .q614-appearance .ws-theme{min-height:90px;padding:12px}
+#q601 .q614-appearance .ws-theme span{height:44px}
+#q601 .q614-custom{display:grid;gap:8px;padding:14px;border:1px solid var(--line);background:var(--soft);border-radius:12px}
+#q601 .q614-custom[hidden]{display:none!important}
+#q601 .q614-custom input[type=color]{width:64px;height:44px;padding:3px;cursor:pointer}
+@media(max-width:680px){#q601 .q614-appearance .ws-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
