@@ -15,8 +15,13 @@ await page.locator('#q60-view .hero').waitFor();
 const nav=k=>page.locator('#q60-nav [data-route='+k+']');
 const overflow=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));
 assert.equal(await page.locator('#q60-nav button').count(),5);await overflow();
+await page.evaluate(()=>{window.__originalGamesNav=document.querySelector('#q60-nav [data-route=games]')});
+
 await page.locator('#q60-view .hero button').filter({hasText:/Create room|Raum erstellen/}).click();await page.locator('#q60-room[open]').waitFor();assert.equal(await page.locator('#q60-room input[name=kind]:checked').inputValue(),'vote');await page.locator('#q60-room input[value=classic]').check();assert.ok(await page.locator('#q60-room details').isVisible());await page.keyboard.press('Escape');
 await nav('games').click();assert.equal(await page.locator('#q60-view [data-mode]').count(),17);
+assert.ok(await page.evaluate(()=>document.activeElement===document.querySelector('#q60-view h1')),'route changes focus the page heading');
+assert.ok(await page.evaluate(()=>window.__originalGamesNav===document.querySelector('#q60-nav [data-route=games]')),'navigation controls must not be recreated');
+
 const cardGeometry=await page.locator('#q60-view [data-mode=duel]').evaluate(card=>{
   const primary=card.querySelector('.actions button:first-child').getBoundingClientRect(),star=card.querySelector('.favorite').getBoundingClientRect(),outer=card.getBoundingClientRect(),style=getComputedStyle(card);
   return {starWidth:star.width,sameRow:Math.abs(primary.top-star.top)<=2,noOverlap:primary.right<=star.left+1,inside:primary.left>=outer.left&&star.right<=outer.right,padding:parseFloat(style.paddingLeft)};
@@ -24,12 +29,17 @@ const cardGeometry=await page.locator('#q60-view [data-mode=duel]').evaluate(car
 assert.ok(cardGeometry.starWidth>=43&&cardGeometry.starWidth<=45,'favourite must remain a compact 44px control');
 assert.ok(cardGeometry.sameRow&&cardGeometry.noOverlap&&cardGeometry.inside,'game actions must fit side by side');
 assert.ok(cardGeometry.padding>=(width<=680?16:18),'card spacing must not regress');
-await page.locator('#q60-view [data-mode=duel] button[aria-pressed]').click();await page.locator('#q60-view [data-filter=favorites]').click();assert.equal(await page.locator('#q60-view [data-mode]').count(),1);await overflow();
+await page.locator('#q60-view [data-mode=duel] button[aria-pressed]').click();await page.locator('#q60-view [data-filter=favorites]').click();assert.equal(await page.locator('#q60-view [data-mode]').count(),1);assert.ok(await page.evaluate(()=>document.activeElement===document.querySelector('#q60-view [data-filter=favorites]')),'filter keyboard focus is preserved');await overflow();
 await nav('library').click();await page.locator('#q60-library-grid [data-pack]').first().waitFor();assert.ok(await page.locator('#q60-library-grid [data-pack]').count()>10);await page.locator('#q60-view input[type=search]').fill('zzzzzzzzzzzz');assert.equal(await page.locator('#q60-library-grid [data-pack]').count(),0);await page.locator('#q60-view input[type=search]').fill('');await overflow();
 if(width<=520){const cols=await page.locator('#q60-library-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);assert.equal(cols,1,'narrow library should use full-width readable cards')}
 
 await nav('social').click();assert.equal(await page.locator('#q60-view article').count(),5);await overflow();
 await nav('profile').click();await page.locator('#q60-view .player').waitFor();await overflow();
-await nav('home').click();await page.locator('#q60-view .hero').waitFor();assert.deepEqual(errors,[]);console.log(width+'px '+language+' '+theme+': V60 shell routes, room options, favourites and library passed');
+await nav('home').click();await page.locator('#q60-view .hero').waitFor();
+await page.goBack();await page.locator('#q60-view .player').waitFor();
+assert.equal(await nav('profile').getAttribute('aria-current'),'page');
+await page.goForward();await page.locator('#q60-view .hero').waitFor();
+assert.equal(await nav('home').getAttribute('aria-current'),'page');
+assert.deepEqual(errors,[]);console.log(width+'px '+language+' '+theme+': V60 shell routes, room options, favourites and library passed');
 }finally{await browser.close()}
 }
