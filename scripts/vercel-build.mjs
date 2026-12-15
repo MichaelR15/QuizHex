@@ -7,7 +7,7 @@ function run(...args){const r=spawnSync(process.execPath,args,{stdio:'inherit',t
 const start=Date.now();
 console.log(preview?'QuizHex fast preview: regenerate assets, check source syntax, run focused smoke tests.':'QuizHex full release validation.');
 run('scripts/build.mjs');
-if(preview&&process.env.VERCEL_GIT_COMMIT_REF==='audit/v60.24-visual'){run('scripts/visual-audit-v60.mjs');process.exit(0)}
+if(preview&&process.env.VERCEL_GIT_COMMIT_REF==='audit/v60.24-visual'){run('scripts/visual-audit-v60.mjs');run('scripts/two-client-audit-v60.mjs');process.exit(0)}
 if(preview){
  const files=[];
  function walk(dir,recursive){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory()&&recursive)walk(file,true);else if(entry.isFile()&&/\.(js|mjs|cjs)$/.test(entry.name))files.push(file)}}
