@@ -25,6 +25,7 @@ if(preview){
  run('test-interactive-v6019.mjs');
  run('test-onboarding-v6010.mjs');
  run('test-shell-v60.mjs');
+ run('test-tabletop-v61.mjs');
  delete process.env.QUIZHEX_SMOKE;
  console.log('Fast preview checks passed; full regression suite is required for release.');
 }else{delete process.env.QUIZHEX_SMOKE;run('scripts/test-all.mjs')}
