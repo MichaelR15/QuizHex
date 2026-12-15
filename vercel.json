@@ -9,5 +9,11 @@
     "fra1"
   ],
   "outputDirectory": "public",
-  "buildCommand": "node scripts/vercel-build.mjs"
+  "buildCommand": "node scripts/vercel-build.mjs",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/v60.html"
+    }
+  ]
 }
