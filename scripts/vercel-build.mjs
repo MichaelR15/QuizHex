@@ -19,6 +19,7 @@ if(preview){
  process.env.QUIZHEX_SMOKE='1';
  run('test-workspaces-v601.mjs');
  run('test-career-v603.mjs');
+ run('test-social-v604.mjs');
  delete process.env.QUIZHEX_SMOKE;
  console.log('Fast preview checks passed; full regression suite is required for release.');
 }else run('scripts/test-all.mjs');

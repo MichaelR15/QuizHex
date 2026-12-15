@@ -16,3 +16,12 @@
 #q60-room .q604-pack-info[hidden],#q60-room details[hidden]{display:none!important}
 @media(max-width:760px){#q601 .q604-friends{grid-template-columns:1fr}}
 @media(max-width:400px){#q601 .q604-invite{grid-template-columns:1fr}}
+
+/* V60.16 — friend lists and request actions. */
+#q601 .q616-social-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#q601 .q616-social-heading button{min-height:44px}
+#q601 .q604-friend{box-shadow:none}
+#q601 .q604-friend-actions button{min-height:44px;white-space:normal}
+#q601 .q604-friend-actions button:last-child{background:transparent;color:var(--muted);box-shadow:none}
+#q601 .q604-friends>.ws-panel:only-child:not(.q604-friend){grid-column:1/-1}
+#q601 .q604-invite input{min-width:0}

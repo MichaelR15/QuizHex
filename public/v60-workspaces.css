@@ -118,3 +118,14 @@
 #q601 .q601-item button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
 #q601 .q601-items>.empty{grid-column:1/-1;padding:18px}
 @media(max-width:680px){#q601 .q615-filter{grid-template-columns:minmax(0,1fr)}#q601 .q601-item{padding:10px}#q601 .q601-item .q601-art{min-height:110px}}
+
+/* V60.16 — focused editor controls, live completion hints and progressive disclosure. */
+#q601 .q616-editor-title{gap:14px}
+#q601 .q616-editor-status{font-size:13px;color:var(--muted);font-weight:650}
+#q601 .ws-question[data-ready=true]>button:first-child{border-inline-start:4px solid var(--green)}
+#q601 .q616-file-tools{border-top:1px solid var(--line);padding-top:8px;min-width:0}
+#q601 .q616-file-tools>summary{cursor:pointer;min-height:44px;align-content:center;font-weight:650}
+#q601 .q616-file-tools[open]>.ws-toolbar{margin:8px 0 14px}
+#q601 .q616-editor-footer{justify-content:flex-end;padding:12px 0;border-top:1px solid var(--line)}
+#q601 .q616-editor-footer>button{flex:0 1 210px;min-height:44px}
+@media(max-width:680px){#q601 .q616-editor-footer>button{flex:1 1 120px}}
