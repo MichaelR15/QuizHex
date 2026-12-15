@@ -16,7 +16,7 @@ try{
   const data=await page.evaluate(({theme,selectors})=>{document.documentElement.dataset.theme=theme;const root=getComputedStyle(document.documentElement);const rgb=hex=>'rgb('+hex.slice(1).match(/../g).map(v=>parseInt(v,16)).join(', ')+')';return {a:rgb(root.getPropertyValue('--q22-stage-a').trim()),b:rgb(root.getPropertyValue('--q22-stage-b').trim()),cards:selectors.map(s=>{const el=document.querySelector(s);return el?getComputedStyle(el).backgroundImage:null})}},{theme,selectors});
   for(const [i,bg] of data.cards.entries())assert.ok(bg&&bg.includes(data.a)&&bg.includes(data.b),theme+' '+selectors[i]+' must use theme stage tokens: '+bg);
  }
- for(const theme of themes)await check(theme,['#q60 .hero','#q60 .feature','#q60 .daily','#q60 .daily.map']);
+ for(const theme of themes){await check(theme,['#q60 .hero','#q60 .feature','#q60 .daily','#q60 .daily.map']);const ratios=await page.evaluate(()=>{const cs=getComputedStyle(document.documentElement),v=k=>cs.getPropertyValue(k).trim();const lum=hex=>{const x=hex.slice(1).match(/../g).map(a=>parseInt(a,16)/255).map(a=>a<=.04045?a/12.92:((a+.055)/1.055)**2.4);return .2126*x[0]+.7152*x[1]+.0722*x[2]};const ratio=(a,b)=>{const l=[lum(a),lum(b)].sort((a,b)=>b-a);return (l[0]+.05)/(l[1]+.05)};return [ratio(v('--ink'),v('--white')),ratio(v('--button-text'),v('--green')),ratio('#ffffff',v('--q22-stage-a')),ratio('#ffffff',v('--q22-stage-b'))]});assert.ok(ratios.every(x=>x>=4.5),theme+' contrast: '+ratios.join(', '))}
  await page.locator('#q60-nav [data-route=library]').click();
  await page.locator('#q60-library-grid .pack-art').first().waitFor();
  for(const theme of themes)await check(theme,['#q60 .pack-art']);

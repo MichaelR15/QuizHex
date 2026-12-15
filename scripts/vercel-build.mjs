@@ -27,5 +27,5 @@ if(preview){
  run('test-shell-v60.mjs');
  delete process.env.QUIZHEX_SMOKE;
  console.log('Fast preview checks passed; full regression suite is required for release.');
-}else run('scripts/test-all.mjs');
+}else{delete process.env.QUIZHEX_SMOKE;run('scripts/test-all.mjs')}
 console.log('QuizHex validation completed in '+Math.round((Date.now()-start)/1000)+'s');
