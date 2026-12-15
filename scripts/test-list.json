@@ -63,5 +63,6 @@
   "test-social-v604.mjs",
   "test-map-preview-v605.mjs",
   "test-onboarding-v6010.mjs",
-  "test-theme-v6011.mjs"
+  "test-theme-v6011.mjs",
+  "test-wiring-v6013.mjs"
 ]

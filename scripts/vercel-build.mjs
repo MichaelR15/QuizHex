@@ -15,6 +15,7 @@ if(preview){
  console.log('Syntax checked '+files.length+' source files');
  run('test-direct-oauth.mjs');
  run('test-theme-v6011.mjs');
+ run('test-wiring-v6013.mjs');
  console.log('Fast preview checks passed; full regression suite is required for release.');
 }else run('scripts/test-all.mjs');
 console.log('QuizHex validation completed in '+Math.round((Date.now()-start)/1000)+'s');

@@ -81,3 +81,10 @@ body.q60-active .q34-wrap:is([data-q605-phase=claim],[data-q605-phase=hold]) .q3
 body.q60-active #q17Dialog:has(.q34-wrap[data-q605-phase=lobby]){width:min(1240px,calc(100vw - 24px))}
 }
 @media(max-width:680px){.q602-map-grid button:has(.q605-map-art){min-height:105px}.q602-map-grid button .q605-map-art{height:48px}.q34-wrap[data-q605-phase]>.q34-hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.q34-wrap[data-q605-phase]>.q34-hud .q32-score{min-width:0;overflow-wrap:anywhere}}
+
+/* V60.13 — layouts are wired to the actual match controllers. */
+.q602-match-primary>:is(.qh36a-topline,.q38-top){min-width:0;flex-wrap:wrap}
+.q602-match-primary>:is(.qh36a-answers,.q38-form,.qh36a-choices){min-width:0;max-width:100%}
+.q602-match-primary .q38-map{max-width:100%;height:auto}
+.q602-match-side .qh36a-scoreboard,.q602-match-side .q38-players{max-height:min(65dvh,560px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:680px){.q602-match-side .qh36a-scoreboard,.q602-match-side .q38-players{max-height:220px}.q602-match-primary{min-width:0}.q602-match-layout .q602-match-head{padding:10px 12px}.q602-match-primary .q605-winner-details{padding:10px}}

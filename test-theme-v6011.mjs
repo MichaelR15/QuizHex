@@ -20,6 +20,11 @@ try{
  await page.locator('#q60-nav [data-route=library]').click();
  await page.locator('#q60-library-grid .pack-art').first().waitFor();
  for(const theme of themes)await check(theme,['#q60 .pack-art']);
+ assert.equal(await page.locator('#q60-library-grid [data-pack]').count(),12);
+ await page.locator('.q612-pagination button').click();assert.equal(await page.locator('#q60-library-grid [data-pack]').count(),24);
+ await page.locator('.q612-filter select').first().selectOption('transport');assert.equal(await page.locator('#q60-library-grid [data-pack]').count(),6);
+ await page.locator('#q60-nav [data-route=home]').click();await page.locator('#q60 .join input').fill('bad');await page.locator('#q60 .join button').click();assert.equal(await page.locator('#q60 .join input').getAttribute('aria-invalid'),'true');
+ console.log('Catalogue pagination, category filter and inline join validation passed');
  assert.deepEqual(errors,[]);
  console.log('All six themes: home, featured games, daily challenges and library artwork use theme colours');
 }finally{await browser.close()}

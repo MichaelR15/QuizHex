@@ -7,7 +7,7 @@ const ico=k=>qh343Icon(k)||qh343Icon('hex'),btn=(text,fn,k)=>{const b=el('button
 const fmt=v=>Number.isFinite(v)?v.toLocaleString(lang==='de'?'de-DE':'en-GB'):'—';
 const phaseName=p=>({lobby:T('Lobby','Lobby'),question:T('Answer question','Frage beantworten'),reveal:T('Answer revealed','Antwort aufgedeckt'),choose:T('Choose category','Kategorie wählen'),bid:T('Place your bid','Gebot abgeben'),finished:T('Match complete','Spiel beendet'),claim:T('Capture territory','Gebiet erobern'),hold:T('Territory captured','Gebiet erobert'),wait:T('Waiting for players','Warte auf Spieler')}[p]||T('Match in progress','Spiel läuft'));
 function party(host,r){
- if(!host||!r||!r.ballot)return;
+ if(!host||!r||!r.ballot||host.classList.contains('q602-party-layout'))return;
  const kids=[...host.children],roster=kids.find(n=>n.querySelector('.qh36-members')),ballot=kids.find(n=>n.classList.contains('qh51-ballot'));
  if(!roster||!ballot)return;
  roster.prepend(box('div','q602-party-meta',el('span','',r.players.length+' '+T('players','Spieler')),el('span','',r.visibility==='public'?T('Public room','Öffentlicher Raum'):T('Private room','Privater Raum'))));
@@ -36,7 +36,7 @@ function match(host,r,family){
  const score=q(family==='arcade'?'.qh36a-scoreboard':'.q38-players',host);if(!score)return;
  const children=[...host.children],left=box('section','q602-match-primary'),right=box('aside','q602-match-side',el('h3','',T('Players & standings','Spieler & Rangliste')),score);
  if(r.phase==='finished')left.append(result(r,family));
- for(const child of children){if(child===score)continue;if(r.phase==='finished'&&child.classList.contains('q41-results')){left.append(winnerDetails(child));continue;}if(r.phase==='lobby'&&child.classList.contains('q41-lobby'))continue;left.append(child)}
+ for(const child of children){if(child===score)continue;if(r.phase==='finished'&&child.classList.contains('q41-results')){left.append(winnerDetails(child));continue;}if(r.phase==='finished'&&(child.classList.contains('qh36a-stage')||child.classList.contains('q38-box')&&child.querySelector('h2'))){const details=el('details','q605-winner-details');details.append(el('summary','',T('Detailed results','Detaillierte Ergebnisse')),child);left.append(details);continue;}if(r.phase==='lobby'&&child.classList.contains('q41-lobby'))continue;left.append(child)}
  host.replaceChildren(head(r,family),left,right);host.classList.add('q602-match-layout');
 }
 let previewRequest=null;
