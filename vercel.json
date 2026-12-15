@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 60
+    }
+  },
+  "regions": [
+    "fra1"
+  ],
+  "outputDirectory": "public",
+  "buildCommand": "npm run check"
+}

@@ -1,0 +1,40 @@
+Which country is traditionally associated with pizza Margherita?|Mit welchem Land verbindet man traditionell Pizza Margherita?|Italy/Italien|Greece/Griechenland|Spain/Spanien|France/Frankreich
+Which fruit is the main ingredient of guacamole?|Welche Frucht ist die Hauptzutat von Guacamole?|Avocado|Mango|Pear/Birne|Kiwi
+Which grain is used to make traditional risotto?|Welches Getreide wird für traditionelles Risotto verwendet?|Rice/Reis|Wheat/Weizen|Rye/Roggen|Oats/Hafer
+Which legume is the main ingredient of classic hummus?|Welche Hülsenfrucht ist die Hauptzutat von klassischem Hummus?|Chickpeas/Kichererbsen|Lentils/Linsen|Kidney beans/Kidneybohnen|Garden peas/Erbsen
+Which vegetable is the main ingredient of sauerkraut?|Welches Gemüse ist die Hauptzutat von Sauerkraut?|Cabbage/Kohl|Carrot/Karotte|Potato/Kartoffel|Spinach/Spinat
+Which country is famous for the dish paella?|Welches Land ist für das Gericht Paella bekannt?|Spain/Spanien|Portugal|Italy/Italien|Poland/Polen
+What is tofu traditionally made from?|Woraus wird Tofu traditionell hergestellt?|Soybeans/Sojabohnen|Rice/Reis|Potatoes/Kartoffeln|Almonds/Mandeln
+Which herb is a key ingredient of classic pesto Genovese?|Welches Kraut ist eine Hauptzutat von klassischem Pesto Genovese?|Basil/Basilikum|Mint/Minze|Rosemary/Rosmarin|Dill
+What kind of pastry is a croissant?|Was für ein Gebäck ist ein Croissant?|Laminated yeast pastry/Touriertes Hefegebäck|Shortcrust pastry/Mürbeteiggebäck|Choux pastry/Brandteiggebäck|Unleavened flatbread/Ungesäuertes Fladenbrot
+Which fruit is dried to make raisins?|Welche Frucht wird zu Rosinen getrocknet?|Grapes/Weintrauben|Plums/Pflaumen|Apricots/Aprikosen|Cherries/Kirschen
+Which hot drink is traditionally prepared from roasted coffee beans?|Welches Heißgetränk wird traditionell aus gerösteten Kaffeebohnen hergestellt?|Coffee/Kaffee|Black tea/Schwarztee|Hot chocolate/Heiße Schokolade|Chamomile tea/Kamillentee
+What is the main ingredient in a traditional omelette?|Was ist die Hauptzutat eines traditionellen Omeletts?|Eggs/Eier|Flour/Mehl|Rice/Reis|Cheese/Käse
+Which cheese is traditionally used in a Greek salad?|Welcher Käse wird traditionell in einem griechischen Salat verwendet?|Feta|Brie|Gouda|Cheddar
+Which country is the origin of sushi as a recognisable modern cuisine?|Aus welchem Land stammt Sushi in seiner bekannten modernen Form?|Japan|China|Thailand|Vietnam
+What is the cooking method that uses hot water vapour?|Welche Garmethode verwendet heißen Wasserdampf?|Steaming/Dämpfen|Grilling/Grillen|Roasting/Braten im Ofen|Deep frying/Frittieren
+What ingredient gives traditional tzatziki its creamy base?|Welche Zutat bildet die cremige Grundlage von traditionellem Tsatsiki?|Yoghurt/Joghurt|Butter|Mayonnaise|Cream cheese/Frischkäse
+Which spice is made from the dried stigmas of a crocus flower?|Welches Gewürz wird aus den getrockneten Narben einer Krokusblüte gewonnen?|Saffron/Safran|Turmeric/Kurkuma|Cumin/Kreuzkümmel|Cinnamon/Zimt
+Which nut is traditionally used in marzipan?|Welche Nuss wird traditionell für Marzipan verwendet?|Almond/Mandel|Walnut/Walnuss|Cashew|Hazelnut/Haselnuss
+Which seaweed is commonly used to wrap maki sushi?|Welche Algenart wird häufig zum Einwickeln von Maki-Sushi verwendet?|Nori|Wakame|Kombu|Dulse
+What is the principal grain in traditional Italian polenta?|Welches Getreide ist die Hauptzutat traditioneller italienischer Polenta?|Maize/Mais|Barley/Gerste|Rye/Roggen|Millet/Hirse
+Which Italian dessert combines coffee-soaked biscuits and mascarpone?|Welches italienische Dessert kombiniert in Kaffee getränkte Löffelbiskuits mit Mascarpone?|Tiramisu|Panna cotta|Cannoli|Gelato
+Which term describes pasta cooked to be firm when bitten?|Welcher Begriff bezeichnet bissfest gekochte Pasta?|Al dente|Au gratin|Confit|Flambé
+What is the main ingredient in traditional Japanese miso paste?|Was ist die Hauptzutat traditioneller japanischer Misopaste?|Soybeans/Sojabohnen|Tomatoes/Tomaten|Potatoes/Kartoffeln|Peanuts/Erdnüsse
+What plant is used to produce black, green and white tea?|Aus welcher Pflanze werden schwarzer, grüner und weißer Tee hergestellt?|Camellia sinensis|Mentha spicata|Matricaria chamomilla|Coffea arabica
+Which fruit gives a traditional key lime pie its characteristic flavour?|Welche Frucht gibt einer traditionellen Key Lime Pie ihren typischen Geschmack?|Key lime/Echte Limette|Orange|Grapefruit|Lemon/Zitrone
+Which cooking technique briefly plunges food into boiling water?|Welche Kochtechnik taucht Lebensmittel kurz in kochendes Wasser?|Blanching/Blanchieren|Braising/Schmoren|Smoking/Räuchern|Dry roasting/Trockenrösten
+Which ingredient helps yeast dough rise by producing carbon dioxide?|Welche Zutat lässt Hefeteig durch Bildung von Kohlendioxid aufgehen?|Yeast/Hefe|Salt/Salz|Oil/Öl|Vinegar/Essig
+Which country is associated with the dish bibimbap?|Mit welchem Land verbindet man das Gericht Bibimbap?|Korea|Japan|India/Indien|Malaysia
+Which French term describes a mixture of flour and fat used to thicken sauces?|Welcher französische Begriff bezeichnet eine Mischung aus Mehl und Fett zum Andicken von Soßen?|Roux/Mehlschwitze|Coulis|Bouquet garni|Mirepoix
+Which process creates many of the brown flavours on seared meat and baked bread?|Welcher Prozess erzeugt viele Röstaromen in angebratenem Fleisch und gebackenem Brot?|Maillard reaction/Maillard-Reaktion|Distillation/Destillation|Freezing/Gefrieren|Filtration/Filtration
+What type of mixture is mayonnaise?|Welche Art von Mischung ist Mayonnaise?|Emulsion|Suspension|Foam/Schaum|Crystalline solid/Kristalliner Feststoff
+Which French term describes cooking food sealed in a bag in a temperature-controlled water bath?|Welcher französische Begriff beschreibt das Garen von Lebensmitteln im Beutel in einem temperaturgeregelten Wasserbad?|Sous-vide|En papillote|Julienne|À la carte
+Which sweetener is traditionally produced by reducing sap from maple trees?|Welches Süßungsmittel entsteht traditionell durch Einkochen von Ahornsaft?|Maple syrup/Ahornsirup|Molasses/Melasse|Agave syrup/Agavendicksaft|Golden syrup/Zuckersirup
+Which substance in pineapple can break down proteins?|Welcher Stoff in Ananas kann Proteine abbauen?|Bromelain|Pectin/Pektin|Caffeine/Koffein|Cellulose/Zellulose
+Which French sauce is traditionally made from egg yolks and butter with an acidic component?|Welche französische Soße besteht traditionell aus Eigelb, Butter und einer sauren Komponente?|Hollandaise|Béchamel|Espagnole|Velouté
+Which Japanese ingredient is made from dried, fermented and smoked skipjack tuna?|Welche japanische Zutat wird aus getrocknetem, fermentiertem und geräuchertem Bonito hergestellt?|Katsuobushi|Mirin|Panko|Shichimi
+Which taste is associated with glutamate in many savoury foods?|Welcher Geschmack wird mit Glutamat in vielen herzhaften Lebensmitteln verbunden?|Umami|Sweet/Süß|Bitter|Sour/Sauer
+Which process uses lactic acid bacteria to preserve traditional sauerkraut?|Welcher Prozess konserviert traditionelles Sauerkraut mithilfe von Milchsäurebakterien?|Lactic acid fermentation/Milchsäuregärung|Pasteurisation/Pasteurisierung|Freeze-drying/Gefriertrocknung|Caramelisation/Karamellisierung
+Which coffee drink is made by adding hot water to espresso?|Welches Kaffeegetränk wird durch Zugabe von heißem Wasser zu Espresso hergestellt?|Americano|Macchiato|Flat white|Cappuccino
+Which Middle Eastern spice blend traditionally contains sumac, herbs and sesame seeds?|Welche nahöstliche Gewürzmischung enthält traditionell Sumach, Kräuter und Sesam?|Za'atar|Garam masala|Ras el hanout|Chinese five-spice/Fünf-Gewürze-Pulver

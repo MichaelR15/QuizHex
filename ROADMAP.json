@@ -1,0 +1,517 @@
+{
+  "version": "49.0.0",
+  "scope": "User-approved plan from 138 numbered proposals",
+  "batchSize": 10,
+  "firstBatch": [
+    121,
+    122,
+    123,
+    125,
+    126,
+    127,
+    129,
+    130,
+    131,
+    132
+  ],
+  "batches": [
+    [
+      124,
+      128,
+      47,
+      48,
+      49,
+      39,
+      41,
+      42,
+      43,
+      50
+    ],
+    [
+      3,
+      6,
+      7,
+      10,
+      11,
+      12,
+      40,
+      44,
+      45,
+      46
+    ],
+    [
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    [
+      25,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    [
+      37,
+      38,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58
+    ],
+    [
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+    ],
+    [
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78
+    ],
+    [
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88
+    ],
+    [
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98
+    ],
+    [
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108
+    ],
+    [
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118
+    ],
+    [
+      119,
+      120,
+      133
+    ]
+  ],
+  "conditional": [
+    {
+      "id": 5,
+      "condition": "Only ship a professionally implemented Hex Empire; no rushed prototype"
+    }
+  ],
+  "hold": [
+    1,
+    2,
+    4,
+    8,
+    9
+  ],
+  "undecided": [
+    17,
+    19,
+    26
+  ],
+  "rejected": [
+    36
+  ],
+  "later": [
+    134,
+    135,
+    136,
+    137,
+    138
+  ],
+  "unmatched": [
+    139
+  ],
+  "notes": [
+    "13: retain flat hex tiles; optional rendered topography is undecided.",
+    "51: coins must purchase profile items and other cosmetic items.",
+    "60: full rank system with distinct badges.",
+    "93 means all packs 93–120.",
+    "No paid gameplay advantages. First batch is foundation work, not a claim of full multiplayer production load capacity or complete codebase modularisation."
+  ],
+  "batch2": {
+    "ids": [
+      124,
+      128,
+      47,
+      48,
+      49,
+      39,
+      41,
+      42,
+      43,
+      50
+    ],
+    "status": "incremental",
+    "limitations": [
+      "Shared adapter, not merged legacy engines",
+      "Party leadership migration only",
+      "Casual discovery retains existing Classic stats",
+      "Shared display Classic only, same host device popup",
+      "Admin requires QUIZHEX_ADMIN_IDS; reports only",
+      "Challenges are link-based and separate from account progression"
+    ]
+  },
+  "batch3": {
+    "ids": [
+      3,
+      6,
+      7,
+      10,
+      11,
+      12,
+      40,
+      44,
+      45,
+      46
+    ],
+    "status": "initial implementation",
+    "limitations": [
+      "Arcade questions use compatible single and true/false questions only",
+      "Ranked rating is separate from profile XP and main rankings",
+      "Ghosts are anonymous opt-in same-question recordings",
+      "Tournament fixed 4/8-player knockout",
+      "Scheduled start on first state poll at or after time; no push notifications",
+      "Arcade invitations can be shared with parties; Arcade directory remains separate"
+    ]
+  },
+  "batch4": {
+    "ids": [
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "status": "initial implementation",
+    "limitations": [
+      "Optional WebGL with SVG fallback; flat hex tops, stylized decoration not real elevations",
+      "Custom map sharing via portable codes, no community listing",
+      "Special territories are schematic bonuses, not verified city/port locations",
+      "Campaign progress and saved replays are browser-local",
+      "Power-ups are once per side per match; airlift and scout",
+      "New geographic silhouettes use Natural Earth; no additional UK county data",
+      "Bots use deterministic tactical heuristics, no AI credits"
+    ]
+  },
+  "batch5": {
+    "ids": [
+      25,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "status": "initial implementation",
+    "limitations": [
+      "Interactive Arena separate from normal Classic, Arcade, and Conquest question banks",
+      "Dedicated geography, F1, science, logic and mixed content",
+      "Progressive picture reveal uses sourced circuit silhouettes, not photos",
+      "Private multiplayer rooms up to eight; no ranked/profile integration",
+      "Closest answer uses numeric error, map pin uses geodesic distance",
+      "Custom Conquest target applies to non-campaign matches; time/round/all-owned fallback remains"
+    ]
+  },
+  "batch6": {
+    "ids": [
+      37,
+      38,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58
+    ],
+    "status": "initial implementation",
+    "limitations": [
+      "Route builder uses fictional schematic networks and shortest legs, not real timetables",
+      "Diagrams are original educational schematics with labelled clickable components",
+      "Coins are earned, non-transferable and non-purchasable",
+      "Account-linked verified Interactive Arena matches only; max 5 rewarded matches per UTC day",
+      "Cosmetics on personal showcase and Interactive Arena victory; not yet all legacy player cards",
+      "Monthly UTC seasons, weekly UTC Monday challenges, daily manual claim",
+      "No full rank or prestige system yet"
+    ]
+  },
+  "batch7": {
+    "ids": [
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+    ],
+    "status": "initial implementation",
+    "limitations": [
+      "Classic existing stats included; newly linked Arcade, Conquest and Interactive match results manually recorded",
+      "Career rank is experience based, not ranked Elo; prestige optional after 10,000 XP",
+      "Public rank and three achievements opt-in, existing public profile required",
+      "Rivals are verified account-linked opponents in new matches, not a friend-filtered history",
+      "Accuracy excludes modes without measured attempt count; speed measured in Interactive Arena only",
+      "Card/phase/feedback/score animations respect reduced motion; no external assets"
+    ]
+  },
+  "batch8": {
+    "ids": [
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78
+    ],
+    "status": "integration candidate",
+    "limitations": [
+      "Classic intro uses only existing server countdown; other modes use lobby lineups to avoid stealing answer time",
+      "Winner cards show authoritative names, scores and available correct counts; rank and achievements not exposed by room state",
+      "Tutorials are local practice exercises, not every game rule",
+      "Music synthesised and optional; legacy sound effects unchanged",
+      "Install prompt depends on browser; offline fallback only, no offline multiplayer",
+      "Full authenticated multiplayer and real-device visual verification outstanding"
+    ]
+  },
+  "batch9": {
+    "ids": [
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88
+    ],
+    "status": "integration candidate",
+    "limitations": [
+      "Marketplace search/sort/filter operate on the bounded legacy catalogue",
+      "Verified creators require server-side allowlist configuration; no question certification",
+      "Collaborative drafts use explicit editor IDs and optimistic revision checks, not live simultaneous editing",
+      "Documents limited to extractable text; PDF extraction requires installed PDF.js; website reading requires CORS or pasted excerpt",
+      "AI review is advisory and uses existing quota; expansions run in groups, respect cooldown and max 200 draft questions; publisher/builder remains 40",
+      "Question reporting extended to practice and daily review; Classic already supported; other game families not fully integrated",
+      "Shared collections contain published community quizzes; hidden/deleted quizzes omitted",
+      "Live database, provider and authentication verification outstanding"
+    ]
+  },
+  "batch10": {
+    "ids": [
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98
+    ],
+    "status": "integration candidate",
+    "limitations": [
+      "Cloud history only: up to five snapshots and 300 KB per draft, owner-only restore",
+      "Advanced editor supports drag/reorder, keyboard moves, add/delete, batch append/import, bilingual preview",
+      "JSON and CSV (40-character titles, max 200 questions) only",
+      "Source links appear in Classic/practice/daily reviews; not universal in other modes; topic-level references, not independently checked per question",
+      "40 bilingual questions per new pack, below 100–200 target",
+      "Full regression build and live multiplayer/deployment outstanding"
+    ]
+  },
+  "batch11": {
+    "ids": [
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108
+    ],
+    "status": "integration candidate",
+    "questions": {
+      "german-railways": 40,
+      "computer-science": 40,
+      "cybersecurity": 40,
+      "science-technology": 40,
+      "emergency-services": 40,
+      "medicine-biology": 40,
+      "world-flags": 110,
+      "world-capitals": 110,
+      "guess-country": 110,
+      "frankfurt": 40
+    },
+    "limitations": [
+      "Seven packs contain 40 questions each, below the original 100–200 target. Three geography packs contain 110 each.",
+      "Topic-level further reading links; not a per-question independent fact-check.",
+      "Standard shared question engine; flags rely on existing Twemoji build assets and text fallback.",
+      "Live authenticated play, full npm build and deployment outstanding."
+    ]
+  },
+  "batch12": {
+    "ids": [
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118
+    ],
+    "status": "integration candidate",
+    "questions": {
+      "hamburg": 40,
+      "scotland": 40,
+      "video-games": 40,
+      "roblox": 40,
+      "music": 40,
+      "films-television": 40,
+      "food-drink": 40,
+      "space-astronomy": 40,
+      "animals-nature": 40,
+      "internet-culture": 40
+    },
+    "limitations": [
+      "40 starter questions per pack, below the original 100–200 target.",
+      "Further-reading links may be topic-level rather than exact evidence. No independent audit of every question.",
+      "Standard shared question engine; Interactive Arena remains separate.",
+      "Live authenticated play, full npm build and deployment outstanding."
+    ]
+  },
+  "batch13": {
+    "ids": [
+      119,
+      120,
+      133
+    ],
+    "status": "integration candidate",
+    "questions": {
+      "everyday-practical": 50,
+      "extreme-general": 50
+    },
+    "limitations": [
+      "50 starter questions per pack, below the original 100–200 target.",
+      "Hard pack difficulty labels are relative to its own pool.",
+      "Further-reading links are not an independent per-question fact-check.",
+      "Free plan is the only available tier; existing account requirements, AI quotas and game limits unchanged. No checkout or paid entitlements.",
+      "Live authenticated play, full npm build and deployment outstanding."
+    ]
+  },
+  "uiRefinement": {
+    "status": "UI integration candidate",
+    "scope": "Home, library, progression, settings, shared dialogs and Classic lobby; no engine or API changes",
+    "limitations": [
+      "Mocked guest browser tests; authenticated gameplay, actual assets, full npm build and deployment pending"
+    ]
+  },
+  "qualitySweep": {
+    "status": "integration candidate",
+    "limitations": [
+      "Full dependency-enabled build, live authenticated tests and deployment pending"
+    ]
+  },
+  "v49": {
+    "status": "consolidation candidate",
+    "changes": [
+      "direct asset build; historical patches not executed",
+      "external CSS/JS core and separate question data",
+      "automatic cross-family match completion and eligible rewards",
+      "touch targets and result copy"
+    ],
+    "limitations": [
+      "full dependency build and authenticated preview unverified",
+      "distinct game-rule engines retained",
+      "question content and translations require manual verification"
+    ]
+  }
+}

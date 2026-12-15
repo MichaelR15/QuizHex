@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import chromium from '@sparticuz/chromium';
+import {chromium as pw} from 'playwright-core';
+import * as P from './lib/progression.js';
+const root=path.resolve('public'),exe=await chromium.executablePath();
+for(const width of [1440,390,320]){
+const browser=await pw.launch({executablePath:exe,headless:true,args:chromium.args});
+try{const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}),errors=[],ledger=P.fresh('test',Date.now());ledger.coins=100;
+page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+await page.addInitScript(()=>{localStorage.setItem('kiez-profile',JSON.stringify({name:'QA',language:'en',motion:'reduced',sound:false}));localStorage.setItem('kiez-lang','en');localStorage.setItem('kiez-theme','light');localStorage.setItem('qc:last-major-update','99')});
+await page.route('**/*',async r=>{const u=new URL(r.request().url());if(u.pathname==='/api/health'&&u.searchParams.has('progression')){const b=r.request().postDataJSON();if(b.action==='buy')P.buy(ledger,b.id);if(b.action==='equip')P.equip(ledger,b.id);return r.fulfill({json:{progress:P.view(ledger,Date.now())}})}if(u.pathname.startsWith('/api/'))return r.fulfill({json:{rooms:[],profile:null,configured:true,quizzes:[],friends:[],entries:[],drafts:{},collections:{},ok:true}});const f=path.resolve(root,'.'+(u.pathname==='/'?'/index.html':u.pathname));if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f});return r.fulfill({status:404,body:''})});
+await page.goto('https://quizhex.vercel.app/v60.html');await page.locator('#q60-view .hero').waitFor();await page.waitForFunction(()=>!!window.QuizHexV60Workspaces);
+const ws=page.locator('#q601'),over=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));
+await page.evaluate(()=>QuizHexV60Workspaces.openRewards('shop'));const fox=ws.locator('[data-item=avatar-fox]');await fox.waitFor();await fox.getByRole('button',{name:/Buy/}).click();await fox.getByRole('button',{name:'Equip',exact:true}).click();await fox.getByRole('button',{name:'Equipped',exact:true}).waitFor();assert.equal(ledger.coins,55);assert.equal(ledger.equipped.avatar,'avatar-fox');await ws.locator('[data-tab=collection]').click();assert.equal(await ws.locator('[data-item=avatar-fox]').count(),1);await over();
+await page.locator('#q60-nav [data-route=library]').click();await page.locator('#q60-view button').filter({hasText:/^Create quiz$/}).click();await ws.getByText('Start from scratch',{exact:true}).waitFor();await ws.locator('.ws-panel').filter({hasText:'Start from scratch'}).getByRole('button',{name:'Open',exact:true}).click();
+await ws.getByRole('textbox',{name:'English title',exact:true}).fill('Sample quiz');await ws.getByRole('textbox',{name:'Deutscher Titel',exact:true}).fill('Beispiel');await ws.getByRole('textbox',{name:'Question',exact:true}).fill('What is 2 + 2?');for(const [name,v] of [['Correct answer','4'],['Incorrect answer 1','3'],['Incorrect answer 2','5'],['Incorrect answer 3','6']])await ws.getByRole('textbox',{name,exact:true}).fill(v);
+await ws.locator('[data-tab=de]').click();await ws.getByRole('textbox',{name:'Question',exact:true}).fill('Was ist 2 + 2?');for(const [name,v] of [['Correct answer','4'],['Incorrect answer 1','3'],['Incorrect answer 2','5'],['Incorrect answer 3','6']])await ws.getByRole('textbox',{name,exact:true}).fill(v);
+await ws.locator('.ws-preview').getByText('Was ist 2 + 2?',{exact:true}).waitFor();await over();await ws.locator('#q601-apply').click();await page.waitForFunction(()=>q26Draft?.title==='Sample quiz');await page.evaluate(()=>q17Close());
+await page.locator('#q60-nav [data-route=profile]').click();await page.locator('#q60-view .player').waitFor();await page.locator('#q60-view .player button').filter({hasText:/^Settings$/}).click();await ws.getByRole('heading',{name:'Settings',exact:true}).waitFor();await ws.locator('[data-theme=ocean]').click();assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'ocean');await ws.getByRole('combobox',{name:'Default question timer'}).selectOption('30');assert.equal(await page.evaluate(()=>profile.duration),30);await over();
+assert.deepEqual(errors,[]);console.log(width+'px: real reward purchase/equip, locker, manual bilingual editor, draft handoff and persisted settings passed');
+}finally{await browser.close()}
+}

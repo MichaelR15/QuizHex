@@ -1,0 +1,34 @@
+{
+  "name": "quizhex",
+  "version": "51.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test:foundations": "node test-foundations-v35.mjs && node test-support-browser.mjs",
+    "test:studio": "node test-studio-v42.mjs",
+    "test:creator": "node test-creator-v43.mjs",
+    "test:packs": "node test-packs-v44.mjs && node test-packs-v45.mjs && node test-packs-v46.mjs && node test-free-v46.mjs",
+    "test:ui": "node test-ui-v47.mjs",
+    "test:sweep": "node test-sweep-v48.mjs",
+    "test": "node scripts/test-all.mjs",
+    "check": "npm run build && npm test"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4",
+    "@twemoji/svg": "15.0.0",
+    "world-atlas": "2.0.2",
+    "topojson-client": "3.1.0",
+    "d3-geo": "3.1.1",
+    "three": "0.170.0",
+    "pdfjs-dist": "4.10.38"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "@sparticuz/chromium": "133.0.0",
+    "playwright-core": "1.51.1"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

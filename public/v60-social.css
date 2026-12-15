@@ -1,0 +1,18 @@
+/* V60.4: consolidated social workflow and accessible room options. */
+#q60 .q603-social{display:none}
+#q601 .q604-invite{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#q601 .q604-friends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#q601 .q604-friend{align-content:start}
+#q601 .q604-friend-head{display:flex;gap:12px;align-items:center;min-width:0}
+#q601 .q604-avatar{display:grid;place-items:center;border-radius:12px;background:var(--soft);width:48px;height:48px;flex:none;font-size:26px}
+#q601 .q604-avatar .qh-icon{width:26px;height:26px}
+#q601 .q604-friend-name{min-width:0;overflow-wrap:anywhere}
+#q601 .q604-friend-actions{display:flex;flex-wrap:wrap;gap:7px}
+#q601 .q604-friend-actions button{min-width:0;flex:1 1 auto}
+#q601 .q604-challenge{display:grid;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px}
+#q60-room .q604-room-field{display:grid;gap:6px;align-items:start;margin:9px 0;font-weight:700}
+#q60-room .q604-room-field select{min-height:44px;max-width:100%;width:100%;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+#q60-room .q604-pack-info{background:var(--soft);border-radius:10px;padding:10px 12px;margin:0}
+#q60-room .q604-pack-info[hidden],#q60-room details[hidden]{display:none!important}
+@media(max-width:760px){#q601 .q604-friends{grid-template-columns:1fr}}
+@media(max-width:400px){#q601 .q604-invite{grid-template-columns:1fr}}

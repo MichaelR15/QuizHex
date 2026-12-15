@@ -1,0 +1,40 @@
+Which animal is the largest living land animal?|Welches Tier ist das größte lebende Landtier?|African bush elephant/Afrikanischer Savannenelefant|White rhinoceros/Breitmaulnashorn|Hippopotamus/Flusspferd|Giraffe
+Which mammal is capable of sustained powered flight?|Welches Säugetier kann dauerhaft aktiv fliegen?|Bat/Fledermaus|Flying squirrel/Gleithörnchen|Sugar glider/Kurzkopfgleitbeutler|Colugo/Riesengleiter
+What do giant pandas mainly eat?|Was fressen Große Pandas hauptsächlich?|Bamboo/Bambus|Eucalyptus/Eukalyptus|Grass seeds/Grassamen|Acorns/Eicheln
+Which group of animals has feathers?|Welche Tiergruppe besitzt Federn?|Birds/Vögel|Mammals/Säugetiere|Amphibians/Amphibien|Fish/Fische
+How many legs does a typical adult insect have?|Wie viele Beine besitzt ein typisches erwachsenes Insekt?|6|4|8|10
+Which animal is the tallest living land animal?|Welches Tier ist das höchste lebende Landtier?|Giraffe|Elephant/Elefant|Ostrich/Strauß|Camel/Kamel
+Which of these animals is a marsupial?|Welches dieser Tiere ist ein Beuteltier?|Kangaroo/Känguru|Panda|Tiger|Zebra
+Which of these birds cannot fly?|Welcher dieser Vögel kann nicht fliegen?|Emperor penguin/Kaiserpinguin|Albatross/Albatros|Puffin/Papageitaucher|Gannet/Basstölpel
+Which gas do green plants absorb during photosynthesis?|Welches Gas nehmen grüne Pflanzen bei der Fotosynthese auf?|Carbon dioxide/Kohlendioxid|Helium|Argon|Hydrogen/Wasserstoff
+What do honeybees collect from flowers to make honey?|Was sammeln Honigbienen von Blüten, um Honig herzustellen?|Nectar/Nektar|Bark/Rinde|Roots/Wurzeln|Seeds/Samen
+Which animal is a reptile?|Welches Tier ist ein Reptil?|Crocodile/Krokodil|Frog/Frosch|Dolphin/Delfin|Salamander
+Which ocean animal is a mammal?|Welches Meerestier ist ein Säugetier?|Dolphin/Delfin|Shark/Hai|Octopus/Krake|Jellyfish/Qualle
+What is an animal that eats mainly plants called?|Wie nennt man ein Tier, das sich hauptsächlich von Pflanzen ernährt?|Herbivore/Pflanzenfresser|Carnivore/Fleischfresser|Scavenger/Aasfresser|Parasite/Parasit
+Which biome is characterised by low rainfall?|Welches Biom ist durch geringe Niederschläge gekennzeichnet?|Desert/Wüste|Tropical rainforest/Tropischer Regenwald|Temperate rainforest/Gemäßigter Regenwald|Freshwater marsh/Süßwassersumpf
+Which animal is a monotreme?|Welches Tier ist ein Kloakentier?|Platypus/Schnabeltier|Koala|Wombat|Tasmanian devil/Beutelteufel
+Which animal is the largest living animal by mass?|Welches lebende Tier ist nach Masse das größte?|Blue whale/Blauwal|Fin whale/Finnwal|Whale shark/Walhai|African elephant/Afrikanischer Elefant
+Which organs allow most fish to extract oxygen from water?|Welche Organe ermöglichen den meisten Fischen, Sauerstoff aus Wasser aufzunehmen?|Gills/Kiemen|Lungs/Lungen|Kidneys/Nieren|Fins/Flossen
+Which stage follows the caterpillar stage in a butterfly's life cycle?|Welche Phase folgt bei einem Schmetterling auf das Raupenstadium?|Pupa/Puppe|Egg/Ei|Adult butterfly/Erwachsener Schmetterling|Nymph/Nymphe
+What is a group of wolves commonly called in English?|Wie nennt man eine Gruppe von Wölfen?|Pack/Rudel|Herd/Herde|School/Schwarm|Colony/Kolonie
+Which animal is known for having three hearts?|Welches Tier ist für drei Herzen bekannt?|Octopus/Krake|Lobster/Hummer|Starfish/Seestern|Sea turtle/Meeresschildkröte
+What is the main structural material of most coral reefs?|Aus welchem Material besteht das Gerüst der meisten Korallenriffe hauptsächlich?|Calcium carbonate/Calciumcarbonat|Sodium chloride/Natriumchlorid|Silicon metal/Elementares Silicium|Iron oxide/Eisenoxid
+Which animal is a member of the cat family?|Welches Tier gehört zur Familie der Katzen?|Lynx/Luchs|Wolf|Fox/Fuchs|Hyena/Hyäne
+What is the process of animals moving seasonally between regions called?|Wie nennt man die jahreszeitliche Wanderung von Tieren zwischen Regionen?|Migration/Wanderung|Hibernation/Winterschlaf|Moulting/Häutung|Camouflage/Tarnung
+Which part of a flowering plant typically develops into a fruit?|Welcher Teil einer Blütenpflanze entwickelt sich typischerweise zur Frucht?|Ovary/Fruchtknoten|Petal/Kronblatt|Root tip/Wurzelspitze|Anther/Staubbeutel
+Which animals are the primary pollinators of many flowering crops?|Welche Tiere bestäuben viele blühende Nutzpflanzen hauptsächlich?|Bees/Bienen|Earthworms/Regenwürmer|Snakes/Schlangen|Moles/Maulwürfe
+What is the name for animals active mainly at night?|Wie nennt man Tiere, die hauptsächlich nachts aktiv sind?|Nocturnal/Nachtaktiv|Diurnal/Tagaktiv|Aquatic/Wasserlebend|Arboreal/Baumbewohnend
+Which bird is especially associated with long migrations between Arctic and Antarctic regions?|Welcher Vogel ist besonders für lange Wanderungen zwischen Arktis und Antarktis bekannt?|Arctic tern/Küstenseeschwalbe|Common pheasant/Fasan|European robin/Rotkehlchen|House sparrow/Haussperling
+What is an organism that breaks down dead organic matter called?|Wie nennt man einen Organismus, der totes organisches Material abbaut?|Decomposer/Destruent|Primary producer/Primärproduzent|Pollinator/Bestäuber|Apex predator/Spitzenprädator
+What is the scientific study of birds called?|Wie heißt die wissenschaftliche Erforschung von Vögeln?|Ornithology/Ornithologie|Entomology/Entomologie|Ichthyology/Ichthyologie|Herpetology/Herpetologie
+Which biological term describes a relationship in which both species benefit?|Welcher biologische Begriff bezeichnet eine Beziehung, von der beide Arten profitieren?|Mutualism/Mutualismus|Parasitism/Parasitismus|Predation/Prädation|Competition/Konkurrenz
+Which pigment is mainly responsible for green leaves absorbing light for photosynthesis?|Welches Pigment ist hauptsächlich für die Lichtaufnahme grüner Blätter bei der Fotosynthese verantwortlich?|Chlorophyll|Melanin|Haemoglobin/Hämoglobin|Keratin
+Which family of plants includes peas and beans?|Zu welcher Pflanzenfamilie gehören Erbsen und Bohnen?|Fabaceae|Poaceae|Rosaceae|Asteraceae
+Which group includes spiders and scorpions?|Zu welcher Gruppe gehören Spinnen und Skorpione?|Arachnids/Spinnentiere|Crustaceans/Krebstiere|Insects/Insekten|Molluscs/Weichtiere
+Which process transforms atmospheric nitrogen into biologically usable ammonia?|Welcher Prozess wandelt atmosphärischen Stickstoff in biologisch nutzbares Ammoniak um?|Nitrogen fixation/Stickstofffixierung|Photosynthesis/Fotosynthese|Transpiration|Respiration/Zellatmung
+Which egg-laying mammal has spines and a long snout?|Welches eierlegende Säugetier hat Stacheln und eine lange Schnauze?|Echidna/Ameisenigel|Hedgehog/Igel|Porcupine/Stachelschwein|Armadillo/Gürteltier
+Which biome has permanently frozen subsoil in many regions and little tree growth?|Welches Biom hat in vielen Regionen dauerhaft gefrorenen Untergrund und kaum Baumwuchs?|Tundra|Savanna/Savanne|Mediterranean scrub/Mediterrane Buschlandschaft|Tropical rainforest/Tropischer Regenwald
+What is a lichen commonly formed from?|Woraus besteht eine Flechte üblicherweise?|A fungus and photosynthetic partner/Ein Pilz und ein fotosynthetischer Partner|Two mammals/Zwei Säugetiere|Two flowering plants/Zwei Blütenpflanzen|A fish and a reptile/Ein Fisch und ein Reptil
+What is the term for an animal whose body temperature depends largely on external heat sources?|Wie nennt man ein Tier, dessen Körpertemperatur weitgehend von äußeren Wärmequellen abhängt?|Ectotherm/Ektotherm|Endotherm/Endotherm|Herbivore/Herbivor|Detritivore/Detritivor
+Which tree group produces cones and typically has needle-like leaves?|Welche Baumgruppe bildet Zapfen und hat typischerweise nadelförmige Blätter?|Conifers/Nadelbäume|Palms/Palmen|Mangroves/Mangroven|Tree ferns/Baumfarne
+Which term means a species found naturally only in a particular region?|Welcher Begriff bezeichnet eine Art, die natürlicherweise nur in einer bestimmten Region vorkommt?|Endemic/Endemisch|Invasive/Invasiv|Cosmopolitan/Kosmopolitisch|Migratory/Wandernd

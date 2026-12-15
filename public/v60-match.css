@@ -1,0 +1,83 @@
+/* V60.2: shared match and lobby presentation. */
+body.q60-active #qh36Hub{width:min(1160px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+body.q60-active #qh36Hub .qh36-inner{padding:24px;gap:18px}
+body.q60-active #qh36Hub .qh36-tabs{display:flex;flex-wrap:wrap;gap:8px}
+body.q60-active #qh36Hub .qh36-tabs button{flex:1;min-width:110px}
+.q602-party-layout{display:grid!important;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);align-items:start;gap:18px!important}
+.q602-party-roster,.q602-party-main{display:grid;gap:12px;min-width:0}
+.q602-party-roster>.qh36-box,.q602-party-main>.qh36-box{background:var(--white);padding:18px;border-radius:16px}
+.q602-party-roster .qh36-code{font-size:clamp(21px,3vw,32px);letter-spacing:.08em}
+.q602-party-roster .qh36-members{display:grid;grid-template-columns:1fr;gap:8px}
+.q602-party-roster .qh36-member{min-width:0;overflow-wrap:anywhere}
+.q602-party-main .qh51-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.q602-party-main .qh51-options button{min-height:68px;white-space:normal;padding:10px}
+.q602-party-main .qh51-options button[aria-pressed=true]{border:2px solid var(--green);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 22%,transparent)}
+.q602-party-main progress{width:100%;accent-color:var(--green)}
+.q602-party-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800}
+.q602-party-meta span{background:var(--soft);border-radius:8px;padding:7px 9px}
+#q60 .q602-party-chip{font-size:12px;background:var(--white);color:var(--ink);border:1px solid var(--line);padding:8px 12px}
+.q602-match-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 17px;border:1px solid var(--line);border-radius:15px;background:var(--soft);min-width:0}
+.q602-match-head>div{display:grid;gap:5px;min-width:0}
+.q602-match-head strong{font-size:18px;overflow-wrap:anywhere}
+.q602-match-head small{font-size:12px;color:var(--muted)}
+.q602-phase{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;background:var(--white);border:1px solid var(--line);border-radius:9px;font-size:12px;font-weight:850}
+.q602-phase svg{width:18px;height:18px}
+.q602-match-head progress{width:100%;min-width:90px;height:8px;accent-color:var(--green)}
+body.q60-active :is(#qh36Arcade,#q38Arena)[data-stage=game]{width:min(1380px,calc(100vw - 20px));max-height:calc(100dvh - 20px);border-radius:20px}
+.q602-match-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(200px,270px);gap:16px!important;align-items:start}
+.q602-match-primary,.q602-match-side{display:grid;gap:12px;min-width:0}
+.q602-match-primary{grid-column:1;grid-row:2}
+.q602-match-side{grid-column:2;grid-row:2}
+.q602-match-layout>.q602-match-head{grid-column:1/-1;grid-row:1}
+.q602-match-side :is(.qh36a-scoreboard,.q38-players){display:grid;grid-template-columns:1fr;gap:8px}
+.q602-match-side :is(.qh36a-player,.q38-player){min-width:0;overflow-wrap:anywhere;padding:12px}
+.q602-match-side>h3{margin:0;font-size:16px}
+.q602-match-primary>:is(.qh36a-topline,.q38-top){display:flex;justify-content:space-between;align-items:center;gap:10px}
+.q602-match-primary :is(button,input,select,textarea){max-width:100%;min-width:0}
+.q602-result{background:linear-gradient(125deg,#35216c,#794aca);color:#fff;border-radius:18px;padding:22px;display:grid;gap:12px;min-width:0}
+.q602-result[data-outcome=win]{background:linear-gradient(125deg,#69440f,#ac782b)}
+.q602-result .q602-result-title{display:flex;align-items:center;gap:12px}
+.q602-result .q602-result-title svg{width:42px;height:42px;flex:none;color:#ffdc7a}
+.q602-result h2{font-size:clamp(24px,4vw,35px);margin:0;color:white}
+.q602-result p{margin:0;color:white;font-size:13px}
+.q602-result-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.q602-result-metrics>div{background:#ffffff20;border:1px solid #ffffff28;padding:12px;border-radius:10px;display:grid;gap:4px;min-width:0}
+.q602-result-metrics strong{font-size:clamp(17px,2.4vw,26px);overflow-wrap:anywhere;color:white}
+.q602-result-metrics small{font-size:12px;color:#fff}
+#q17Dialog.q602-conquest-config{width:min(1180px,calc(100vw - 20px));max-height:calc(100dvh - 20px)}
+.q602-map-section{display:grid;gap:12px;padding:16px;background:var(--white);border:1px solid var(--line);border-radius:16px;min-width:0;grid-column:1/-1}
+.q602-map-section h3,.q602-map-section p{margin:0}
+.q602-map-section input{width:100%;min-width:0}
+.q602-map-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-height:360px;overflow:auto;padding:3px}
+.q602-map-grid button{min-width:0;min-height:90px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;white-space:normal;text-align:center;background:var(--soft);color:var(--ink);border:1px solid var(--line);box-shadow:none;padding:10px}
+.q602-map-grid button[aria-pressed=true]{outline:2px solid var(--green);outline-offset:-2px;background:var(--white)}
+.q602-map-grid button svg{width:32px;height:32px;color:var(--green)}
+.q602-map-grid button[hidden]{display:none!important}
+.q602-map-selected{font-weight:800;font-size:13px}
+.q602-map-list{font-size:12px}
+body.q60-active #q17Dialog:has(.q34-wrap) .q602-match-head,body.q60-active #game .q602-match-head,body.q60-active #game .q602-result{margin-bottom:10px}
+@media(max-width:950px){.q602-party-layout{grid-template-columns:minmax(180px,1fr) minmax(0,1.6fr)}.q602-party-main .qh51-options{grid-template-columns:repeat(2,minmax(0,1fr))}.q602-map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){body.q60-active #qh36Hub .qh36-inner{padding:14px;gap:12px}.q602-party-layout,.q602-match-layout{grid-template-columns:1fr!important;gap:12px!important}.q602-match-primary,.q602-match-side{grid-column:1;grid-row:auto}.q602-match-layout>.q602-match-head{grid-row:auto}.q602-match-side{order:2}.q602-match-side :is(.qh36a-scoreboard,.q38-players){grid-template-columns:repeat(2,minmax(0,1fr))}.q602-party-main .qh51-options{grid-template-columns:repeat(2,minmax(0,1fr))}.q602-map-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:275px}.q602-result{padding:15px}.q602-result-metrics>div{padding:8px}.q602-match-head{padding:12px}.q602-party-roster .qh36-members{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.q602-match-head,.q602-result,.q602-map-grid button{animation:none!important;transition:none!important}}
+
+/* V60.5 — real hex board miniatures and gameplay-first Conquest layout. */
+.q602-map-grid button:has(.q605-map-art){min-height:124px;gap:5px}
+.q602-map-grid button .q605-map-art{width:100%;max-width:112px;height:66px;fill:color-mix(in srgb,var(--green) 72%,var(--white));stroke:var(--line);stroke-width:.075}
+.q602-map-grid button[aria-pressed=true] .q605-map-art{fill:var(--green)}
+.q602-map-grid .q605-count{font-size:11px;font-weight:600;color:var(--muted)}
+.q605-winner-details{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--white);min-width:0}
+.q605-winner-details summary{cursor:pointer;font-weight:800}
+.q605-winner-details>.q41-results{margin-top:12px}
+body.q60-active .q34-wrap[data-q605-phase]{min-width:0}
+body.q60-active .q34-wrap[data-q605-phase]>.q34-status:empty{display:none}
+body.q60-active .q34-wrap[data-q605-phase]>.q34-capture-screen{min-width:0}
+@media(min-width:1000px){
+body.q60-active .q34-wrap:is([data-q605-phase=lobby],[data-q605-phase=claim],[data-q605-phase=hold]){grid-template-columns:minmax(165px,230px) minmax(0,1fr);align-items:start;gap:12px}
+body.q60-active .q34-wrap:is([data-q605-phase=lobby],[data-q605-phase=claim],[data-q605-phase=hold])>.q602-match-head,body.q60-active .q34-wrap[data-q605-phase]>.q34-status{grid-column:1/-1}
+body.q60-active .q34-wrap:is([data-q605-phase=lobby],[data-q605-phase=claim],[data-q605-phase=hold])>.q34-hud{grid-column:1;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+body.q60-active .q34-wrap:is([data-q605-phase=lobby],[data-q605-phase=claim],[data-q605-phase=hold])>.q34-hud .q32-score{min-width:0;overflow-wrap:anywhere}
+body.q60-active .q34-wrap:is([data-q605-phase=lobby],[data-q605-phase=claim],[data-q605-phase=hold])>.q34-capture-screen{grid-column:2}
+body.q60-active .q34-wrap:is([data-q605-phase=claim],[data-q605-phase=hold]) .q35-map svg{height:clamp(300px,63dvh,720px)}
+body.q60-active #q17Dialog:has(.q34-wrap[data-q605-phase=lobby]){width:min(1240px,calc(100vw - 24px))}
+}
+@media(max-width:680px){.q602-map-grid button:has(.q605-map-art){min-height:105px}.q602-map-grid button .q605-map-art{height:48px}.q34-wrap[data-q605-phase]>.q34-hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.q34-wrap[data-q605-phase]>.q34-hud .q32-score{min-width:0;overflow-wrap:anywhere}}

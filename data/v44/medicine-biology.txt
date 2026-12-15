@@ -1,0 +1,40 @@
+Which organ pumps blood through the body?|Welches Organ pumpt Blut durch den Körper?|Heart|Herz|Liver/Leber|Kidney/Niere|Stomach/Magen
+Which organs are primarily responsible for gas exchange?|Welche Organe sind hauptsächlich für den Gasaustausch verantwortlich?|Lungs|Lungen|Kidneys/Nieren|Liver/Leber|Spleen/Milz
+Which cells transport oxygen in blood?|Welche Zellen transportieren Sauerstoff im Blut?|Red blood cells|Rote Blutkörperchen|Platelets/Blutplättchen|Neurons/Neuronen|Skin cells/Hautzellen
+Which blood components are particularly important for clot formation?|Welche Blutbestandteile sind besonders wichtig für die Gerinnselbildung?|Platelets|Blutplättchen|Red blood cells/Rote Blutkörperchen|Neurons/Neuronen|Fat cells/Fettzellen
+Which protein binds oxygen in red blood cells?|Welches Protein bindet Sauerstoff in roten Blutkörperchen?|Haemoglobin|Hämoglobin|Collagen/Kollagen|Insulin|Keratin
+Which chamber pumps blood into the systemic circulation?|Welche Herzkammer pumpt Blut in den Körperkreislauf?|Left ventricle|Linke Herzkammer|Right ventricle/Rechte Herzkammer|Left atrium/Linker Vorhof|Right atrium/Rechter Vorhof
+Which vessel carries blood from the right ventricle to the lungs?|Welches Gefäß führt Blut von der rechten Herzkammer zur Lunge?|Pulmonary artery|Lungenarterie|Aorta|Pulmonary vein/Lungenvene|Vena cava/Hohlvene
+What are the tiny air sacs in the lungs called?|Wie heißen die kleinen Luftbläschen in der Lunge?|Alveoli|Alveolen|Bronchi/Bronchien|Nephrons/Nephrone|Villi/Zotten
+Which muscle is the main muscle of inspiration at rest?|Welcher Muskel ist in Ruhe der wichtigste Einatemmuskel?|Diaphragm|Zwerchfell|Biceps/Bizeps|Triceps/Trizeps|Quadriceps/Quadrizeps
+Which organ produces bile?|Welches Organ produziert Galle?|Liver|Leber|Gallbladder/Gallenblase|Pancreas/Bauchspeicheldrüse|Stomach/Magen
+Where is bile mainly stored?|Wo wird Galle hauptsächlich gespeichert?|Gallbladder|Gallenblase|Spleen/Milz|Kidney/Niere|Heart/Herz
+Which organ produces insulin?|Welches Organ produziert Insulin?|Pancreas|Bauchspeicheldrüse|Thyroid/Schilddrüse|Liver/Leber|Spleen/Milz
+Which organ filters blood to produce urine?|Welches Organ filtert Blut zur Bildung von Urin?|Kidney|Niere|Lung/Lunge|Stomach/Magen|Heart/Herz
+What is the kidney's functional filtration unit called?|Wie heißt die funktionelle Filtereinheit der Niere?|Nephron|Nephron|Neuron|Alveolus/Alveole|Sarcomere/Sarkomer
+Which part of the digestive tract absorbs most nutrients?|Welcher Teil des Verdauungstrakts nimmt die meisten Nährstoffe auf?|Small intestine|Dünndarm|Oesophagus/Speiseröhre|Large intestine/Dickdarm|Rectum/Mastdarm
+What organ forms the body’s external protective covering?|Welches Organ bildet die äußere Schutzhülle des Körpers?|Skin|Haut|Liver/Leber|Heart/Herz|Brain/Gehirn
+Which bone is in the upper arm?|Welcher Knochen liegt im Oberarm?|Humerus|Oberarmknochen|Femur/Oberschenkelknochen|Tibia/Schienbein|Fibula/Wadenbein
+Which bone is the thigh bone?|Welcher Knochen ist der Oberschenkelknochen?|Femur|Femur|Radius/Speiche|Ulna/Elle|Humerus/Oberarmknochen
+Which bone protects the brain?|Welche knöcherne Struktur schützt das Gehirn?|Skull|Schädel|Pelvis/Becken|Sternum/Brustbein|Scapula/Schulterblatt
+What connects muscle to bone?|Was verbindet Muskeln mit Knochen?|Tendon|Sehne|Artery/Arterie|Ligament/Band|Cartilage/Knorpel
+What connects one bone to another at many joints?|Was verbindet an vielen Gelenken einen Knochen mit einem anderen?|Ligament|Band|Tendon/Sehne|Vein/Vene|Nerve/Nerv
+What is the basic functional cell of the nervous system?|Was ist die grundlegende Funktionseinheit des Nervensystems?|Neuron|Neuron|Erythrocyte/Erythrozyt|Platelet/Thrombozyt|Adipocyte/Adipozyt
+Which part of the brain helps coordinate balance and movement?|Welcher Gehirnteil hilft bei der Koordination von Gleichgewicht und Bewegung?|Cerebellum|Kleinhirn|Thalamus|Hypothalamus|Pituitary gland/Hirnanhangsdrüse
+What does the optic nerve transmit?|Was überträgt der Sehnerv?|Visual signals|Visuelle Signale|Sound signals/Schallsignale|Blood/Blut|Digestive enzymes/Verdauungsenzyme
+Which structure regulates the amount of light entering the eye?|Welche Struktur reguliert die ins Auge einfallende Lichtmenge?|Iris|Iris|Retina/Netzhaut|Cornea/Hornhaut|Optic nerve/Sehnerv
+What is the main function of mitochondria?|Was ist die Hauptfunktion der Mitochondrien?|ATP production through cellular respiration|ATP-Produktion durch Zellatmung|Storing all genetic information/Speicherung aller Erbinformation|Producing bile/Gallenproduktion|Making antibodies/Antikörperbildung
+Which molecule carries hereditary information?|Welches Molekül trägt Erbinformationen?|DNA|DNA|Glucose/Glukose|Cholesterol/Cholesterin|Water/Wasser
+What is the usual number of chromosomes in a human somatic cell?|Wie viele Chromosomen hat eine menschliche Körperzelle normalerweise?|46|46|23|44|48
+Which cell structures make proteins?|Welche Zellstrukturen stellen Proteine her?|Ribosomes|Ribosomen|Lysosomes/Lysosomen|Centrioles/Zentriolen|Cilia/Zilien
+Which vitamin can the skin produce when exposed to UVB light?|Welches Vitamin kann die Haut unter UVB-Licht bilden?|Vitamin D|Vitamin D|Vitamin C|Vitamin B12|Vitamin K
+Which vitamin is required for normal synthesis of several clotting factors?|Welches Vitamin ist für die normale Bildung mehrerer Gerinnungsfaktoren nötig?|Vitamin K|Vitamin K|Vitamin C|Vitamin A|Vitamin B1
+What is the main role of antibodies?|Was ist die Hauptaufgabe von Antikörpern?|Recognise and bind specific antigens|Bestimmte Antigene erkennen und binden|Transport oxygen/Sauerstoff transportieren|Produce urine/Urin bilden|Digest fats/Fette verdauen
+Which type of microorganism is targeted by antibiotics?|Welche Art von Mikroorganismen wird durch Antibiotika bekämpft?|Bacteria|Bakterien|Viruses/Viren|Allergens/Allergene|Human cells/Menschliche Zellen
+What does an antigen stimulate in an adaptive immune response?|Was löst ein Antigen bei der adaptiven Immunantwort aus?|A specific immune response|Eine spezifische Immunantwort|Bone growth/Knochenwachstum|Bile storage/Gallenspeicherung|Muscle contraction/Muskelkontraktion
+What is fibrin's role in coagulation?|Welche Rolle spielt Fibrin bei der Gerinnung?|Forms a mesh stabilising the clot|Bildet ein Netz zur Stabilisierung des Gerinnsels|Carries oxygen/Transportiert Sauerstoff|Produces insulin/Bildet Insulin|Breaks down food/Spaltet Nahrung
+Which enzyme converts fibrinogen to fibrin?|Welches Enzym wandelt Fibrinogen in Fibrin um?|Thrombin|Thrombin|Amylase|Lipase|Pepsin
+Which endocrine gland produces thyroid hormones?|Welche Hormondrüse bildet Schilddrüsenhormone?|Thyroid gland|Schilddrüse|Adrenal gland/Nebenniere|Pancreas/Bauchspeicheldrüse|Pineal gland/Zirbeldrüse
+Which blood group system includes A, B, AB and O?|Welches Blutgruppensystem umfasst A, B, AB und 0?|ABO|AB0|Rh|Kell|Duffy
+What does systolic blood pressure refer to?|Worauf bezieht sich der systolische Blutdruck?|Pressure during ventricular contraction|Druck während der Herzkammerkontraktion|Pressure only during ventricular relaxation/Druck nur während der Kammerentspannung|Blood oxygen content/Sauerstoffgehalt des Blutes|Blood glucose concentration/Blutzuckerkonzentration
+What does homeostasis mean?|Was bedeutet Homöostase?|Maintaining a relatively stable internal environment|Aufrechterhaltung eines relativ stabilen inneren Milieus|Continuous bone breakdown/Ständiger Knochenabbau|Complete absence of movement/Völlige Bewegungslosigkeit|Genetic mutation/Genetische Mutation

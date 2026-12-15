@@ -1,0 +1,2706 @@
+{
+  "everyday-practical": [
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A 500 g packet costs £2. What is its price per kilogram?",
+      "options": [
+        "£4",
+        "£1",
+        "£2.50",
+        "£10"
+      ],
+      "de": {
+        "text": "Eine 500-g-Packung kostet £2. Wie viel kostet ein Kilogramm?",
+        "options": [
+          "£4",
+          "£1",
+          "£2.50",
+          "£10"
+        ],
+        "explanation": "£4"
+      },
+      "explanation": "£4",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A bus leaves at 14:35 and takes 48 minutes. When does it arrive?",
+      "options": [
+        "15:23",
+        "15:13",
+        "15:33",
+        "14:83"
+      ],
+      "de": {
+        "text": "Ein Bus fährt um 14:35 Uhr ab und braucht 48 Minuten. Wann kommt er an?",
+        "options": [
+          "15:23",
+          "15:13",
+          "15:33",
+          "14:83"
+        ],
+        "explanation": "15:23"
+      },
+      "explanation": "15:23",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "How many millilitres make 1.5 litres?",
+      "options": [
+        "1500",
+        "150",
+        "15",
+        "15000"
+      ],
+      "de": {
+        "text": "Wie viele Milliliter ergeben 1,5 Liter?",
+        "options": [
+          "1500",
+          "150",
+          "15",
+          "15000"
+        ],
+        "explanation": "1500"
+      },
+      "explanation": "1500",
+      "source": "https://www.nist.gov/pml/owm/metric-si/si-units"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which household tool is intended for measuring a shelf's length?",
+      "options": [
+        "Tape measure",
+        "Spirit level",
+        "Spanner",
+        "Paint roller"
+      ],
+      "de": {
+        "text": "Welches Haushaltswerkzeug dient zum Messen der Länge eines Regals?",
+        "options": [
+          "Maßband",
+          "Wasserwaage",
+          "Schraubenschlüssel",
+          "Farbroller"
+        ],
+        "explanation": "Maßband"
+      },
+      "explanation": "Tape measure",
+      "source": "https://www.britannica.com/technology/hand-tool"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a spirit level help you check?",
+      "options": [
+        "Whether a surface is horizontal",
+        "Electrical voltage",
+        "Air temperature",
+        "Wood hardness"
+      ],
+      "de": {
+        "text": "Was lässt sich mit einer Wasserwaage prüfen?",
+        "options": [
+          "Ob eine Fläche waagerecht ist",
+          "Elektrische Spannung",
+          "Lufttemperatur",
+          "Holzhärte"
+        ],
+        "explanation": "Ob eine Fläche waagerecht ist"
+      },
+      "explanation": "Whether a surface is horizontal",
+      "source": "https://www.britannica.com/technology/hand-tool"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the main purpose of a smoke alarm?",
+      "options": [
+        "Early warning of smoke",
+        "Detecting a water leak",
+        "Measuring humidity",
+        "Controlling heating"
+      ],
+      "de": {
+        "text": "Was ist der Hauptzweck eines Rauchmelders?",
+        "options": [
+          "Frühwarnung bei Rauch",
+          "Erkennen eines Wasserlecks",
+          "Messen der Luftfeuchtigkeit",
+          "Regeln der Heizung"
+        ],
+        "explanation": "Frühwarnung bei Rauch"
+      },
+      "explanation": "Early warning of smoke",
+      "source": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which document normally records the items and prices paid in a shop?",
+      "options": [
+        "Receipt",
+        "Passport",
+        "Calendar",
+        "Warranty card"
+      ],
+      "de": {
+        "text": "Welches Dokument listet normalerweise die gekauften Artikel und Preise auf?",
+        "options": [
+          "Kassenbon",
+          "Reisepass",
+          "Kalender",
+          "Garantiekarte"
+        ],
+        "explanation": "Kassenbon"
+      },
+      "explanation": "Receipt",
+      "source": "https://www.moneyhelper.org.uk/en/everyday-money/budgeting"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which direction is opposite north-east?",
+      "options": [
+        "South-west",
+        "North-west",
+        "South-east",
+        "North"
+      ],
+      "de": {
+        "text": "Welche Himmelsrichtung liegt Nordosten gegenüber?",
+        "options": [
+          "Südwesten",
+          "Nordwesten",
+          "Südosten",
+          "Norden"
+        ],
+        "explanation": "Südwesten"
+      },
+      "explanation": "South-west",
+      "source": "https://www.ordnancesurvey.co.uk/"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which item is best suited for drying clean dishes?",
+      "options": [
+        "Clean tea towel",
+        "Paintbrush",
+        "Door mat",
+        "Sandpaper"
+      ],
+      "de": {
+        "text": "Welcher Gegenstand eignet sich zum Abtrocknen von sauberem Geschirr?",
+        "options": [
+          "Sauberes Geschirrtuch",
+          "Pinsel",
+          "Fußmatte",
+          "Schleifpapier"
+        ],
+        "explanation": "Sauberes Geschirrtuch"
+      },
+      "explanation": "Clean tea towel",
+      "source": "https://www.britannica.com/technology/home-appliance"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a calendar entry marked 09:00–09:45 reserve?",
+      "options": [
+        "45 minutes",
+        "15 minutes",
+        "90 minutes",
+        "1 hour 45 minutes"
+      ],
+      "de": {
+        "text": "Welchen Zeitraum reserviert ein Kalendereintrag von 09:00 bis 09:45 Uhr?",
+        "options": [
+          "45 Minuten",
+          "15 Minuten",
+          "90 Minuten",
+          "1 Stunde 45 Minuten"
+        ],
+        "explanation": "45 Minuten"
+      },
+      "explanation": "45 minutes",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which is a common unit of electrical energy billed by suppliers?",
+      "options": [
+        "Kilowatt-hour",
+        "Volt",
+        "Ampere",
+        "Degree Celsius"
+      ],
+      "de": {
+        "text": "Welche Einheit wird häufig zur Abrechnung elektrischer Energie verwendet?",
+        "options": [
+          "Kilowattstunde",
+          "Volt",
+          "Ampere",
+          "Grad Celsius"
+        ],
+        "explanation": "Kilowattstunde"
+      },
+      "explanation": "Kilowatt-hour",
+      "source": "https://www.nist.gov/pml/owm/metric-si/si-units"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a password manager primarily help you do?",
+      "options": [
+        "Store and manage unique passwords",
+        "Increase Wi-Fi range",
+        "Charge a battery",
+        "Print documents"
+      ],
+      "de": {
+        "text": "Wobei hilft ein Passwortmanager hauptsächlich?",
+        "options": [
+          "Einzigartige Passwörter speichern und verwalten",
+          "WLAN-Reichweite erhöhen",
+          "Einen Akku aufladen",
+          "Dokumente drucken"
+        ],
+        "explanation": "Einzigartige Passwörter speichern und verwalten"
+      },
+      "explanation": "Store and manage unique passwords",
+      "source": "https://edu.gcfglobal.org/en/topics/computers/"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which action normally undoes the last edit on a Windows computer?",
+      "options": [
+        "Ctrl+Z",
+        "Ctrl+P",
+        "Ctrl+S",
+        "Ctrl+F"
+      ],
+      "de": {
+        "text": "Welche Aktion macht unter Windows normalerweise die letzte Bearbeitung rückgängig?",
+        "options": [
+          "Strg+Z",
+          "Strg+P",
+          "Strg+S",
+          "Strg+F"
+        ],
+        "explanation": "Strg+Z"
+      },
+      "explanation": "Ctrl+Z",
+      "source": "https://edu.gcfglobal.org/en/topics/computers/"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does the tare button on a kitchen scale do?",
+      "options": [
+        "Zeroes the displayed weight",
+        "Changes grams into minutes",
+        "Measures temperature",
+        "Doubles the weight"
+      ],
+      "de": {
+        "text": "Was bewirkt die Tara-Taste einer Küchenwaage?",
+        "options": [
+          "Setzt das angezeigte Gewicht auf null",
+          "Wandelt Gramm in Minuten um",
+          "Misst die Temperatur",
+          "Verdoppelt das Gewicht"
+        ],
+        "explanation": "Setzt das angezeigte Gewicht auf null"
+      },
+      "explanation": "Zeroes the displayed weight",
+      "source": "https://www.britannica.com/technology/hand-tool"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which container material is usually transparent and rigid?",
+      "options": [
+        "Clear glass",
+        "Cardboard",
+        "Opaque rubber",
+        "Wood"
+      ],
+      "de": {
+        "text": "Welches Behältermaterial ist meist durchsichtig und formstabil?",
+        "options": [
+          "Klarglas",
+          "Pappe",
+          "Undurchsichtiger Gummi",
+          "Holz"
+        ],
+        "explanation": "Klarglas"
+      },
+      "explanation": "Clear glass",
+      "source": "https://www.britannica.com/technology/home-appliance"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A recipe serves four. How much of a 200 g ingredient is needed for six servings?",
+      "options": [
+        "300 g",
+        "250 g",
+        "400 g",
+        "150 g"
+      ],
+      "de": {
+        "text": "Ein Rezept reicht für vier Personen. Wie viel einer 200-g-Zutat braucht man für sechs Portionen?",
+        "options": [
+          "300 g",
+          "250 g",
+          "400 g",
+          "150 g"
+        ],
+        "explanation": "300 g"
+      },
+      "explanation": "300 g",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a 25% discount on £80 reduce the price to?",
+      "options": [
+        "£60",
+        "£55",
+        "£65",
+        "£20"
+      ],
+      "de": {
+        "text": "Auf welchen Preis sinken £80 bei 25 Prozent Rabatt?",
+        "options": [
+          "£60",
+          "£55",
+          "£65",
+          "£20"
+        ],
+        "explanation": "£60"
+      },
+      "explanation": "£60",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which household device typically detects carbon monoxide?",
+      "options": [
+        "CO alarm",
+        "Water meter",
+        "Thermostat",
+        "Hygrometer"
+      ],
+      "de": {
+        "text": "Welches Haushaltsgerät erkennt normalerweise Kohlenmonoxid?",
+        "options": [
+          "CO-Melder",
+          "Wasserzähler",
+          "Thermostat",
+          "Hygrometer"
+        ],
+        "explanation": "CO-Melder"
+      },
+      "explanation": "CO alarm",
+      "source": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A map scale is 1:25,000. What real distance does 4 cm represent?",
+      "options": [
+        "1 km",
+        "100 m",
+        "10 km",
+        "250 m"
+      ],
+      "de": {
+        "text": "Ein Kartenmaßstab beträgt 1:25.000. Welcher realen Entfernung entsprechen 4 cm?",
+        "options": [
+          "1 km",
+          "100 m",
+          "10 km",
+          "250 m"
+        ],
+        "explanation": "1 km"
+      },
+      "explanation": "1 km",
+      "source": "https://www.ordnancesurvey.co.uk/"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which is the cheapest per 100 g: 250 g for £1.50, 500 g for £2.80, 1 kg for £6, or 100 g for £0.75?",
+      "options": [
+        "500 g for £2.80",
+        "250 g for £1.50",
+        "1 kg for £6",
+        "100 g for £0.75"
+      ],
+      "de": {
+        "text": "Welche Packung ist pro 100 g am günstigsten: 250 g für £1,50, 500 g für £2,80, 1 kg für £6 oder 100 g für £0,75?",
+        "options": [
+          "500 g für £2,80",
+          "250 g für £1,50",
+          "1 kg für £6",
+          "100 g für £0,75"
+        ],
+        "explanation": "500 g für £2,80"
+      },
+      "explanation": "500 g for £2.80",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which part of a bicycle primarily transfers pedal motion to the rear wheel on a conventional chain-driven bicycle?",
+      "options": [
+        "Chain",
+        "Brake lever",
+        "Mudguard",
+        "Saddle"
+      ],
+      "de": {
+        "text": "Welches Teil überträgt bei einem herkömmlichen Fahrrad mit Kettenantrieb die Pedalbewegung auf das Hinterrad?",
+        "options": [
+          "Kette",
+          "Bremshebel",
+          "Schutzblech",
+          "Sattel"
+        ],
+        "explanation": "Kette"
+      },
+      "explanation": "Chain",
+      "source": "https://www.britannica.com/technology/hand-tool"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a file ending in .zip typically contain?",
+      "options": [
+        "An archive of compressed files",
+        "Only an audio recording",
+        "A live video call",
+        "A printer driver exclusively"
+      ],
+      "de": {
+        "text": "Was enthält eine Datei mit der Endung .zip normalerweise?",
+        "options": [
+          "Ein Archiv komprimierter Dateien",
+          "Nur eine Tonaufnahme",
+          "Einen laufenden Videoanruf",
+          "Ausschließlich einen Druckertreiber"
+        ],
+        "explanation": "Ein Archiv komprimierter Dateien"
+      },
+      "explanation": "An archive of compressed files",
+      "source": "https://edu.gcfglobal.org/en/topics/computers/"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does BCC in an email do?",
+      "options": [
+        "Hides BCC recipients' addresses from other recipients",
+        "Deletes attachments",
+        "Marks every message as spam",
+        "Encrypts all messages automatically"
+      ],
+      "de": {
+        "text": "Was bewirkt BCC in einer E-Mail?",
+        "options": [
+          "Verbirgt die BCC-Adressen vor anderen Empfängern",
+          "Löscht Anhänge",
+          "Markiert jede Nachricht als Spam",
+          "Verschlüsselt automatisch alle Nachrichten"
+        ],
+        "explanation": "Verbirgt die BCC-Adressen vor anderen Empfängern"
+      },
+      "explanation": "Hides BCC recipients' addresses from other recipients",
+      "source": "https://edu.gcfglobal.org/en/topics/computers/"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which feature on a phone can show its approximate position on a map?",
+      "options": [
+        "Location services",
+        "Screen brightness",
+        "Silent mode",
+        "Airplane mode"
+      ],
+      "de": {
+        "text": "Welche Funktion eines Handys kann seinen ungefähren Standort auf einer Karte anzeigen?",
+        "options": [
+          "Standortdienste",
+          "Bildschirmhelligkeit",
+          "Lautlosmodus",
+          "Flugmodus"
+        ],
+        "explanation": "Standortdienste"
+      },
+      "explanation": "Location services",
+      "source": "https://edu.gcfglobal.org/en/topics/computers/"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A 2 kW heater operates at full power for 30 minutes. How much energy does it use?",
+      "options": [
+        "1 kWh",
+        "2 kWh",
+        "4 kWh",
+        "0.25 kWh"
+      ],
+      "de": {
+        "text": "Ein 2-kW-Heizgerät läuft 30 Minuten mit voller Leistung. Wie viel Energie verbraucht es?",
+        "options": [
+          "1 kWh",
+          "2 kWh",
+          "4 kWh",
+          "0,25 kWh"
+        ],
+        "explanation": "1 kWh"
+      },
+      "explanation": "1 kWh",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A floor is 3 m by 4 m. What is its area?",
+      "options": [
+        "12 m²",
+        "7 m²",
+        "14 m²",
+        "24 m²"
+      ],
+      "de": {
+        "text": "Ein Boden ist 3 m mal 4 m groß. Wie groß ist seine Fläche?",
+        "options": [
+          "12 m²",
+          "7 m²",
+          "14 m²",
+          "24 m²"
+        ],
+        "explanation": "12 m²"
+      },
+      "explanation": "12 m²",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the main purpose of a refrigerator thermostat?",
+      "options": [
+        "Regulating temperature",
+        "Measuring food weight",
+        "Removing all microbes",
+        "Producing hot water"
+      ],
+      "de": {
+        "text": "Was ist der Hauptzweck eines Kühlschrankthermostats?",
+        "options": [
+          "Regelung der Temperatur",
+          "Messen des Lebensmittelgewichts",
+          "Entfernen aller Mikroorganismen",
+          "Erzeugen von Warmwasser"
+        ],
+        "explanation": "Regelung der Temperatur"
+      },
+      "explanation": "Regulating temperature",
+      "source": "https://www.britannica.com/technology/home-appliance"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the purpose of a backup copy of a file?",
+      "options": [
+        "Restore data after loss",
+        "Reduce monitor brightness",
+        "Make Wi-Fi faster",
+        "Change the keyboard layout"
+      ],
+      "de": {
+        "text": "Wozu dient eine Sicherungskopie einer Datei?",
+        "options": [
+          "Daten nach einem Verlust wiederherstellen",
+          "Bildschirmhelligkeit verringern",
+          "WLAN schneller machen",
+          "Tastaturbelegung ändern"
+        ],
+        "explanation": "Daten nach einem Verlust wiederherstellen"
+      },
+      "explanation": "Restore data after loss",
+      "source": "https://edu.gcfglobal.org/en/topics/computers/"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which household tool is designed to grip and turn a hexagonal nut?",
+      "options": [
+        "Spanner",
+        "Chisel",
+        "Paint scraper",
+        "Measuring jug"
+      ],
+      "de": {
+        "text": "Welches Haushaltswerkzeug ist zum Greifen und Drehen einer Sechskantmutter gedacht?",
+        "options": [
+          "Schraubenschlüssel",
+          "Meißel",
+          "Farbschaber",
+          "Messbecher"
+        ],
+        "explanation": "Schraubenschlüssel"
+      },
+      "explanation": "Spanner",
+      "source": "https://www.britannica.com/technology/hand-tool"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the perimeter of a rectangular garden 8 m long and 5 m wide?",
+      "options": [
+        "26 m",
+        "40 m",
+        "13 m",
+        "80 m"
+      ],
+      "de": {
+        "text": "Wie groß ist der Umfang eines 8 m langen und 5 m breiten rechteckigen Gartens?",
+        "options": [
+          "26 m",
+          "40 m",
+          "13 m",
+          "80 m"
+        ],
+        "explanation": "26 m"
+      },
+      "explanation": "26 m",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which measuring instrument indicates air pressure?",
+      "options": [
+        "Barometer",
+        "Hygrometer",
+        "Thermometer",
+        "Odometer"
+      ],
+      "de": {
+        "text": "Welches Messinstrument zeigt den Luftdruck an?",
+        "options": [
+          "Barometer",
+          "Hygrometer",
+          "Thermometer",
+          "Kilometerzähler"
+        ],
+        "explanation": "Barometer"
+      },
+      "explanation": "Barometer",
+      "source": "https://www.nist.gov/pml/owm/metric-si/si-units"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which weather measurement is given as relative humidity in percent?",
+      "options": [
+        "Water vapour relative to saturation",
+        "Wind direction",
+        "Air pressure",
+        "Rainfall depth"
+      ],
+      "de": {
+        "text": "Welche Wettergröße wird als relative Feuchte in Prozent angegeben?",
+        "options": [
+          "Wasserdampfgehalt relativ zur Sättigung",
+          "Windrichtung",
+          "Luftdruck",
+          "Niederschlagshöhe"
+        ],
+        "explanation": "Wasserdampfgehalt relativ zur Sättigung"
+      },
+      "explanation": "Water vapour relative to saturation",
+      "source": "https://www.nist.gov/pml/owm/metric-si/si-units"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does the HTTPS padlock primarily indicate about a website connection?",
+      "options": [
+        "The connection is encrypted",
+        "Every claim on the site is true",
+        "The site never tracks visitors",
+        "Everything sold is genuine"
+      ],
+      "de": {
+        "text": "Was zeigt das HTTPS-Schlosssymbol hauptsächlich über die Website-Verbindung an?",
+        "options": [
+          "Die Verbindung ist verschlüsselt",
+          "Alle Aussagen der Website sind wahr",
+          "Die Website verfolgt nie Besucher",
+          "Alle verkauften Waren sind echt"
+        ],
+        "explanation": "Die Verbindung ist verschlüsselt"
+      },
+      "explanation": "The connection is encrypted",
+      "source": "https://developer.mozilla.org/en-US/docs/Glossary/HTTPS"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A room needs 2.5 litres of paint. Each tin holds 750 ml. What is the smallest number of whole tins needed?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "de": {
+        "text": "Ein Raum benötigt 2,5 Liter Farbe. Eine Dose enthält 750 ml. Wie viele ganze Dosen braucht man mindestens?",
+        "options": [
+          "4",
+          "3",
+          "2",
+          "5"
+        ],
+        "explanation": "4"
+      },
+      "explanation": "4",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Two people split a £48 bill in a 3:1 ratio. What is the larger share?",
+      "options": [
+        "£36",
+        "£32",
+        "£24",
+        "£12"
+      ],
+      "de": {
+        "text": "Zwei Personen teilen £48 im Verhältnis 3:1. Wie groß ist der größere Anteil?",
+        "options": [
+          "£36",
+          "£32",
+          "£24",
+          "£12"
+        ],
+        "explanation": "£36"
+      },
+      "explanation": "£36",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A cyclist travels 18 km in 45 minutes. What is the average speed?",
+      "options": [
+        "24 km/h",
+        "18 km/h",
+        "27 km/h",
+        "12 km/h"
+      ],
+      "de": {
+        "text": "Ein Radfahrer fährt 18 km in 45 Minuten. Wie hoch ist die Durchschnittsgeschwindigkeit?",
+        "options": [
+          "24 km/h",
+          "18 km/h",
+          "27 km/h",
+          "12 km/h"
+        ],
+        "explanation": "24 km/h"
+      },
+      "explanation": "24 km/h",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A recipe uses 3 parts flour to 2 parts water by mass. How much water is needed for 450 g flour?",
+      "options": [
+        "300 g",
+        "225 g",
+        "675 g",
+        "150 g"
+      ],
+      "de": {
+        "text": "Ein Rezept verwendet Mehl und Wasser im Massenverhältnis 3:2. Wie viel Wasser braucht man für 450 g Mehl?",
+        "options": [
+          "300 g",
+          "225 g",
+          "675 g",
+          "150 g"
+        ],
+        "explanation": "300 g"
+      },
+      "explanation": "300 g",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A train is scheduled for 18:10 but is 35 minutes late. You need a 12-minute transfer. What is the earliest feasible departure after that transfer?",
+      "options": [
+        "18:57",
+        "18:45",
+        "18:47",
+        "19:07"
+      ],
+      "de": {
+        "text": "Ein Zug soll um 18:10 Uhr ankommen, ist aber 35 Minuten verspätet. Der Umstieg dauert 12 Minuten. Wann ist die früheste mögliche Abfahrt?",
+        "options": [
+          "18:57",
+          "18:45",
+          "18:47",
+          "19:07"
+        ],
+        "explanation": "18:57"
+      },
+      "explanation": "18:57",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which type of image format commonly supports lossless compression and transparency?",
+      "options": [
+        "PNG",
+        "JPEG",
+        "MP3",
+        "TXT"
+      ],
+      "de": {
+        "text": "Welches Bildformat unterstützt üblicherweise verlustfreie Kompression und Transparenz?",
+        "options": [
+          "PNG",
+          "JPEG",
+          "MP3",
+          "TXT"
+        ],
+        "explanation": "PNG"
+      },
+      "explanation": "PNG",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "If 1 kWh costs £0.30, what does a 500 W device cost to run for 8 hours at constant power?",
+      "options": [
+        "£1.20",
+        "£0.15",
+        "£2.40",
+        "£4.00"
+      ],
+      "de": {
+        "text": "Wenn 1 kWh £0,30 kostet, was kosten 8 Stunden Betrieb eines 500-W-Geräts bei konstanter Leistung?",
+        "options": [
+          "£1,20",
+          "£0,15",
+          "£2,40",
+          "£4,00"
+        ],
+        "explanation": "£1,20"
+      },
+      "explanation": "£1.20",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A rectangular box measures 20 cm by 30 cm by 40 cm. What is its capacity in litres?",
+      "options": [
+        "24 L",
+        "2.4 L",
+        "240 L",
+        "90 L"
+      ],
+      "de": {
+        "text": "Eine rechteckige Kiste misst 20 cm mal 30 cm mal 40 cm. Wie groß ist ihr Volumen in Litern?",
+        "options": [
+          "24 L",
+          "2,4 L",
+          "240 L",
+          "90 L"
+        ],
+        "explanation": "24 L"
+      },
+      "explanation": "24 L",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A 15% increase takes a price from £40 to what value?",
+      "options": [
+        "£46",
+        "£55",
+        "£44",
+        "£60"
+      ],
+      "de": {
+        "text": "Auf welchen Betrag steigt ein Preis von £40 bei einer Erhöhung um 15 Prozent?",
+        "options": [
+          "£46",
+          "£55",
+          "£44",
+          "£60"
+        ],
+        "explanation": "£46"
+      },
+      "explanation": "£46",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A shop gives 20% off and then another 10% off the reduced price. What is the combined discount?",
+      "options": [
+        "28%",
+        "30%",
+        "32%",
+        "18%"
+      ],
+      "de": {
+        "text": "Ein Geschäft gibt 20 Prozent Rabatt und danach weitere 10 Prozent auf den reduzierten Preis. Wie groß ist der Gesamtrabatt?",
+        "options": [
+          "28%",
+          "30%",
+          "32%",
+          "18%"
+        ],
+        "explanation": "28%"
+      },
+      "explanation": "28%",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A wall is 2.4 m high and 5 m wide. A 2 m² doorway is unpainted. What area needs painting on one side?",
+      "options": [
+        "10 m²",
+        "12 m²",
+        "7.4 m²",
+        "14 m²"
+      ],
+      "de": {
+        "text": "Eine Wand ist 2,4 m hoch und 5 m breit. Eine Türöffnung von 2 m² bleibt ungestrichen. Welche Fläche muss einseitig gestrichen werden?",
+        "options": [
+          "10 m²",
+          "12 m²",
+          "7,4 m²",
+          "14 m²"
+        ],
+        "explanation": "10 m²"
+      },
+      "explanation": "10 m²",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which change normally reduces the file size of a JPEG image without changing pixel dimensions?",
+      "options": [
+        "Lower JPEG quality",
+        "Changing the filename",
+        "Moving the file into another folder",
+        "Increasing monitor resolution"
+      ],
+      "de": {
+        "text": "Welche Änderung verringert normalerweise die Dateigröße eines JPEG-Bildes ohne Änderung der Pixelmaße?",
+        "options": [
+          "Niedrigere JPEG-Qualität",
+          "Ändern des Dateinamens",
+          "Verschieben in einen anderen Ordner",
+          "Erhöhen der Bildschirmauflösung"
+        ],
+        "explanation": "Niedrigere JPEG-Qualität"
+      },
+      "explanation": "Lower JPEG quality",
+      "source": "https://edu.gcfglobal.org/en/topics/computers/"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A 12 L bucket is filled at 1.5 L per minute. How long will filling take at a constant rate?",
+      "options": [
+        "8 minutes",
+        "18 minutes",
+        "6 minutes",
+        "12 minutes"
+      ],
+      "de": {
+        "text": "Ein 12-L-Eimer wird mit 1,5 L pro Minute gefüllt. Wie lange dauert das bei konstantem Durchfluss?",
+        "options": [
+          "8 Minuten",
+          "18 Minuten",
+          "6 Minuten",
+          "12 Minuten"
+        ],
+        "explanation": "8 Minuten"
+      },
+      "explanation": "8 minutes",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A bag of 24 identical items costs £9.60. What is the unit price?",
+      "options": [
+        "£0.40",
+        "£0.24",
+        "£0.96",
+        "£0.60"
+      ],
+      "de": {
+        "text": "Ein Beutel mit 24 gleichen Artikeln kostet £9,60. Wie hoch ist der Stückpreis?",
+        "options": [
+          "£0,40",
+          "£0,24",
+          "£0,96",
+          "£0,60"
+        ],
+        "explanation": "£0,40"
+      },
+      "explanation": "£0.40",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which scale reading corresponds to 0.075 kg?",
+      "options": [
+        "75 g",
+        "7.5 g",
+        "750 g",
+        "0.75 g"
+      ],
+      "de": {
+        "text": "Welche Waagenanzeige entspricht 0,075 kg?",
+        "options": [
+          "75 g",
+          "7,5 g",
+          "750 g",
+          "0,75 g"
+        ],
+        "explanation": "75 g"
+      },
+      "explanation": "75 g",
+      "source": "https://www.nist.gov/pml/owm/metric-si/si-units"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "If a 10 m cable is cut into pieces of 80 cm, how many complete pieces can be obtained?",
+      "options": [
+        "12",
+        "13",
+        "8",
+        "10"
+      ],
+      "de": {
+        "text": "Ein 10-m-Kabel wird in 80-cm-Stücke geteilt. Wie viele vollständige Stücke erhält man?",
+        "options": [
+          "12",
+          "13",
+          "8",
+          "10"
+        ],
+        "explanation": "12"
+      },
+      "explanation": "12",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Everyday practical knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Three bulbs rated 8 W each run for 5 hours. How much electrical energy do they use in total?",
+      "options": [
+        "0.12 kWh",
+        "0.24 kWh",
+        "1.2 kWh",
+        "0.04 kWh"
+      ],
+      "de": {
+        "text": "Drei Lampen mit je 8 W laufen 5 Stunden. Wie viel elektrische Energie verbrauchen sie insgesamt?",
+        "options": [
+          "0,12 kWh",
+          "0,24 kWh",
+          "1,2 kWh",
+          "0,04 kWh"
+        ],
+        "explanation": "0,12 kWh"
+      },
+      "explanation": "0.12 kWh",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    }
+  ],
+  "extreme-general": [
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which chemical element has atomic number 74?",
+      "options": [
+        "Tungsten",
+        "Tantalum",
+        "Rhenium",
+        "Molybdenum"
+      ],
+      "de": {
+        "text": "Welches chemische Element hat die Ordnungszahl 74?",
+        "options": [
+          "Wolfram",
+          "Tantal",
+          "Rhenium",
+          "Molybdän"
+        ],
+        "explanation": "Wolfram"
+      },
+      "explanation": "Tungsten",
+      "source": "https://www.rsc.org/periodic-table"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which moon of Neptune travels in a retrograde orbit around the planet?",
+      "options": [
+        "Triton",
+        "Titan",
+        "Callisto",
+        "Io"
+      ],
+      "de": {
+        "text": "Welcher Neptunmond umkreist den Planeten auf einer retrograden Bahn?",
+        "options": [
+          "Triton",
+          "Titan",
+          "Kallisto",
+          "Io"
+        ],
+        "explanation": "Triton"
+      },
+      "explanation": "Triton",
+      "source": "https://science.nasa.gov/neptune/moons/triton/"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who wrote the novel The Name of the Rose?",
+      "options": [
+        "Umberto Eco",
+        "Italo Calvino",
+        "Primo Levi",
+        "Alberto Moravia"
+      ],
+      "de": {
+        "text": "Wer schrieb den Roman Der Name der Rose?",
+        "options": [
+          "Umberto Eco",
+          "Italo Calvino",
+          "Primo Levi",
+          "Alberto Moravia"
+        ],
+        "explanation": "Umberto Eco"
+      },
+      "explanation": "Umberto Eco",
+      "source": "https://www.britannica.com/art/literature"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the SI derived unit of magnetic flux?",
+      "options": [
+        "Weber",
+        "Tesla",
+        "Henry",
+        "Farad"
+      ],
+      "de": {
+        "text": "Wie heißt die abgeleitete SI-Einheit des magnetischen Flusses?",
+        "options": [
+          "Weber",
+          "Tesla",
+          "Henry",
+          "Farad"
+        ],
+        "explanation": "Weber"
+      },
+      "explanation": "Weber",
+      "source": "https://www.nist.gov/pml/owm/metric-si/si-units"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which strait separates the islands of Honshu and Hokkaido?",
+      "options": [
+        "Tsugaru Strait",
+        "Tsushima Strait",
+        "Kanmon Strait",
+        "Soya Strait"
+      ],
+      "de": {
+        "text": "Welche Meerenge trennt die Inseln Honshū und Hokkaidō?",
+        "options": [
+          "Tsugaru-Straße",
+          "Tsushima-Straße",
+          "Kanmon-Straße",
+          "La-Pérouse-Straße"
+        ],
+        "explanation": "Tsugaru-Straße"
+      },
+      "explanation": "Tsugaru Strait",
+      "source": "https://www.britannica.com/science/geography"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who composed the orchestral suite The Planets?",
+      "options": [
+        "Gustav Holst",
+        "Ralph Vaughan Williams",
+        "Edward Elgar",
+        "Benjamin Britten"
+      ],
+      "de": {
+        "text": "Wer komponierte die Orchestersuite Die Planeten?",
+        "options": [
+          "Gustav Holst",
+          "Ralph Vaughan Williams",
+          "Edward Elgar",
+          "Benjamin Britten"
+        ],
+        "explanation": "Gustav Holst"
+      },
+      "explanation": "Gustav Holst",
+      "source": "https://www.britannica.com/art/music"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which enzyme synthesizes RNA using a DNA template?",
+      "options": [
+        "RNA polymerase",
+        "DNA ligase",
+        "Pepsin",
+        "Catalase"
+      ],
+      "de": {
+        "text": "Welches Enzym synthetisiert RNA anhand einer DNA-Matrize?",
+        "options": [
+          "RNA-Polymerase",
+          "DNA-Ligase",
+          "Pepsin",
+          "Katalase"
+        ],
+        "explanation": "RNA-Polymerase"
+      },
+      "explanation": "RNA polymerase",
+      "source": "https://openstax.org/details/books/biology-2e"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which mathematician is credited with the incompleteness theorems published in 1931?",
+      "options": [
+        "Kurt Gödel",
+        "David Hilbert",
+        "Alan Turing",
+        "Georg Cantor"
+      ],
+      "de": {
+        "text": "Welcher Mathematiker veröffentlichte 1931 die Unvollständigkeitssätze?",
+        "options": [
+          "Kurt Gödel",
+          "David Hilbert",
+          "Alan Turing",
+          "Georg Cantor"
+        ],
+        "explanation": "Kurt Gödel"
+      },
+      "explanation": "Kurt Gödel",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which present-day country contains the archaeological site of Hattusa?",
+      "options": [
+        "Türkiye",
+        "Iran",
+        "Iraq",
+        "Syria"
+      ],
+      "de": {
+        "text": "In welchem heutigen Land liegt die archäologische Stätte Hattuša?",
+        "options": [
+          "Türkei",
+          "Iran",
+          "Irak",
+          "Syrien"
+        ],
+        "explanation": "Türkei"
+      },
+      "explanation": "Türkiye",
+      "source": "https://whc.unesco.org/en/list/377/"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which language belongs to the Uralic family?",
+      "options": [
+        "Estonian",
+        "Lithuanian",
+        "Albanian",
+        "Romanian"
+      ],
+      "de": {
+        "text": "Welche Sprache gehört zur uralischen Sprachfamilie?",
+        "options": [
+          "Estnisch",
+          "Litauisch",
+          "Albanisch",
+          "Rumänisch"
+        ],
+        "explanation": "Estnisch"
+      },
+      "explanation": "Estonian",
+      "source": "https://www.britannica.com/science/linguistics"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which artist painted The Ambassadors in 1533?",
+      "options": [
+        "Hans Holbein the Younger",
+        "Albrecht Dürer",
+        "Jan van Eyck",
+        "Lucas Cranach the Elder"
+      ],
+      "de": {
+        "text": "Welcher Künstler malte 1533 Die Gesandten?",
+        "options": [
+          "Hans Holbein der Jüngere",
+          "Albrecht Dürer",
+          "Jan van Eyck",
+          "Lucas Cranach der Ältere"
+        ],
+        "explanation": "Hans Holbein der Jüngere"
+      },
+      "explanation": "Hans Holbein the Younger",
+      "source": "https://www.nationalgallery.org.uk/paintings/hans-holbein-the-younger-the-ambassadors"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which subatomic particle mediates the strong interaction in quantum chromodynamics?",
+      "options": [
+        "Gluon",
+        "Photon",
+        "W boson",
+        "Higgs boson"
+      ],
+      "de": {
+        "text": "Welches subatomare Teilchen vermittelt die starke Wechselwirkung in der Quantenchromodynamik?",
+        "options": [
+          "Gluon",
+          "Photon",
+          "W-Boson",
+          "Higgs-Boson"
+        ],
+        "explanation": "Gluon"
+      },
+      "explanation": "Gluon",
+      "source": "https://openstax.org/details/books/university-physics-volume-3"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the capital of the Australian state of Tasmania?",
+      "options": [
+        "Hobart",
+        "Launceston",
+        "Darwin",
+        "Adelaide"
+      ],
+      "de": {
+        "text": "Wie heißt die Hauptstadt des australischen Bundesstaats Tasmanien?",
+        "options": [
+          "Hobart",
+          "Launceston",
+          "Darwin",
+          "Adelaide"
+        ],
+        "explanation": "Hobart"
+      },
+      "explanation": "Hobart",
+      "source": "https://www.britannica.com/science/geography"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which philosopher wrote Being and Time, published in 1927?",
+      "options": [
+        "Martin Heidegger",
+        "Edmund Husserl",
+        "Karl Jaspers",
+        "Ludwig Wittgenstein"
+      ],
+      "de": {
+        "text": "Welcher Philosoph schrieb Sein und Zeit, veröffentlicht 1927?",
+        "options": [
+          "Martin Heidegger",
+          "Edmund Husserl",
+          "Karl Jaspers",
+          "Ludwig Wittgenstein"
+        ],
+        "explanation": "Martin Heidegger"
+      },
+      "explanation": "Martin Heidegger",
+      "source": "https://www.britannica.com/art/literature"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the smallest positive integer divisible by every integer from 1 to 8?",
+      "options": [
+        "840",
+        "420",
+        "1680",
+        "560"
+      ],
+      "de": {
+        "text": "Was ist die kleinste positive ganze Zahl, die durch jede ganze Zahl von 1 bis 8 teilbar ist?",
+        "options": [
+          "840",
+          "420",
+          "1680",
+          "560"
+        ],
+        "explanation": "840"
+      },
+      "explanation": "840",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which treaty divided claimed overseas territories between Spain and Portugal in 1494?",
+      "options": [
+        "Treaty of Tordesillas",
+        "Treaty of Zaragoza",
+        "Treaty of Utrecht",
+        "Treaty of Lisbon"
+      ],
+      "de": {
+        "text": "Welcher Vertrag teilte 1494 beanspruchte Überseegebiete zwischen Spanien und Portugal auf?",
+        "options": [
+          "Vertrag von Tordesillas",
+          "Vertrag von Saragossa",
+          "Friede von Utrecht",
+          "Vertrag von Lissabon"
+        ],
+        "explanation": "Vertrag von Tordesillas"
+      },
+      "explanation": "Treaty of Tordesillas",
+      "source": "https://www.britannica.com/topic/history"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the name of the boundary between Earth's crust and mantle?",
+      "options": [
+        "Mohorovičić discontinuity",
+        "Gutenberg discontinuity",
+        "Lehmann discontinuity",
+        "Tropopause"
+      ],
+      "de": {
+        "text": "Wie heißt die Grenze zwischen Erdkruste und Erdmantel?",
+        "options": [
+          "Mohorovičić-Diskontinuität",
+          "Gutenberg-Diskontinuität",
+          "Lehmann-Diskontinuität",
+          "Tropopause"
+        ],
+        "explanation": "Mohorovičić-Diskontinuität"
+      },
+      "explanation": "Mohorovičić discontinuity",
+      "source": "https://www.usgs.gov/"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which mineral has hardness 9 on the Mohs scale?",
+      "options": [
+        "Corundum",
+        "Topaz",
+        "Quartz",
+        "Diamond"
+      ],
+      "de": {
+        "text": "Welches Mineral besitzt Härte 9 auf der Mohs-Skala?",
+        "options": [
+          "Korund",
+          "Topas",
+          "Quarz",
+          "Diamant"
+        ],
+        "explanation": "Korund"
+      },
+      "explanation": "Corundum",
+      "source": "https://www.usgs.gov/"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which organelle modifies and sorts many proteins for transport within or out of the cell?",
+      "options": [
+        "Golgi apparatus",
+        "Lysosome",
+        "Nucleolus",
+        "Centrosome"
+      ],
+      "de": {
+        "text": "Welches Zellorganell verändert und sortiert viele Proteine für den Transport innerhalb oder aus der Zelle?",
+        "options": [
+          "Golgi-Apparat",
+          "Lysosom",
+          "Nukleolus",
+          "Zentrosom"
+        ],
+        "explanation": "Golgi-Apparat"
+      },
+      "explanation": "Golgi apparatus",
+      "source": "https://openstax.org/details/books/biology-2e"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who directed the 1957 film The Seventh Seal?",
+      "options": [
+        "Ingmar Bergman",
+        "Carl Theodor Dreyer",
+        "Akira Kurosawa",
+        "Federico Fellini"
+      ],
+      "de": {
+        "text": "Wer führte Regie beim Film Das siebente Siegel von 1957?",
+        "options": [
+          "Ingmar Bergman",
+          "Carl Theodor Dreyer",
+          "Akira Kurosawa",
+          "Federico Fellini"
+        ],
+        "explanation": "Ingmar Bergman"
+      },
+      "explanation": "Ingmar Bergman",
+      "source": "https://www.bfi.org.uk/"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which country contains the ancient rock-hewn churches of Lalibela?",
+      "options": [
+        "Ethiopia",
+        "Eritrea",
+        "Sudan",
+        "Kenya"
+      ],
+      "de": {
+        "text": "In welchem Land befinden sich die historischen Felsenkirchen von Lalibela?",
+        "options": [
+          "Äthiopien",
+          "Eritrea",
+          "Sudan",
+          "Kenia"
+        ],
+        "explanation": "Äthiopien"
+      },
+      "explanation": "Ethiopia",
+      "source": "https://whc.unesco.org/en/list/18/"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the SI derived unit of catalytic activity?",
+      "options": [
+        "Katal",
+        "Becquerel",
+        "Gray",
+        "Sievert"
+      ],
+      "de": {
+        "text": "Wie heißt die abgeleitete SI-Einheit der katalytischen Aktivität?",
+        "options": [
+          "Katal",
+          "Becquerel",
+          "Gray",
+          "Sievert"
+        ],
+        "explanation": "Katal"
+      },
+      "explanation": "Katal",
+      "source": "https://www.nist.gov/pml/owm/metric-si/si-units"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What type of bond joins amino acids in a polypeptide chain?",
+      "options": [
+        "Peptide bond",
+        "Glycosidic bond",
+        "Phosphodiester bond",
+        "Metallic bond"
+      ],
+      "de": {
+        "text": "Welche Bindung verknüpft Aminosäuren in einer Polypeptidkette?",
+        "options": [
+          "Peptidbindung",
+          "Glykosidische Bindung",
+          "Phosphodiesterbindung",
+          "Metallbindung"
+        ],
+        "explanation": "Peptidbindung"
+      },
+      "explanation": "Peptide bond",
+      "source": "https://openstax.org/details/books/biology-2e"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which empire was ruled by Emperor Justinian I in the sixth century?",
+      "options": [
+        "Eastern Roman Empire",
+        "Sasanian Empire",
+        "Carolingian Empire",
+        "Abbasid Caliphate"
+      ],
+      "de": {
+        "text": "Welches Reich wurde im 6. Jahrhundert von Kaiser Justinian I. regiert?",
+        "options": [
+          "Oströmisches Reich",
+          "Sassanidenreich",
+          "Karolingerreich",
+          "Abbasidenkalifat"
+        ],
+        "explanation": "Oströmisches Reich"
+      },
+      "explanation": "Eastern Roman Empire",
+      "source": "https://www.britannica.com/topic/history"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which moon of Saturn was visited by the Huygens lander?",
+      "options": [
+        "Titan",
+        "Enceladus",
+        "Iapetus",
+        "Rhea"
+      ],
+      "de": {
+        "text": "Welcher Saturnmond wurde von der Landeeinheit Huygens besucht?",
+        "options": [
+          "Titan",
+          "Enceladus",
+          "Iapetus",
+          "Rhea"
+        ],
+        "explanation": "Titan"
+      },
+      "explanation": "Titan",
+      "source": "https://science.nasa.gov/saturn/moons/titan/"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which book of the New Testament immediately follows the four Gospels in standard order?",
+      "options": [
+        "Acts of the Apostles",
+        "Romans",
+        "Revelation",
+        "Hebrews"
+      ],
+      "de": {
+        "text": "Welches Buch des Neuen Testaments folgt in der üblichen Reihenfolge unmittelbar auf die vier Evangelien?",
+        "options": [
+          "Apostelgeschichte",
+          "Römerbrief",
+          "Offenbarung",
+          "Hebräerbrief"
+        ],
+        "explanation": "Apostelgeschichte"
+      },
+      "explanation": "Acts of the Apostles",
+      "source": "https://www.britannica.com/art/literature"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which logical connective is true only when exactly one of two inputs is true?",
+      "options": [
+        "Exclusive OR",
+        "AND",
+        "NOR",
+        "XNOR"
+      ],
+      "de": {
+        "text": "Welche logische Verknüpfung ist genau dann wahr, wenn genau eine von zwei Eingaben wahr ist?",
+        "options": [
+          "Exklusives Oder",
+          "Und",
+          "NOR",
+          "XNOR"
+        ],
+        "explanation": "Exklusives Oder"
+      },
+      "explanation": "Exclusive OR",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which element is the only halogen that is liquid at ordinary room temperature and pressure?",
+      "options": [
+        "Bromine",
+        "Chlorine",
+        "Iodine",
+        "Fluorine"
+      ],
+      "de": {
+        "text": "Welches Halogen ist bei gewöhnlicher Raumtemperatur und normalem Druck als einziges flüssig?",
+        "options": [
+          "Brom",
+          "Chlor",
+          "Iod",
+          "Fluor"
+        ],
+        "explanation": "Brom"
+      },
+      "explanation": "Bromine",
+      "source": "https://www.rsc.org/periodic-table"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which river flows through Baghdad?",
+      "options": [
+        "Tigris",
+        "Euphrates",
+        "Jordan",
+        "Orontes"
+      ],
+      "de": {
+        "text": "Welcher Fluss fließt durch Bagdad?",
+        "options": [
+          "Tigris",
+          "Euphrat",
+          "Jordan",
+          "Orontes"
+        ],
+        "explanation": "Tigris"
+      },
+      "explanation": "Tigris",
+      "source": "https://www.britannica.com/science/geography"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the exact value of the sum of the interior angles of a convex decagon?",
+      "options": [
+        "1440°",
+        "1260°",
+        "1800°",
+        "1080°"
+      ],
+      "de": {
+        "text": "Wie groß ist die Summe der Innenwinkel eines konvexen Zehnecks?",
+        "options": [
+          "1440°",
+          "1260°",
+          "1800°",
+          "1080°"
+        ],
+        "explanation": "1440°"
+      },
+      "explanation": "1440°",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which composer wrote the opera Wozzeck?",
+      "options": [
+        "Alban Berg",
+        "Anton Webern",
+        "Arnold Schoenberg",
+        "Richard Strauss"
+      ],
+      "de": {
+        "text": "Welcher Komponist schrieb die Oper Wozzeck?",
+        "options": [
+          "Alban Berg",
+          "Anton Webern",
+          "Arnold Schönberg",
+          "Richard Strauss"
+        ],
+        "explanation": "Alban Berg"
+      },
+      "explanation": "Alban Berg",
+      "source": "https://www.britannica.com/art/music"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who formulated the exclusion principle that no two identical fermions can occupy the same quantum state?",
+      "options": [
+        "Wolfgang Pauli",
+        "Max Born",
+        "Niels Bohr",
+        "Werner Heisenberg"
+      ],
+      "de": {
+        "text": "Wer formulierte das Ausschlussprinzip, nach dem zwei identische Fermionen nicht denselben Quantenzustand besetzen können?",
+        "options": [
+          "Wolfgang Pauli",
+          "Max Born",
+          "Niels Bohr",
+          "Werner Heisenberg"
+        ],
+        "explanation": "Wolfgang Pauli"
+      },
+      "explanation": "Wolfgang Pauli",
+      "source": "https://openstax.org/details/books/university-physics-volume-3"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which island contains Mount Kinabalu?",
+      "options": [
+        "Borneo",
+        "Sumatra",
+        "Java",
+        "Sulawesi"
+      ],
+      "de": {
+        "text": "Auf welcher Insel liegt der Kinabalu?",
+        "options": [
+          "Borneo",
+          "Sumatra",
+          "Java",
+          "Sulawesi"
+        ],
+        "explanation": "Borneo"
+      },
+      "explanation": "Borneo",
+      "source": "https://www.britannica.com/science/geography"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which base pairs with guanine in standard double-stranded DNA?",
+      "options": [
+        "Cytosine",
+        "Adenine",
+        "Thymine",
+        "Uracil"
+      ],
+      "de": {
+        "text": "Welche Base paart sich in gewöhnlicher doppelsträngiger DNA mit Guanin?",
+        "options": [
+          "Cytosin",
+          "Adenin",
+          "Thymin",
+          "Uracil"
+        ],
+        "explanation": "Cytosin"
+      },
+      "explanation": "Cytosine",
+      "source": "https://openstax.org/details/books/biology-2e"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which novel by José Saramago features a sudden epidemic of blindness?",
+      "options": [
+        "Blindness",
+        "The Cave",
+        "Baltasar and Blimunda",
+        "The Double"
+      ],
+      "de": {
+        "text": "Welcher Roman von José Saramago handelt von einer plötzlich auftretenden Blindheitsepidemie?",
+        "options": [
+          "Die Stadt der Blinden",
+          "Das Zentrum",
+          "Das Memorial",
+          "Der Doppelgänger"
+        ],
+        "explanation": "Die Stadt der Blinden"
+      },
+      "explanation": "Blindness",
+      "source": "https://www.britannica.com/art/literature"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the characteristic number of vertices of a regular dodecahedron?",
+      "options": [
+        "20",
+        "12",
+        "30",
+        "24"
+      ],
+      "de": {
+        "text": "Wie viele Ecken hat ein regelmäßiges Dodekaeder?",
+        "options": [
+          "20",
+          "12",
+          "30",
+          "24"
+        ],
+        "explanation": "20"
+      },
+      "explanation": "20",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which artist created the 1917 readymade Fountain, conventionally attributed to him?",
+      "options": [
+        "Marcel Duchamp",
+        "Man Ray",
+        "Francis Picabia",
+        "Kazimir Malevich"
+      ],
+      "de": {
+        "text": "Welcher Künstler gilt als Urheber des Readymades Fountain von 1917?",
+        "options": [
+          "Marcel Duchamp",
+          "Man Ray",
+          "Francis Picabia",
+          "Kasimir Malewitsch"
+        ],
+        "explanation": "Marcel Duchamp"
+      },
+      "explanation": "Marcel Duchamp",
+      "source": "https://www.britannica.com/art/visual-arts"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which spacecraft returned the first samples from asteroid Ryugu?",
+      "options": [
+        "Hayabusa2",
+        "OSIRIS-REx",
+        "Dawn",
+        "Rosetta"
+      ],
+      "de": {
+        "text": "Welche Raumsonde brachte die ersten Proben vom Asteroiden Ryugu zurück?",
+        "options": [
+          "Hayabusa2",
+          "OSIRIS-REx",
+          "Dawn",
+          "Rosetta"
+        ],
+        "explanation": "Hayabusa2"
+      },
+      "explanation": "Hayabusa2",
+      "source": "https://global.jaxa.jp/projects/sas/hayabusa2/"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the name of the supercontinent that assembled before the breakup beginning in the Mesozoic?",
+      "options": [
+        "Pangaea",
+        "Rodinia",
+        "Laurasia",
+        "Gondwana"
+      ],
+      "de": {
+        "text": "Wie heißt der Superkontinent, dessen Zerfall im Mesozoikum begann?",
+        "options": [
+          "Pangäa",
+          "Rodinia",
+          "Laurasien",
+          "Gondwana"
+        ],
+        "explanation": "Pangäa"
+      },
+      "explanation": "Pangaea",
+      "source": "https://www.usgs.gov/"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which blood vessel normally carries oxygenated blood from the lungs to the left atrium?",
+      "options": [
+        "Pulmonary vein",
+        "Pulmonary artery",
+        "Superior vena cava",
+        "Coronary sinus"
+      ],
+      "de": {
+        "text": "Welches Blutgefäß führt normalerweise sauerstoffreiches Blut von der Lunge zum linken Vorhof?",
+        "options": [
+          "Lungenvene",
+          "Lungenarterie",
+          "Obere Hohlvene",
+          "Sinus coronarius"
+        ],
+        "explanation": "Lungenvene"
+      },
+      "explanation": "Pulmonary vein",
+      "source": "https://openstax.org/details/books/biology-2e"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which dynasty founded by Zhu Yuanzhang succeeded the Yuan dynasty in China?",
+      "options": [
+        "Ming",
+        "Qing",
+        "Song",
+        "Tang"
+      ],
+      "de": {
+        "text": "Welche von Zhu Yuanzhang gegründete Dynastie folgte in China auf die Yuan-Dynastie?",
+        "options": [
+          "Ming",
+          "Qing",
+          "Song",
+          "Tang"
+        ],
+        "explanation": "Ming"
+      },
+      "explanation": "Ming",
+      "source": "https://www.britannica.com/topic/history"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which artist painted The Garden of Earthly Delights?",
+      "options": [
+        "Hieronymus Bosch",
+        "Pieter Bruegel the Elder",
+        "Rogier van der Weyden",
+        "Hans Memling"
+      ],
+      "de": {
+        "text": "Welcher Künstler malte Der Garten der Lüste?",
+        "options": [
+          "Hieronymus Bosch",
+          "Pieter Bruegel der Ältere",
+          "Rogier van der Weyden",
+          "Hans Memling"
+        ],
+        "explanation": "Hieronymus Bosch"
+      },
+      "explanation": "Hieronymus Bosch",
+      "source": "https://www.britannica.com/art/visual-arts"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which regular expression symbol conventionally denotes zero or more repetitions of the preceding atom?",
+      "options": [
+        "*",
+        "+",
+        "?",
+        "^"
+      ],
+      "de": {
+        "text": "Welches Symbol in regulären Ausdrücken steht üblicherweise für null oder mehr Wiederholungen des vorherigen Elements?",
+        "options": [
+          "*",
+          "+",
+          "?",
+          "^"
+        ],
+        "explanation": "*"
+      },
+      "explanation": "*",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which chemical element has the electron configuration [Ne] 3s² 3p⁵ in its neutral ground state?",
+      "options": [
+        "Chlorine",
+        "Sulfur",
+        "Argon",
+        "Phosphorus"
+      ],
+      "de": {
+        "text": "Welches Element hat im neutralen Grundzustand die Elektronenkonfiguration [Ne] 3s² 3p⁵?",
+        "options": [
+          "Chlor",
+          "Schwefel",
+          "Argon",
+          "Phosphor"
+        ],
+        "explanation": "Chlor"
+      },
+      "explanation": "Chlorine",
+      "source": "https://www.rsc.org/periodic-table"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which author wrote the play Six Characters in Search of an Author?",
+      "options": [
+        "Luigi Pirandello",
+        "Eugène Ionesco",
+        "Samuel Beckett",
+        "Bertolt Brecht"
+      ],
+      "de": {
+        "text": "Wer schrieb das Theaterstück Sechs Personen suchen einen Autor?",
+        "options": [
+          "Luigi Pirandello",
+          "Eugène Ionesco",
+          "Samuel Beckett",
+          "Bertolt Brecht"
+        ],
+        "explanation": "Luigi Pirandello"
+      },
+      "explanation": "Luigi Pirandello",
+      "source": "https://www.britannica.com/art/literature"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which number is the Euler characteristic of a sphere?",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "-2"
+      ],
+      "de": {
+        "text": "Welche Zahl ist die Euler-Charakteristik einer Kugeloberfläche?",
+        "options": [
+          "2",
+          "0",
+          "1",
+          "-2"
+        ],
+        "explanation": "2"
+      },
+      "explanation": "2",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which is the youngest period of the Mesozoic Era?",
+      "options": [
+        "Cretaceous",
+        "Jurassic",
+        "Triassic",
+        "Permian"
+      ],
+      "de": {
+        "text": "Wie heißt die jüngste Periode des Mesozoikums in der Erdgeschichte?",
+        "options": [
+          "Kreide",
+          "Jura",
+          "Trias",
+          "Perm"
+        ],
+        "explanation": "Kreide"
+      },
+      "explanation": "Cretaceous",
+      "source": "https://www.usgs.gov/"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which language is the primary historical language of the epic Shahnameh by Ferdowsi?",
+      "options": [
+        "Persian",
+        "Arabic",
+        "Turkish",
+        "Sanskrit"
+      ],
+      "de": {
+        "text": "Welche Sprache ist die ursprüngliche Hauptsprache des Epos Schāhnāme von Firdausi?",
+        "options": [
+          "Persisch",
+          "Arabisch",
+          "Türkisch",
+          "Sanskrit"
+        ],
+        "explanation": "Persisch"
+      },
+      "explanation": "Persian",
+      "source": "https://www.britannica.com/science/linguistics"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Renaissance composer wrote the Mass Pope Marcellus?",
+      "options": [
+        "Giovanni Pierluigi da Palestrina",
+        "Orlando di Lasso",
+        "Thomas Tallis",
+        "William Byrd"
+      ],
+      "de": {
+        "text": "Welcher Renaissance-Komponist schrieb die Missa Papae Marcelli?",
+        "options": [
+          "Giovanni Pierluigi da Palestrina",
+          "Orlando di Lasso",
+          "Thomas Tallis",
+          "William Byrd"
+        ],
+        "explanation": "Giovanni Pierluigi da Palestrina"
+      },
+      "explanation": "Giovanni Pierluigi da Palestrina",
+      "source": "https://www.britannica.com/art/music"
+    },
+    {
+      "category": "Extremely difficult general knowledge",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the value of the determinant of a 3 by 3 identity matrix?",
+      "options": [
+        "1",
+        "0",
+        "3",
+        "-1"
+      ],
+      "de": {
+        "text": "Wie groß ist die Determinante einer 3-mal-3-Einheitsmatrix?",
+        "options": [
+          "1",
+          "0",
+          "3",
+          "-1"
+        ],
+        "explanation": "1"
+      },
+      "explanation": "1",
+      "source": "https://www.khanacademy.org/math/arithmetic"
+    }
+  ]
+}

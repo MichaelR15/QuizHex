@@ -1,0 +1,44 @@
+{
+  "football": [
+    "FB",
+    "Football",
+    "Fußball",
+    "Rules and football fundamentals.",
+    "Regeln und Fußballgrundlagen."
+  ],
+  "premier-league": [
+    "PL",
+    "Premier League",
+    "Premier League",
+    "Champions, clubs and league history.",
+    "Meister, Klubs und Ligageschichte."
+  ],
+  "aviation": [
+    "AV",
+    "Aviation",
+    "Luftfahrt",
+    "Flight principles, aircraft and communications.",
+    "Flugprinzipien, Flugzeuge und Kommunikation."
+  ],
+  "maritime": [
+    "SEA",
+    "Maritime & shipping",
+    "Seefahrt und Schifffahrt",
+    "Navigation, vessels and maritime communication.",
+    "Navigation, Schiffe und Seefunk."
+  ],
+  "british-railways": [
+    "RAIL",
+    "British railways",
+    "Britische Eisenbahnen",
+    "Railway history, engineering and stations.",
+    "Bahngeschichte, Technik und Bahnhöfe."
+  ],
+  "london-underground": [
+    "TUBE",
+    "London Underground",
+    "London Underground",
+    "Tube lines, stations and map knowledge.",
+    "U-Bahn-Linien, Stationen und Kartenwissen."
+  ]
+}

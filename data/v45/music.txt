@@ -1,0 +1,40 @@
+Which instrument typically has 88 keys?|Welches Instrument hat normalerweise 88 Tasten?|Piano/Klavier|Violin/Violine|Trumpet/Trompete|Harp/Harfe
+Which instrument normally has six strings in standard form?|Welches Instrument besitzt in Standardausführung normalerweise sechs Saiten?|Guitar/Gitarre|Violin/Violine|Cello|Double bass/Kontrabass
+Which musician was known as the King of Pop?|Welcher Musiker war als King of Pop bekannt?|Michael Jackson|Elvis Presley|Prince|David Bowie
+Which band recorded Bohemian Rhapsody?|Welche Band nahm Bohemian Rhapsody auf?|Queen|The Beatles|Pink Floyd|The Rolling Stones
+Which city is closely associated with the Beatles' origins?|Welche Stadt ist eng mit den Anfängen der Beatles verbunden?|Liverpool|London|Manchester|Bristol
+Which family does a trumpet belong to?|Zu welcher Instrumentenfamilie gehört die Trompete?|Brass/Blechblasinstrumente|Strings/Streichinstrumente|Woodwind/Holzblasinstrumente|Percussion/Schlaginstrumente
+What is the term for the speed of a piece of music?|Wie heißt die Geschwindigkeit eines Musikstücks?|Tempo|Pitch/Tonhöhe|Timbre/Klangfarbe|Harmony/Harmonie
+Which symbol indicates silence for a specified musical duration?|Welches Zeichen bezeichnet Stille für eine bestimmte musikalische Dauer?|Rest/Pausenzeichen|Clef/Notenschlüssel|Sharp/Kreuz|Barline/Taktstrich
+What does a conductor do?|Was macht ein Dirigent?|Directs a musical ensemble/Leitet ein Musikensemble|Tunes every instrument during a concert/Stimmt alle Instrumente während des Konzerts|Writes all lyrics/Schreibt alle Texte|Sells concert tickets/Verkauft Konzertkarten
+Which composer wrote the Ninth Symphony containing Ode to Joy?|Welcher Komponist schrieb die Neunte Sinfonie mit der Ode an die Freude?|Ludwig van Beethoven|Wolfgang Amadeus Mozart|Johann Sebastian Bach|Frédéric Chopin
+Which singer released the album 21 in 2011?|Welche Sängerin veröffentlichte 2011 das Album 21?|Adele|Rihanna|Beyoncé|Lady Gaga
+Which instrument uses a slide to change its pitch?|Welches Instrument verändert die Tonhöhe mit einem Zug?|Trombone/Posaune|French horn/Horn|Tuba|Clarinet/Klarinette
+Which country is reggae historically associated with?|Mit welchem Land ist Reggae historisch verbunden?|Jamaica/Jamaika|Brazil/Brasilien|Spain/Spanien|Canada/Kanada
+What does a metronome provide?|Was gibt ein Metronom vor?|Regular beats/Regelmäßige Schläge|Song lyrics/Liedtexte|Chord names/Akkordnamen|Instrument tuning only/Nur Instrumentenstimmung
+Which band released the album Abbey Road?|Welche Band veröffentlichte das Album Abbey Road?|The Beatles|The Who|The Kinks|Fleetwood Mac
+Which artist released the album Thriller?|Welcher Künstler veröffentlichte das Album Thriller?|Michael Jackson|Prince|Stevie Wonder|George Michael
+Which instrument was invented by Adolphe Sax?|Welches Instrument erfand Adolphe Sax?|Saxophone/Saxofon|Oboe|Bassoon/Fagott|Clarinet/Klarinette
+Which composer was born in Salzburg in 1756?|Welcher Komponist wurde 1756 in Salzburg geboren?|Wolfgang Amadeus Mozart|Joseph Haydn|Ludwig van Beethoven|Johannes Brahms
+Which singer was the lead vocalist of Queen during its classic lineup?|Wer war der Leadsänger der klassischen Queen-Besetzung?|Freddie Mercury|Robert Plant|Mick Jagger|Roger Daltrey
+What does a crescendo instruct musicians to do?|Was fordert ein Crescendo von Musikern?|Become gradually louder/Allmählich lauter werden|Become gradually quieter/Allmählich leiser werden|Play gradually slower/Allmählich langsamer spielen|Stop immediately/Sofort aufhören
+What does a flat sign do to a written note?|Was bewirkt ein b-Vorzeichen bei einer Note?|Lowers it by a semitone/Erniedrigt sie um einen Halbton|Raises it by a semitone/Erhöht sie um einen Halbton|Doubles its length/Verdoppelt ihre Dauer|Cancels its duration/Hebt ihre Dauer auf
+Which instrument uses a double reed?|Welches Instrument verwendet ein Doppelrohrblatt?|Oboe|Flute/Flöte|Clarinet/Klarinette|Saxophone/Saxofon
+What is a duet?|Was ist ein Duett?|A piece for two performers/Ein Stück für zwei Mitwirkende|A piece for three performers/Ein Stück für drei Mitwirkende|An unaccompanied solo/Ein unbegleitetes Solo|A full symphony orchestra/Ein vollständiges Sinfonieorchester
+Which composer wrote The Four Seasons?|Welcher Komponist schrieb Die vier Jahreszeiten?|Antonio Vivaldi|George Frideric Handel|Claudio Monteverdi|Henry Purcell
+Which band released The Dark Side of the Moon?|Welche Band veröffentlichte The Dark Side of the Moon?|Pink Floyd|Led Zeppelin|Genesis|Deep Purple
+Which jazz musician was famous for playing the trumpet and singing with a gravelly voice?|Welcher Jazzmusiker war für Trompete und eine raue Gesangsstimme bekannt?|Louis Armstrong|Duke Ellington|Charlie Parker|Thelonious Monk
+What is the relative duration of a minim compared with a crotchet?|Wie lange dauert eine halbe Note im Verhältnis zu einer Viertelnote?|Twice as long/Doppelt so lang|Half as long/Halb so lang|Four times as long/Viermal so lang|Exactly the same/Genau gleich lang
+Which composer wrote the ballet The Nutcracker?|Welcher Komponist schrieb das Ballett Der Nussknacker?|Pyotr Ilyich Tchaikovsky/Pjotr Iljitsch Tschaikowski|Igor Stravinsky/Igor Strawinsky|Sergei Prokofiev/Sergei Prokofjew|Nikolai Rimsky-Korsakov/Nikolai Rimski-Korsakow
+How many semitones are in an octave in twelve-tone equal temperament?|Wie viele Halbtöne enthält eine Oktave in der zwölfstufigen gleichstufigen Stimmung?|12|7|8|10
+What is the relative minor key of C major?|Welche Molltonart ist die Paralleltonart von C-Dur?|A minor/a-Moll|C minor/c-Moll|E minor/e-Moll|D minor/d-Moll
+Which musical interval spans seven semitones?|Welches musikalische Intervall umfasst sieben Halbtöne?|Perfect fifth/Reine Quinte|Major third/Große Terz|Perfect fourth/Reine Quarte|Minor sixth/Kleine Sexte
+Which notes form a C major triad?|Welche Töne bilden einen C-Dur-Dreiklang?|C E G|C E-flat G/C Es G|C F G|C D A
+Which note is commonly used as the 440 Hz concert pitch?|Welcher Ton wird üblicherweise als Kammerton mit 440 Hz verwendet?|A4/a'|C4/c'|G4/g'|E4/e'
+Which composer wrote The Well-Tempered Clavier?|Welcher Komponist schrieb Das Wohltemperierte Klavier?|Johann Sebastian Bach|Georg Philipp Telemann|Franz Schubert|Felix Mendelssohn
+What is the term for a recurring musical theme associated with a character?|Wie nennt man ein wiederkehrendes musikalisches Thema, das einer Figur zugeordnet ist?|Leitmotif/Leitmotiv|Cadenza/Kadenz|Fugue/Fuge|Glissando
+What is a time signature of 6 over 8 conventionally classified as?|Wie wird ein Sechsachteltakt üblicherweise eingeteilt?|Compound duple/Zusammengesetzter Zweiertakt|Simple triple/Einfacher Dreiertakt|Simple quadruple/Einfacher Vierertakt|Compound quadruple/Zusammengesetzter Vierertakt
+Which composer wrote the orchestral work Boléro?|Welcher Komponist schrieb das Orchesterwerk Boléro?|Maurice Ravel|Claude Debussy|Camille Saint-Saëns|Erik Satie
+Which Miles Davis album was released in 1959 and is associated with modal jazz?|Welches Album von Miles Davis erschien 1959 und ist mit Modal Jazz verbunden?|Kind of Blue|Bitches Brew|Sketches of Spain|In a Silent Way
+Which term describes a musical texture of independent simultaneous melodic lines?|Welcher Begriff bezeichnet eine musikalische Struktur aus unabhängigen gleichzeitigen Melodielinien?|Polyphony/Polyfonie|Monophony/Monofonie|Unisono|Recitative/Rezitativ
+Which voice type is normally lower than a tenor and higher than a bass?|Welche Stimmlage liegt üblicherweise zwischen Tenor und Bass?|Baritone/Bariton|Soprano/Sopran|Alto/Alt|Countertenor/Kontertenor

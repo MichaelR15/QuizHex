@@ -1,0 +1,40 @@
+Which river flows through Frankfurt am Main?|Welcher Fluss fließt durch Frankfurt am Main?|Main|Main|Rhine/Rhein|Elbe|Spree
+In which German state is Frankfurt am Main?|In welchem Bundesland liegt Frankfurt am Main?|Hesse|Hessen|Bavaria/Bayern|Saxony/Sachsen|Brandenburg
+What is the name of the historic square in the old town?|Wie heißt der historische Platz in der Altstadt?|Römerberg|Römerberg|Marienplatz|Alexanderplatz|Potsdamer Platz
+What is the Römer traditionally used as?|Wofür wird der Römer traditionell genutzt?|City hall|Rathaus|Airport terminal/Flughafenterminal|Railway depot/Bahnbetriebswerk|Sports stadium/Sportstadion
+Which church hosted the German National Assembly in 1848?|In welcher Kirche tagte 1848 die deutsche Nationalversammlung?|Paulskirche|Paulskirche|Nikolaikirche Leipzig|Frauenkirche Dresden|Kölner Dom
+What is the name of the famous pedestrian iron bridge?|Wie heißt die bekannte eiserne Fußgängerbrücke?|Eiserner Steg|Eiserner Steg|Tower Bridge|Glienicker Brücke|Oberbaumbrücke
+Which nickname reflects Frankfurt's skyline?|Welcher Spitzname spielt auf Frankfurts Skyline an?|Mainhattan|Mainhattan|Elbhattan|Rheintown|Spreehattan
+Which airport code identifies Frankfurt Airport?|Welcher Flughafencode bezeichnet den Frankfurter Flughafen?|FRA|FRA|BER|HAM|MUC
+Which institution has its headquarters in Frankfurt's Ostend?|Welche Institution hat ihren Hauptsitz im Frankfurter Ostend?|European Central Bank|Europäische Zentralbank|European Parliament/Europäisches Parlament|European Court of Justice/Europäischer Gerichtshof|European Commission/Europäische Kommission
+What is the Zeil best known as?|Wofür ist die Zeil besonders bekannt?|Shopping street|Einkaufsstraße|River island/Flussinsel|Airport runway/Startbahn|Motorway tunnel/Autobahntunnel
+What is the Museumsufer?|Was ist das Museumsufer?|A museum district along the Main|Ein Museumsviertel am Main|An airport terminal/Ein Flughafenterminal|A football league/Eine Fußballliga|A railway tunnel/Ein Eisenbahntunnel
+Which museum is a major Frankfurt art museum on the Museumsufer?|Welches bedeutende Frankfurter Kunstmuseum liegt am Museumsufer?|Städel Museum|Städel Museum|Louvre|Uffizi/Uffizien|Prado
+Which Frankfurt attraction is a botanical garden?|Welche Frankfurter Sehenswürdigkeit ist ein botanischer Garten?|Palmengarten|Palmengarten|Römer|Hauptwache|Alte Oper
+Which building is a historic concert hall near Opernplatz?|Welches Gebäude ist ein historisches Konzerthaus am Opernplatz?|Alte Oper|Alte Oper|Paulskirche|Römer|Frankfurter Hauptbahnhof
+What type of building is the Hauptwache historically?|Was für ein Gebäude war die Hauptwache ursprünglich?|Guardhouse|Wachgebäude|Airport tower/Flughafenturm|Church/Kirche|Warehouse/Lagerhaus
+Which district lies on the south bank of the Main opposite the historic centre?|Welcher Stadtteil liegt am südlichen Mainufer gegenüber der Altstadt?|Sachsenhausen|Sachsenhausen|Bornheim|Nordend|Bockenheim
+What traditional local drink is known as Apfelwein?|Welches traditionelle lokale Getränk heißt Apfelwein?|Apple wine|Apfelwein|Grape juice/Traubensaft|Wheat beer/Weißbier|Mineral water/Mineralwasser
+What is Grüne Soße?|Was ist Grüne Soße?|A traditional herb sauce|Eine traditionelle Kräutersoße|A bread roll/Ein Brötchen|A fruit cake/Ein Obstkuchen|A hot sausage/Eine heiße Wurst
+Which football club is strongly associated with Frankfurt am Main?|Welcher Fußballverein ist eng mit Frankfurt am Main verbunden?|Eintracht Frankfurt|Eintracht Frankfurt|Hamburger SV|Borussia Dortmund|1. FC Köln
+Which writer was born in Frankfurt in 1749?|Welcher Schriftsteller wurde 1749 in Frankfurt geboren?|Johann Wolfgang von Goethe|Johann Wolfgang von Goethe|Friedrich Schiller|Heinrich Heine|Thomas Mann
+Which university is named after Goethe?|Welche Universität ist nach Goethe benannt?|Goethe University Frankfurt|Goethe-Universität Frankfurt|Heidelberg University/Universität Heidelberg|University of Bonn/Universität Bonn|TU Dresden
+Which river joins the Rhine near Mainz?|Welcher Fluss mündet bei Mainz in den Rhein?|Main|Main|Spree|Isar|Oder
+Which place name distinguishes Frankfurt from Frankfurt (Oder)?|Welcher Namenszusatz unterscheidet Frankfurt von Frankfurt (Oder)?|am Main|am Main|an der Elbe|am Rhein|an der Donau
+Which station is Frankfurt's principal long-distance railway station in the city centre?|Welcher Bahnhof ist Frankfurts zentraler Fernverkehrsbahnhof?|Frankfurt (Main) Hbf|Frankfurt (Main) Hbf|Frankfurt West|Frankfurt Ost|Frankfurt Lokalbahnhof
+What does the U in U-Bahn stand for?|Wofür steht das U in U-Bahn?|Untergrund|Untergrund|Universität|Umleitung|Umsteigen
+Which transport association serves Frankfurt and the surrounding Rhine-Main region?|Welcher Verkehrsverbund bedient Frankfurt und das Rhein-Main-Gebiet?|RMV|RMV|HVV|VBB|VRR
+What is the name of Frankfurt's airport operator?|Wie heißt der Betreiber des Frankfurter Flughafens?|Fraport|Fraport|FlixTrain|RMV|Deutsche Post
+Which nearby city is the capital of Hesse?|Welche nahe gelegene Stadt ist die Landeshauptstadt Hessens?|Wiesbaden|Wiesbaden|Frankfurt|Darmstadt|Offenbach
+Which nearby city lies directly east of Frankfurt along the Main?|Welche Nachbarstadt liegt direkt östlich von Frankfurt am Main?|Offenbach am Main|Offenbach am Main|Wiesbaden|Mainz|Koblenz
+Which landmark is associated with a reconstructed medieval old town called the Dom-Römer quarter?|Welche Sehenswürdigkeit gehört zum rekonstruierten Altstadtquartier Dom-Römer?|Frankfurt Cathedral|Frankfurter Dom|Brandenburg Gate/Brandenburger Tor|Holstentor|Neuschwanstein
+What is the Kaiserdom's dedication?|Wem ist der Frankfurter Kaiserdom geweiht?|Saint Bartholomew|Heiliger Bartholomäus|Saint Peter/Heiliger Petrus|Saint Nicholas/Heiliger Nikolaus|Saint Martin/Heiliger Martin
+Which Frankfurt institution is associated with the bull and bear sculptures?|Zu welcher Frankfurter Institution gehören die Bulle-und-Bär-Skulpturen?|Stock exchange|Börse|Botanical garden/Botanischer Garten|Airport/Flughafen|Zoo
+Which Frankfurt museum is particularly associated with natural history?|Welches Frankfurter Museum ist besonders mit Naturgeschichte verbunden?|Senckenberg Museum|Senckenberg Museum|Städel Museum|German Film Museum/Deutsches Filminstitut & Filmmuseum|Goethe House/Goethe-Haus
+Which Frankfurt attraction features a large collection of living animals?|Welche Frankfurter Sehenswürdigkeit beherbergt viele lebende Tiere?|Frankfurt Zoo|Frankfurter Zoo|Alte Oper|Römer|Paulskirche
+Which major international publishing event is associated with Frankfurt?|Welche internationale Veranstaltung des Verlagswesens ist mit Frankfurt verbunden?|Frankfurt Book Fair|Frankfurter Buchmesse|Cannes Film Festival/Filmfestival Cannes|Munich Oktoberfest/Münchner Oktoberfest|Berlin Marathon/Berlin-Marathon
+What is a Bembel traditionally used for in Frankfurt?|Wofür wird ein Bembel in Frankfurt traditionell verwendet?|Serving apple wine|Apfelwein ausschenken|Selling train tickets/Fahrkarten verkaufen|Playing music/Musik spielen|Measuring time/Zeit messen
+Which Frankfurt district is closely associated with the Berger Straße?|Welcher Frankfurter Stadtteil ist eng mit der Berger Straße verbunden?|Bornheim|Bornheim|Sindlingen|Sachsenhausen|Schwanheim
+Which mountain range lies northwest of Frankfurt?|Welches Mittelgebirge liegt nordwestlich von Frankfurt?|Taunus|Taunus|Black Forest/Schwarzwald|Harz|Ore Mountains/Erzgebirge
+Which famous Frankfurt tower has a public viewing platform?|Welcher bekannte Frankfurter Turm hat eine öffentliche Aussichtsplattform?|MAIN TOWER|MAIN TOWER|Eiffel Tower/Eiffelturm|Berlin TV Tower/Berliner Fernsehturm|Cologne Cathedral/Kölner Dom
+What is the name of the square by Frankfurt's Old Opera?|Wie heißt der Platz an der Frankfurter Alten Oper?|Opernplatz|Opernplatz|Rathausplatz|Pariser Platz|Marienplatz

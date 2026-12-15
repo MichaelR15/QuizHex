@@ -1,0 +1,72 @@
+{
+  "hamburg": [
+    "HAM",
+    "Hamburg",
+    "Hamburg",
+    "The port, city history, transport and landmarks.",
+    "Hafen, Stadtgeschichte, Verkehr und Sehenswürdigkeiten."
+  ],
+  "scotland": [
+    "SCO",
+    "Scotland",
+    "Schottland",
+    "Landscapes, cities, history, islands and traditions.",
+    "Landschaften, Städte, Geschichte, Inseln und Traditionen."
+  ],
+  "video-games": [
+    "GAME",
+    "Video games",
+    "Videospiele",
+    "Game history, characters, genres and mechanics.",
+    "Spielegeschichte, Figuren, Genres und Spielmechaniken."
+  ],
+  "roblox": [
+    "RBX",
+    "Roblox",
+    "Roblox",
+    "Experiences, Studio, Luau and development concepts.",
+    "Erlebnisse, Studio, Luau und Entwicklungskonzepte."
+  ],
+  "music": [
+    "MUS",
+    "Music",
+    "Musik",
+    "Artists, instruments, genres and music theory.",
+    "Künstler, Instrumente, Genres und Musiktheorie."
+  ],
+  "films-television": [
+    "FILM",
+    "Films & television",
+    "Film und Fernsehen",
+    "Films, TV series, directors and screen production.",
+    "Filme, Serien, Regie und Filmproduktion."
+  ],
+  "food-drink": [
+    "FOOD",
+    "Food & drink",
+    "Essen und Getränke",
+    "World cuisines, ingredients and cooking methods.",
+    "Küchen der Welt, Zutaten und Garmethoden."
+  ],
+  "space-astronomy": [
+    "SPACE",
+    "Space & astronomy",
+    "Weltraum und Astronomie",
+    "Planets, stars, missions and astronomical concepts.",
+    "Planeten, Sterne, Raumfahrtmissionen und Astronomie."
+  ],
+  "animals-nature": [
+    "NAT",
+    "Animals & nature",
+    "Tiere und Natur",
+    "Animals, plants, habitats and ecology.",
+    "Tiere, Pflanzen, Lebensräume und Ökologie."
+  ],
+  "internet-culture": [
+    "WEB",
+    "Internet culture",
+    "Internetkultur",
+    "Memes, online communities, slang and web history.",
+    "Memes, Online-Communitys, Internetsprache und Webgeschichte."
+  ]
+}

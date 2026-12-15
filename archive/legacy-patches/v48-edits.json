@@ -1,0 +1,132 @@
+{
+  "api/game.js": [
+    [
+      "availableScore:Math.max(0,scoreOf(me))",
+      "availableScore:Math.max(0,Object.entries(me.answers).reduce((n,[i,a])=>n+(+i<r.index||rev?a.points:0),0))"
+    ],
+    [
+      "if(req.method!=='POST')return res.status(405).json({error:'Use POST'});const b=typeof req.body==='string'?JSON.parse(req.body):req.body||{},a=b.action,t=b.token;",
+      "if(req.method!=='POST')return res.status(405).json({error:'Use POST'});const origin=req.headers?.origin;if((origin||req.headers?.cookie?.includes('__Host-qc_session='))&&!['https://quizhex.vercel.app','https://neukoelln-quiz-night.vercel.app'].includes(origin))fail('Invalid origin',403);const raw=typeof req.body==='string'?req.body:JSON.stringify(req.body??{});if(Buffer.byteLength(raw)>131072)fail('Request too large',413);let b;try{b=JSON.parse(raw)}catch{fail('Invalid JSON')}if(!b||typeof b!=='object'||Array.isArray(b))fail('Invalid request');const a=b.action,t=b.token;"
+    ]
+  ],
+  "lib/party-engine.js": [
+    [
+      "(C|H|P|Q|A)-?",
+      "(C|H|P|Q|A|I)-?"
+    ],
+    [
+      "Q:'challenge',A:'arcade'",
+      "Q:'challenge',A:'arcade',I:'interactive'"
+    ]
+  ],
+  "lib/party-api.js": [
+    [
+      "p.kind=h?'conquest':await store(['GET','qh:arcade:v36:room:'+p.code])?'arcade':'classic'",
+      "p.kind=h?'conquest':await store(['GET','qh:arcade:v36:room:'+p.code])?'arcade':await store(['GET','qh:interactive:v38:'+p.code])?'interactive':'classic'"
+    ]
+  ],
+  "public/hub-v351.js": [
+    [
+      "if(k==='arcade'){close();return window.QuizHexArcade.join(c)}if(inGame())",
+      "if(inGame())"
+    ],
+    [
+      "if(!requireName())return;close();if(k==='conquest')await q32Connect",
+      "if(!requireName())return;close();if(k==='arcade')return window.QuizHexArcade.join(c);if(k==='interactive')return window.QuizHexInteractive.join('I-'+c);if(k==='conquest')await q32Connect"
+    ],
+    [
+      "if(/^I-[A-Z2-9]{6}$/.test(raw)){close();return window.QuizHexInteractive.join(raw)}",
+      "if(/^I-?[A-Z2-9]{6}$/.test(raw))return route('interactive',raw.slice(-6));"
+    ],
+    [
+      "['conquest','arcade'].includes(p.kind)",
+      "['conquest','arcade','interactive'].includes(p.kind)"
+    ],
+    [
+      "/^[HPAQI]-[A-Z2-9]{6}$/.test(code)",
+      "/^[HPAQI]-?[A-Z2-9]{6}$/.test(code)"
+    ],
+    [
+      "/^C-[A-Z2-9]{6}$/.test(code)){await q29Join({code:code.slice(2),password}",
+      "/^C-?[A-Z2-9]{6}$/.test(code)){await q29Join({code:code.slice(-6),password}"
+    ]
+  ],
+  "lib/conquest-victory.js": [
+    [
+      "const kind=raw.kind,value=Number(raw.value),range={tiles:[2,200],percent:[20,100],points:[5,400]}[kind];if(!range",
+      "const kind=raw.kind,value=typeof raw.value==='number'||typeof raw.value==='string'&&/^\\d+$/.test(raw.value)?Number(raw.value):NaN,ranges={tiles:[2,200],percent:[20,100],points:[5,400]},range=Object.hasOwn(ranges,kind)?ranges[kind]:null;if(!range"
+    ]
+  ],
+  "lib/arcade-engine.js": [
+    [
+      "name=clean(name);if(!name)fail('Enter a name');if(r.ranked",
+      "name=clean(name);if(!name)fail('Enter a name');if(bot){const base=name;let i=2;while(r.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))name=base.slice(0,20)+' '+i++}else if(r.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))fail('Nickname already in use',409);if(r.ranked"
+    ],
+    [
+      "function winners(r){const p=r.players;if(r.mode==='tournament')return active(r).map(x=>x.slot);if(r.mode==='duel'){const max=Math.max(...p.map(x=>x.hp));const best=p.filter(x=>x.hp===max);if(best.length===1)return [best[0].slot]}if(r.mode==='royale'){const alive=active(r);if(alive.length===1)return [alive[0].slot];const max=Math.max(...p.map(x=>x.lives)),best=p.filter(x=>x.lives===max);if(best.length===1)return [best[0].slot]}const top=Math.max(...p.map(x=>x.score));return p.filter(x=>x.score===top).map(x=>x.slot)}",
+      "function winners(r){let p=r.players;if(r.mode==='tournament')return active(r).map(x=>x.slot);if(r.mode==='duel'){const max=Math.max(...p.map(x=>x.hp));p=p.filter(x=>x.hp===max)}if(r.mode==='royale'){const max=Math.max(...p.map(x=>x.lives));p=p.filter(x=>x.lives===max)}const top=Math.max(...p.map(x=>x.score));return p.filter(x=>x.score===top).map(x=>x.slot)}"
+    ],
+    [
+      "stageScore:0,stageTime:0,record:[]",
+      "stageScore:0,stageTime:0,record:[],careerN:0,careerMs:0,careerAttempts:0"
+    ]
+  ],
+  "lib/arcade-api.js": [
+    [
+      "r.phase==='lobby'&&r.players.length<r.size&&r.visibility==='public'",
+      "r.phase==='lobby'&&r.players.some(p=>!p.bot)&&r.players.length<r.size&&r.visibility==='public'"
+    ],
+    [
+      "r?.phase==='lobby'&&r.visibility==='public'&&r.players.length<r.size",
+      "r?.phase==='lobby'&&r.visibility==='public'&&r.players.some(p=>!p.bot)&&r.players.length<r.size"
+    ]
+  ],
+  "lib/progression.js": [
+    [
+      "player.hits<1||player.hits>r.count",
+      "player.hits<0||player.hits>r.count||(player.hits===0&&!(Number.isInteger(player.careerN)&&player.careerN>0&&player.careerN<=r.count))"
+    ]
+  ],
+  "lib/career.js": [
+    [
+      "let questions=mode==='interactive'?r.count:Number.isInteger(p.careerAttempts)?p.careerAttempts:Number.isInteger(p.attempts)?p.attempts:Number.isInteger(p.answered)?p.answered:Number.isInteger(p.totalAnswers)?p.totalAnswers:null;",
+      "if((mode==='interactive'||mode==='arcade')&&correct===0&&p.careerN===0)fail('Answer at least one question to earn career progress',409);let questions=mode==='interactive'?r.count:mode==='arcade'&&Array.isArray(p.record)&&p.record.length>0?p.record.length:Number.isInteger(p.careerAttempts)?p.careerAttempts:Number.isInteger(p.attempts)?p.attempts:Number.isInteger(p.answered)?p.answered:Number.isInteger(p.totalAnswers)?p.totalAnswers:null;"
+    ]
+  ],
+  "lib/interactive-engine.js": [
+    [
+      "name,score:0,hits:0,seen:now",
+      "name,score:0,hits:0,seen:now,careerN:0,careerMs:0"
+    ]
+  ],
+  "public/sw.js": [
+    [
+      "new URL(e.request.url).origin!==self.location.origin)return",
+      "new URL(e.request.url).origin!==self.location.origin||new URL(e.request.url).pathname.startsWith('/api/'))return"
+    ]
+  ],
+  "test-brand.mjs": [
+    [
+      "assert.ok(s.includes('quizhex.vercel.app'),p)",
+      "assert.ok(s.includes('quizhex.vercel.app')||(/import\\s*\\{\\s*sameOrigin\\s*\\}\\s*from\\s*['\"]\\.\\.\\/lib\\/hex-auth\\.js['\"]/.test(s)&&s.includes('sameOrigin(req)')),p)"
+    ]
+  ],
+  "v47-assets/ui-v47.js": [
+    [
+      "const code=D.getElementById('code');if(code){code.maxLength=8;code.placeholder='ABC234 / H-ABC234';",
+      "const code=D.getElementById('code');if(code){code.maxLength=8;code.placeholder='ABC234';code.autocapitalize='characters';code.spellcheck=false;"
+    ],
+    [
+      "p.querySelector('h3')?.textContent.includes('Install')",
+      "p.querySelector('h3')?.textContent.match(/Install|App installieren/i)"
+    ],
+    [
+      "list.append(b);b.append(el('span','q47-menu-label',label))",
+      "list.append(b);if(!qs(b,'.q47-menu-label'))b.append(el('span','q47-menu-label',label))"
+    ],
+    [
+      "version:'47',title:['Interface refinement','Überarbeitete Oberfläche'],subtitle:['A clearer way to play, discover and create.','Übersichtlicher spielen, entdecken und erstellen.']",
+      "version:'48',title:['Quality and reliability','Qualität und Zuverlässigkeit'],subtitle:['Fairer matches, clearer navigation and refined controls.','Fairere Spiele, klarere Navigation und verbesserte Bedienung.']"
+    ]
+  ]
+}

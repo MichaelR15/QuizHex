@@ -1,0 +1,110 @@
+GB|London|Stonehenge|Stonehenge|Europe
+FR|Paris|Eiffel Tower|Eiffelturm|Europe
+DE|Berlin|Brandenburg Gate|Brandenburger Tor|Europe
+IT|Rome/Rom|Colosseum|Kolosseum|Europe
+ES|Madrid|Sagrada Família in Barcelona|Sagrada Família in Barcelona|Europe
+PT|Lisbon/Lissabon|Belém Tower in Lisbon|Torre de Belém in Lissabon|Europe
+IE|Dublin|Cliffs of Moher|Cliffs of Moher|Europe
+NL|Amsterdam|Keukenhof gardens|Keukenhof-Gärten|Europe
+BE|Brussels/Brüssel|Atomium|Atomium|Europe
+LU|Luxembourg/Luxemburg|Vianden Castle|Burg Vianden|Europe
+CH|Bern|Chapel Bridge in Lucerne|Kapellbrücke in Luzern|Europe
+AT|Vienna/Wien|Schönbrunn Palace|Schloss Schönbrunn|Europe
+PL|Warsaw/Warschau|Wawel Castle in Kraków|Wawel-Schloss in Krakau|Europe
+CZ|Prague/Prag|Charles Bridge|Karlsbrücke|Europe
+SK|Bratislava|Spiš Castle|Zipser Burg|Europe
+HU|Budapest|Fisherman's Bastion|Fischerbastei|Europe
+DK|Copenhagen/Kopenhagen|Little Mermaid statue|Kleine Meerjungfrau|Europe
+NO|Oslo|Geirangerfjord|Geirangerfjord|Europe
+SE|Stockholm|Vasa Museum|Vasa-Museum|Europe
+FI|Helsinki|Suomenlinna sea fortress|Festung Suomenlinna|Europe
+IS|Reykjavík|Gullfoss waterfall|Wasserfall Gullfoss|Europe
+EE|Tallinn|Toompea Castle|Schloss Toompea|Europe
+LV|Riga|Rundāle Palace|Schloss Rundāle|Europe
+LT|Vilnius|Trakai Island Castle|Wasserburg Trakai|Europe
+GR|Athens/Athen|Acropolis of Athens|Akropolis von Athen|Europe
+RO|Bucharest/Bukarest|Bran Castle|Schloss Bran|Europe
+BG|Sofia|Rila Monastery|Rila-Kloster|Europe
+HR|Zagreb|Dubrovnik's old city walls|Stadtmauern von Dubrovnik|Europe
+SI|Ljubljana|Lake Bled|Bleder See|Europe
+RS|Belgrade/Belgrad|Kalemegdan Fortress|Festung Kalemegdan|Europe
+BA|Sarajevo|Stari Most in Mostar|Stari Most in Mostar|Europe
+ME|Podgorica|Bay of Kotor|Bucht von Kotor|Europe
+AL|Tirana|Butrint archaeological site|Archäologische Stätte Butrint|Europe
+MK|Skopje|Church of Saint John at Kaneo on Lake Ohrid|Kirche des heiligen Johannes von Kaneo am Ohridsee|Europe
+MT|Valletta|Ġgantija temples|Ġgantija-Tempel|Europe
+CY|Nicosia/Nikosia|Ancient Kourion|Antikes Kourion|Asia
+UA|Kyiv/Kyjiw|Saint Sophia Cathedral in Kyiv|Sophienkathedrale in Kyjiw|Europe
+TR|Ankara|Göbekli Tepe|Göbekli Tepe|Asia
+GE|Tbilisi/Tiflis|Narikala Fortress|Festung Narikala|Asia
+AM|Yerevan/Jerewan|Geghard Monastery|Kloster Geghard|Asia
+AZ|Baku|Maiden Tower in Baku|Jungfrauenturm in Baku|Asia
+EG|Cairo/Kairo|Great Pyramid of Giza|Cheops-Pyramide|Africa
+MA|Rabat|Hassan II Mosque in Casablanca|Hassan-II.-Moschee in Casablanca|Africa
+TN|Tunis|Amphitheatre of El Jem|Amphitheater von El Djem|Africa
+DZ|Algiers/Algier|Timgad Roman ruins|Römische Ruinen von Timgad|Africa
+KE|Nairobi|Fort Jesus in Mombasa|Fort Jesus in Mombasa|Africa
+ET|Addis Ababa/Addis Abeba|Rock-hewn churches of Lalibela|Felsenkirchen von Lalibela|Africa
+TZ|Dodoma|Mount Kilimanjaro|Kilimandscharo|Africa
+UG|Kampala|Bwindi Impenetrable National Park|Bwindi-Nationalpark|Africa
+RW|Kigali|Kigali Genocide Memorial|Gedenkstätte Kigali|Africa
+GH|Accra|Cape Coast Castle|Cape Coast Castle|Africa
+SN|Dakar|Island of Gorée|Insel Gorée|Africa
+NG|Abuja|Zuma Rock|Zuma Rock|Africa
+ZA|Pretoria|Table Mountain in Cape Town|Tafelberg in Kapstadt|Africa
+NA|Windhoek|Sossusvlei dunes|Dünen von Sossusvlei|Africa
+BW|Gaborone|Okavango Delta|Okavangodelta|Africa
+ZW|Harare|Great Zimbabwe ruins|Ruinen von Groß-Simbabwe|Africa
+ZM|Lusaka|South Luangwa National Park|South-Luangwa-Nationalpark|Africa
+MG|Antananarivo|Avenue of the Baobabs|Baobaballee|Africa
+MU|Port Louis|Le Morne Brabant|Le Morne Brabant|Africa
+US|Washington, D.C.|Grand Canyon|Grand Canyon|North America
+CA|Ottawa|Banff National Park|Banff-Nationalpark|North America
+MX|Mexico City/Mexiko-Stadt|Chichén Itzá|Chichén Itzá|North America
+GT|Guatemala City/Guatemala-Stadt|Tikal|Tikal|North America
+CR|San José|Arenal volcano|Vulkan Arenal|North America
+PA|Panama City/Panama-Stadt|Miraflores Locks|Miraflores-Schleusen|North America
+CU|Havana/Havanna|Old Havana|Altstadt von Havanna|North America
+JM|Kingston|Dunn's River Falls|Dunn's River Falls|North America
+DO|Santo Domingo|Alcázar de Colón|Alcázar de Colón|North America
+BS|Nassau|Exuma Cays Land and Sea Park|Exuma Cays Land and Sea Park|North America
+BR|Brasília|Christ the Redeemer in Rio de Janeiro|Christusstatue in Rio de Janeiro|South America
+AR|Buenos Aires|Perito Moreno Glacier|Perito-Moreno-Gletscher|South America
+CL|Santiago|Torres del Paine National Park|Nationalpark Torres del Paine|South America
+PE|Lima|Machu Picchu|Machu Picchu|South America
+CO|Bogotá|Salt Cathedral of Zipaquirá|Salzkathedrale von Zipaquirá|South America
+EC|Quito|Galápagos Islands|Galápagosinseln|South America
+UY|Montevideo|Colonia del Sacramento|Colonia del Sacramento|South America
+PY|Asunción|Jesuit ruins of Trinidad|Jesuitenruinen von Trinidad|South America
+VE|Caracas|Angel Falls|Salto Ángel|South America
+GY|Georgetown|Kaieteur Falls|Kaieteur-Wasserfall|South America
+AU|Canberra|Sydney Opera House|Opernhaus von Sydney|Oceania
+NZ|Wellington|Milford Sound|Milford Sound|Oceania
+FJ|Suva|Sigatoka Sand Dunes|Sigatoka-Sanddünen|Oceania
+PG|Port Moresby|Kokoda Track|Kokoda Track|Oceania
+WS|Apia|To Sua Ocean Trench|To Sua Ocean Trench|Oceania
+JP|Tokyo/Tokio|Mount Fuji|Fuji|Asia
+KR|Seoul|Gyeongbokgung Palace|Gyeongbokgung-Palast|Asia
+CN|Beijing/Peking|Forbidden City|Verbotene Stadt|Asia
+MN|Ulaanbaatar/Ulaanbaatar|Erdene Zuu Monastery|Kloster Erdene Dsuu|Asia
+IN|New Delhi/Neu-Delhi|Taj Mahal|Taj Mahal|Asia
+NP|Kathmandu|Swayambhunath stupa|Stupa von Swayambhunath|Asia
+BT|Thimphu|Tiger's Nest monastery|Tigernest-Kloster|Asia
+BD|Dhaka|Lalbagh Fort|Lalbagh-Fort|Asia
+PK|Islamabad|Mohenjo-daro ruins|Ruinen von Mohenjo-Daro|Asia
+TH|Bangkok|Wat Arun|Wat Arun|Asia
+VN|Hanoi|Hạ Long Bay|Halong-Bucht|Asia
+KH|Phnom Penh|Angkor Wat|Angkor Wat|Asia
+LA|Vientiane|Pha That Luang|Pha That Luang|Asia
+MY|Kuala Lumpur|Petronas Twin Towers|Petronas-Zwillingstürme|Asia
+PH|Manila|Chocolate Hills|Chocolate Hills|Asia
+SG|Singapore/Singapur|Gardens by the Bay|Gardens by the Bay|Asia
+BN|Bandar Seri Begawan|Omar Ali Saifuddien Mosque|Omar-Ali-Saifuddin-Moschee|Asia
+AE|Abu Dhabi|Burj Khalifa|Burj Khalifa|Asia
+QA|Doha|Museum of Islamic Art in Doha|Museum für Islamische Kunst in Doha|Asia
+OM|Muscat/Maskat|Bahla Fort|Festung Bahla|Asia
+JO|Amman|Petra|Petra|Asia
+SA|Riyadh/Riad|Hegra archaeological site|Archäologische Stätte Hegra|Asia
+UZ|Tashkent/Taschkent|Registan in Samarkand|Registan in Samarkand|Asia
+KG|Bishkek/Bischkek|Burana Tower|Burana-Turm|Asia
+KZ|Astana|Bayterek Tower|Bayterek-Turm|Asia

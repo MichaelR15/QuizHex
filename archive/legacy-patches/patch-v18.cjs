@@ -1,0 +1,5 @@
+const fs=require('node:fs');const p='lib/accounts.js';let s=fs.readFileSync(p,'utf8');if(s.includes('design:p.design||null'))process.exit(0);function e(a,b){if(!s.includes(a))throw Error('Missing '+a);s=s.replace(a,b)}
+e("bio:p.bio,avatar:p.settings?.avatar","bio:p.bio,design:p.design||null,avatar:p.settings?.avatar");
+e("settings:p.settings,history:","settings:p.settings,collections:Array.isArray(p.collections)?p.collections:[],history:");
+e("redis.call('DEL',KEYS[1],KEYS[2],KEYS[3]); return 1","for _,id in ipairs(p.quizzes or {}) do redis.call('DEL','qc:quiz:v1:'..id); redis.call('ZREM','qc:quizzes:v1',id) end; for _,id in ipairs(p.rated or {}) do local raw=redis.call('GET','qc:quiz:v1:'..id); if raw then local q=cjson.decode(raw); if q.ratings then q.ratings[p.publicId]=nil; redis.call('SET','qc:quiz:v1:'..id,cjson.encode(q)) end end end; redis.call('DEL',KEYS[1],KEYS[2],KEYS[3]); return 1");
+fs.writeFileSync(p,s);console.log('V18 profile design and community deletion cleanup');

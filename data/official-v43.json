@@ -1,0 +1,6494 @@
+{
+  "football": [
+    {
+      "category": "Football",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Players on a full team on the pitch?",
+      "options": [
+        "11",
+        "9",
+        "10",
+        "12"
+      ],
+      "de": {
+        "text": "Spieler einer vollständigen Mannschaft auf dem Feld?",
+        "options": [
+          "11",
+          "9",
+          "10",
+          "12"
+        ],
+        "explanation": "11"
+      },
+      "explanation": "11",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Normal match duration in minutes?",
+      "options": [
+        "90",
+        "80",
+        "100",
+        "120"
+      ],
+      "de": {
+        "text": "Reguläre Spieldauer in Minuten?",
+        "options": [
+          "90",
+          "80",
+          "100",
+          "120"
+        ],
+        "explanation": "90"
+      },
+      "explanation": "90",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Penalty spot distance in metres (rounded)?",
+      "options": [
+        "11",
+        "9",
+        "14",
+        "18"
+      ],
+      "de": {
+        "text": "Abstand des Elfmeterpunkts in Metern (gerundet)?",
+        "options": [
+          "11",
+          "9",
+          "14",
+          "18"
+        ],
+        "explanation": "11"
+      },
+      "explanation": "11",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which card indicates dismissal?",
+      "options": [
+        "Red",
+        "Yellow",
+        "Blue",
+        "Green"
+      ],
+      "de": {
+        "text": "Welche Karte bedeutet Platzverweis?",
+        "options": [
+          "Rot",
+          "Gelb",
+          "Blau",
+          "Grün"
+        ],
+        "explanation": "Rot"
+      },
+      "explanation": "Red",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Restart after the defending team last touches a ball over its goal line, without a goal?",
+      "options": [
+        "Corner kick",
+        "Throw-in",
+        "Goal kick",
+        "Kick-off"
+      ],
+      "de": {
+        "text": "Spielfortsetzung nach letztem Kontakt des verteidigenden Teams über die Torauslinie ohne Tor?",
+        "options": [
+          "Eckstoß",
+          "Einwurf",
+          "Abstoß",
+          "Anstoß"
+        ],
+        "explanation": "Eckstoß"
+      },
+      "explanation": "Corner kick",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Restart after an attacking player sends the ball over the opponent's goal line without scoring?",
+      "options": [
+        "Goal kick",
+        "Corner kick",
+        "Throw-in",
+        "Penalty"
+      ],
+      "de": {
+        "text": "Spielfortsetzung, wenn ein Angreifer den Ball ohne Tor über die gegnerische Torauslinie spielt?",
+        "options": [
+          "Abstoß",
+          "Eckstoß",
+          "Einwurf",
+          "Strafstoß"
+        ],
+        "explanation": "Abstoß"
+      },
+      "explanation": "Goal kick",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which organisation maintains the Laws of the Game?",
+      "options": [
+        "IFAB",
+        "IOC",
+        "UEFA alone",
+        "CAS"
+      ],
+      "de": {
+        "text": "Welche Organisation pflegt die Fußballregeln?",
+        "options": [
+          "IFAB",
+          "IOC",
+          "Nur UEFA",
+          "CAS"
+        ],
+        "explanation": "IFAB"
+      },
+      "explanation": "IFAB",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "How many halves are in a normal match?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "de": {
+        "text": "Wie viele Halbzeiten hat ein reguläres Spiel?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "1"
+        ],
+        "explanation": "2"
+      },
+      "explanation": "2",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "How long is a normal half in minutes?",
+      "options": [
+        "45",
+        "40",
+        "50",
+        "60"
+      ],
+      "de": {
+        "text": "Wie lange dauert eine reguläre Halbzeit in Minuten?",
+        "options": [
+          "45",
+          "40",
+          "50",
+          "60"
+        ],
+        "explanation": "45"
+      },
+      "explanation": "45",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the standard maximum half-time interval in minutes?",
+      "options": [
+        "15",
+        "5",
+        "20",
+        "30"
+      ],
+      "de": {
+        "text": "Wie lang ist die reguläre maximale Halbzeitpause in Minuten?",
+        "options": [
+          "15",
+          "5",
+          "20",
+          "30"
+        ],
+        "explanation": "15"
+      },
+      "explanation": "15",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which restart uses both hands from behind and over the head?",
+      "options": [
+        "Throw-in",
+        "Corner",
+        "Free kick",
+        "Goal kick"
+      ],
+      "de": {
+        "text": "Welche Spielfortsetzung erfolgt mit beiden Händen von hinten über den Kopf?",
+        "options": [
+          "Einwurf",
+          "Ecke",
+          "Freistoß",
+          "Abstoß"
+        ],
+        "explanation": "Einwurf"
+      },
+      "explanation": "Throw-in",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "How wide is a regulation goal in metres?",
+      "options": [
+        "7.32",
+        "6.40",
+        "8.50",
+        "5.50"
+      ],
+      "de": {
+        "text": "Wie breit ist ein reguläres Tor in Metern?",
+        "options": [
+          "7.32",
+          "6.40",
+          "8.50",
+          "5.50"
+        ],
+        "explanation": "7.32"
+      },
+      "explanation": "7.32",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "How high is a regulation crossbar in metres?",
+      "options": [
+        "2.44",
+        "2.20",
+        "3.00",
+        "2.75"
+      ],
+      "de": {
+        "text": "Wie hoch ist die reguläre Querlatte in Metern?",
+        "options": [
+          "2.44",
+          "2.20",
+          "3.00",
+          "2.75"
+        ],
+        "explanation": "2.44"
+      },
+      "explanation": "2.44",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which player may handle the ball within their own penalty area, subject to rules?",
+      "options": [
+        "Goalkeeper",
+        "Captain",
+        "Centre-back",
+        "Striker"
+      ],
+      "de": {
+        "text": "Welcher Spieler darf den Ball im eigenen Strafraum unter bestimmten Regeln mit der Hand spielen?",
+        "options": [
+          "Torwart",
+          "Kapitän",
+          "Innenverteidiger",
+          "Stürmer"
+        ],
+        "explanation": "Torwart"
+      },
+      "explanation": "Goalkeeper",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the minimum number of players a team needs for a match to start or continue?",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "9"
+      ],
+      "de": {
+        "text": "Wie viele Spieler braucht ein Team mindestens, damit ein Spiel stattfinden oder weitergehen darf?",
+        "options": [
+          "7",
+          "6",
+          "8",
+          "9"
+        ],
+        "explanation": "7"
+      },
+      "explanation": "7",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does VAR stand for?",
+      "options": [
+        "Video Assistant Referee",
+        "Visual Attack Review",
+        "Verified Assistant Replay",
+        "Virtual Arena Referee"
+      ],
+      "de": {
+        "text": "Wofür steht VAR?",
+        "options": [
+          "Video Assistant Referee",
+          "Visual Attack Review",
+          "Verified Assistant Replay",
+          "Virtual Arena Referee"
+        ],
+        "explanation": "Video Assistant Referee"
+      },
+      "explanation": "Video Assistant Referee",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a yellow card signify?",
+      "options": [
+        "Caution",
+        "Automatic dismissal",
+        "Goal",
+        "Substitution"
+      ],
+      "de": {
+        "text": "Was bedeutet eine gelbe Karte?",
+        "options": [
+          "Verwarnung",
+          "Sofortiger Platzverweis",
+          "Tor",
+          "Auswechslung"
+        ],
+        "explanation": "Verwarnung"
+      },
+      "explanation": "Caution",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Can a player be offside directly from a throw-in?",
+      "options": [
+        "No",
+        "Yes, always",
+        "Only in extra time",
+        "Only at home"
+      ],
+      "de": {
+        "text": "Kann ein Spieler direkt nach einem Einwurf im Abseits stehen?",
+        "options": [
+          "Nein",
+          "Ja, immer",
+          "Nur in der Verlängerung",
+          "Nur zu Hause"
+        ],
+        "explanation": "Nein"
+      },
+      "explanation": "No",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which marking encloses the area where a defender's direct-free-kick offence may result in a penalty?",
+      "options": [
+        "Penalty area",
+        "Centre circle",
+        "Technical area",
+        "Corner arc"
+      ],
+      "de": {
+        "text": "Welche Markierung begrenzt den Bereich, in dem ein direktes Freistoßvergehen eines Verteidigers einen Strafstoß ergeben kann?",
+        "options": [
+          "Strafraum",
+          "Mittelkreis",
+          "Technische Zone",
+          "Eckviertelkreis"
+        ],
+        "explanation": "Strafraum"
+      },
+      "explanation": "Penalty area",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "How far must opponents normally be from a free kick in metres?",
+      "options": [
+        "9.15",
+        "5.50",
+        "11.00",
+        "7.32"
+      ],
+      "de": {
+        "text": "Wie weit müssen Gegner normalerweise von einem Freistoß entfernt sein (Meter)?",
+        "options": [
+          "9.15",
+          "5.50",
+          "11.00",
+          "7.32"
+        ],
+        "explanation": "9.15"
+      },
+      "explanation": "9.15",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What must happen for a goal to count?",
+      "options": [
+        "Whole ball crosses the goal line between posts and under bar, legally",
+        "Ball touches line",
+        "Ball hits bar",
+        "Keeper catches ball"
+      ],
+      "de": {
+        "text": "Was muss für ein gültiges Tor passieren?",
+        "options": [
+          "Der ganze Ball überquert regelkonform die Torlinie zwischen Pfosten und unter der Latte",
+          "Ball berührt Linie",
+          "Ball trifft Latte",
+          "Torwart fängt Ball"
+        ],
+        "explanation": "Der ganze Ball überquert regelkonform die Torlinie zwischen Pfosten und unter der Latte"
+      },
+      "explanation": "Whole ball crosses the goal line between posts and under bar, legally",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the radius of the centre circle in metres?",
+      "options": [
+        "9.15",
+        "11",
+        "5.5",
+        "7.32"
+      ],
+      "de": {
+        "text": "Welchen Radius hat der Mittelkreis in Metern?",
+        "options": [
+          "9.15",
+          "11",
+          "5.5",
+          "7.32"
+        ],
+        "explanation": "9.15"
+      },
+      "explanation": "9.15",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a hat-trick?",
+      "options": [
+        "Three goals by one player in a match",
+        "Three yellow cards",
+        "Three matches won",
+        "Three substitutions"
+      ],
+      "de": {
+        "text": "Was ist ein Hattrick im üblichen englischen Fußballgebrauch?",
+        "options": [
+          "Drei Tore eines Spielers in einem Spiel",
+          "Drei gelbe Karten",
+          "Drei Siege",
+          "Drei Wechsel"
+        ],
+        "explanation": "Drei Tore eines Spielers in einem Spiel"
+      },
+      "explanation": "Three goals by one player in a match",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a clean sheet?",
+      "options": [
+        "No goals conceded",
+        "No fouls",
+        "No substitutions",
+        "No spectators"
+      ],
+      "de": {
+        "text": "Was bedeutet Clean Sheet?",
+        "options": [
+          "Kein Gegentor",
+          "Keine Fouls",
+          "Keine Wechsel",
+          "Keine Zuschauer"
+        ],
+        "explanation": "Kein Gegentor"
+      },
+      "explanation": "No goals conceded",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a brace?",
+      "options": [
+        "Two goals by one player",
+        "Two red cards",
+        "Two goalkeepers",
+        "Two extra periods"
+      ],
+      "de": {
+        "text": "Was bedeutet Brace im Fußball?",
+        "options": [
+          "Zwei Tore eines Spielers",
+          "Zwei rote Karten",
+          "Zwei Torhüter",
+          "Zwei Verlängerungen"
+        ],
+        "explanation": "Zwei Tore eines Spielers"
+      },
+      "explanation": "Two goals by one player",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a captain usually wear to identify their role?",
+      "options": [
+        "Armband",
+        "Helmet",
+        "Whistle",
+        "Gloves"
+      ],
+      "de": {
+        "text": "Was trägt der Kapitän gewöhnlich zur Kennzeichnung?",
+        "options": [
+          "Armbinde",
+          "Helm",
+          "Pfeife",
+          "Handschuhe"
+        ],
+        "explanation": "Armbinde"
+      },
+      "explanation": "Armband",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the standard shape of a football pitch?",
+      "options": [
+        "Rectangle",
+        "Circle",
+        "Triangle",
+        "Hexagon"
+      ],
+      "de": {
+        "text": "Welche Grundform hat ein Fußballfeld?",
+        "options": [
+          "Rechteck",
+          "Kreis",
+          "Dreieck",
+          "Sechseck"
+        ],
+        "explanation": "Rechteck"
+      },
+      "explanation": "Rectangle",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which part of the field is marked with the halfway line?",
+      "options": [
+        "Middle",
+        "Goal mouth",
+        "Corner",
+        "Technical area"
+      ],
+      "de": {
+        "text": "Welcher Teil des Spielfeldes wird durch die Mittellinie markiert?",
+        "options": [
+          "Mitte",
+          "Torraum",
+          "Ecke",
+          "Technische Zone"
+        ],
+        "explanation": "Mitte"
+      },
+      "explanation": "Middle",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which official normally carries a flag along the touchline?",
+      "options": [
+        "Assistant referee",
+        "Coach",
+        "Captain",
+        "Goalkeeper"
+      ],
+      "de": {
+        "text": "Welcher Spieloffizielle trägt normalerweise eine Fahne an der Seitenlinie?",
+        "options": [
+          "Schiedsrichterassistent",
+          "Trainer",
+          "Kapitän",
+          "Torwart"
+        ],
+        "explanation": "Schiedsrichterassistent"
+      },
+      "explanation": "Assistant referee",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the normal restart after a goal?",
+      "options": [
+        "Kick-off",
+        "Throw-in",
+        "Corner",
+        "Dropped ball"
+      ],
+      "de": {
+        "text": "Wie wird nach einem Tor weitergespielt?",
+        "options": [
+          "Anstoß",
+          "Einwurf",
+          "Ecke",
+          "Schiedsrichterball"
+        ],
+        "explanation": "Anstoß"
+      },
+      "explanation": "Kick-off",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is awarded when a direct-free-kick offence occurs by a defender inside their own penalty area while the ball is in play?",
+      "options": [
+        "Penalty kick",
+        "Throw-in",
+        "Goal kick",
+        "Corner kick"
+      ],
+      "de": {
+        "text": "Was wird bei einem direkten Freistoßvergehen eines Verteidigers im eigenen Strafraum bei laufendem Spiel gegeben?",
+        "options": [
+          "Strafstoß",
+          "Einwurf",
+          "Abstoß",
+          "Eckstoß"
+        ],
+        "explanation": "Strafstoß"
+      },
+      "explanation": "Penalty kick",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does an indirect free kick require before a goal can be scored directly into the opponents' goal?",
+      "options": [
+        "Touch by another player",
+        "Referee touch",
+        "Two passes backwards",
+        "A header"
+      ],
+      "de": {
+        "text": "Was erfordert ein indirekter Freistoß vor einem Tor im gegnerischen Tor?",
+        "options": [
+          "Berührung durch einen weiteren Spieler",
+          "Schiedsrichterberührung",
+          "Zwei Rückpässe",
+          "Einen Kopfball"
+        ],
+        "explanation": "Berührung durch einen weiteren Spieler"
+      },
+      "explanation": "Touch by another player",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which line bounds the longer sides of a football pitch?",
+      "options": [
+        "Touchline",
+        "Goal line",
+        "Halfway line",
+        "Penalty arc"
+      ],
+      "de": {
+        "text": "Welche Linie begrenzt die längeren Seiten des Fußballfelds?",
+        "options": [
+          "Seitenlinie",
+          "Torlinie",
+          "Mittellinie",
+          "Strafraumbogen"
+        ],
+        "explanation": "Seitenlinie"
+      },
+      "explanation": "Touchline",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "How many goalposts form one goal?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "de": {
+        "text": "Wie viele Torpfosten hat ein Tor?",
+        "options": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        "explanation": "2"
+      },
+      "explanation": "2",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a substitution?",
+      "options": [
+        "Replacing a player",
+        "Changing the score",
+        "Moving a goal",
+        "Changing the pitch"
+      ],
+      "de": {
+        "text": "Was ist eine Auswechslung?",
+        "options": [
+          "Ersatz eines Spielers",
+          "Ändern des Spielstands",
+          "Verschieben eines Tors",
+          "Wechsel des Spielfelds"
+        ],
+        "explanation": "Ersatz eines Spielers"
+      },
+      "explanation": "Replacing a player",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which part of the boot is designed to provide traction?",
+      "options": [
+        "Studs",
+        "Laces",
+        "Tongue",
+        "Insole"
+      ],
+      "de": {
+        "text": "Welcher Teil des Fußballschuhs dient der Bodenhaftung?",
+        "options": [
+          "Stollen",
+          "Schnürsenkel",
+          "Lasche",
+          "Einlegesohle"
+        ],
+        "explanation": "Stollen"
+      },
+      "explanation": "Studs",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does added time compensate for?",
+      "options": [
+        "Time lost during a half",
+        "Extra goals",
+        "Travel time",
+        "Training time"
+      ],
+      "de": {
+        "text": "Wofür dient die Nachspielzeit?",
+        "options": [
+          "Zeitverluste während einer Halbzeit",
+          "Zusätzliche Tore",
+          "Anreisezeit",
+          "Trainingszeit"
+        ],
+        "explanation": "Zeitverluste während einer Halbzeit"
+      },
+      "explanation": "Time lost during a half",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What do two yellow cards to the same player in one match lead to?",
+      "options": [
+        "Dismissal",
+        "Penalty automatically",
+        "Goal automatically",
+        "Extra time automatically"
+      ],
+      "de": {
+        "text": "Wozu führen zwei gelbe Karten für denselben Spieler in einem Spiel?",
+        "options": [
+          "Platzverweis",
+          "Automatischer Strafstoß",
+          "Automatisches Tor",
+          "Automatische Verlängerung"
+        ],
+        "explanation": "Platzverweis"
+      },
+      "explanation": "Dismissal",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Where must the ball be placed for a corner kick?",
+      "options": [
+        "Nearest corner area",
+        "Centre circle",
+        "Penalty spot",
+        "Goal area"
+      ],
+      "de": {
+        "text": "Wo muss der Ball für einen Eckstoß liegen?",
+        "options": [
+          "Nächstgelegener Eckbereich",
+          "Mittelkreis",
+          "Elfmeterpunkt",
+          "Torraum"
+        ],
+        "explanation": "Nächstgelegener Eckbereich"
+      },
+      "explanation": "Nearest corner area",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    },
+    {
+      "category": "Football",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which piece of equipment is compulsory for players to protect their lower legs?",
+      "options": [
+        "Shin guards",
+        "Elbow pads",
+        "Helmet",
+        "Wrist guards"
+      ],
+      "de": {
+        "text": "Welches Pflichtausrüstungsteil schützt die Unterschenkel?",
+        "options": [
+          "Schienbeinschoner",
+          "Ellbogenschoner",
+          "Helm",
+          "Handgelenkschoner"
+        ],
+        "explanation": "Schienbeinschoner"
+      },
+      "explanation": "Shin guards",
+      "source": "https://www.theifab.com/laws-of-the-game/"
+    }
+  ],
+  "premier-league": [
+    {
+      "category": "Premier League",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which season was the first Premier League season?",
+      "options": [
+        "1992/93",
+        "1988/89",
+        "1995/96",
+        "2000/01"
+      ],
+      "de": {
+        "text": "Welche Saison war die erste Premier-League-Saison?",
+        "options": [
+          "1992/93",
+          "1988/89",
+          "1995/96",
+          "2000/01"
+        ],
+        "explanation": "1992/93"
+      },
+      "explanation": "1992/93",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the inaugural Premier League title?",
+      "options": [
+        "Manchester United",
+        "Arsenal",
+        "Liverpool",
+        "Blackburn Rovers"
+      ],
+      "de": {
+        "text": "Wer gewann den ersten Premier-League-Titel?",
+        "options": [
+          "Manchester United",
+          "Arsenal",
+          "Liverpool",
+          "Blackburn Rovers"
+        ],
+        "explanation": "Manchester United"
+      },
+      "explanation": "Manchester United",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the 1994/95 title?",
+      "options": [
+        "Blackburn Rovers",
+        "Manchester United",
+        "Arsenal",
+        "Chelsea"
+      ],
+      "de": {
+        "text": "Wer gewann den Titel 1994/95?",
+        "options": [
+          "Blackburn Rovers",
+          "Manchester United",
+          "Arsenal",
+          "Chelsea"
+        ],
+        "explanation": "Blackburn Rovers"
+      },
+      "explanation": "Blackburn Rovers",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the 2003/04 title without losing a league match?",
+      "options": [
+        "Arsenal",
+        "Chelsea",
+        "Liverpool",
+        "Newcastle United"
+      ],
+      "de": {
+        "text": "Wer gewann 2003/04 ohne Liganiederlage den Titel?",
+        "options": [
+          "Arsenal",
+          "Chelsea",
+          "Liverpool",
+          "Newcastle United"
+        ],
+        "explanation": "Arsenal"
+      },
+      "explanation": "Arsenal",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the 2015/16 title?",
+      "options": [
+        "Leicester City",
+        "Tottenham Hotspur",
+        "Arsenal",
+        "Manchester City"
+      ],
+      "de": {
+        "text": "Wer gewann den Titel 2015/16?",
+        "options": [
+          "Leicester City",
+          "Tottenham Hotspur",
+          "Arsenal",
+          "Manchester City"
+        ],
+        "explanation": "Leicester City"
+      },
+      "explanation": "Leicester City",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club won the 2011/12 title on goal difference?",
+      "options": [
+        "Manchester City",
+        "Manchester United",
+        "Chelsea",
+        "Arsenal"
+      ],
+      "de": {
+        "text": "Welcher Klub gewann 2011/12 aufgrund der Tordifferenz?",
+        "options": [
+          "Manchester City",
+          "Manchester United",
+          "Chelsea",
+          "Arsenal"
+        ],
+        "explanation": "Manchester City"
+      },
+      "explanation": "Manchester City",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who scored Manchester City's late title-winning goal in May 2012?",
+      "options": [
+        "Sergio Agüero",
+        "David Silva",
+        "Carlos Tevez",
+        "Edin Džeko"
+      ],
+      "de": {
+        "text": "Wer erzielte im Mai 2012 das späte entscheidende Tor für Manchester City?",
+        "options": [
+          "Sergio Agüero",
+          "David Silva",
+          "Carlos Tevez",
+          "Edin Džeko"
+        ],
+        "explanation": "Sergio Agüero"
+      },
+      "explanation": "Sergio Agüero",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the 2019/20 title?",
+      "options": [
+        "Liverpool",
+        "Manchester City",
+        "Chelsea",
+        "Manchester United"
+      ],
+      "de": {
+        "text": "Wer gewann den Titel 2019/20?",
+        "options": [
+          "Liverpool",
+          "Manchester City",
+          "Chelsea",
+          "Manchester United"
+        ],
+        "explanation": "Liverpool"
+      },
+      "explanation": "Liverpool",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the 2004/05 title?",
+      "options": [
+        "Chelsea",
+        "Arsenal",
+        "Liverpool",
+        "Everton"
+      ],
+      "de": {
+        "text": "Wer gewann den Titel 2004/05?",
+        "options": [
+          "Chelsea",
+          "Arsenal",
+          "Liverpool",
+          "Everton"
+        ],
+        "explanation": "Chelsea"
+      },
+      "explanation": "Chelsea",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the 2016/17 title?",
+      "options": [
+        "Chelsea",
+        "Tottenham Hotspur",
+        "Manchester City",
+        "Liverpool"
+      ],
+      "de": {
+        "text": "Wer gewann den Titel 2016/17?",
+        "options": [
+          "Chelsea",
+          "Tottenham Hotspur",
+          "Manchester City",
+          "Liverpool"
+        ],
+        "explanation": "Chelsea"
+      },
+      "explanation": "Chelsea",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the 2020/21 title?",
+      "options": [
+        "Manchester City",
+        "Manchester United",
+        "Liverpool",
+        "Chelsea"
+      ],
+      "de": {
+        "text": "Wer gewann den Titel 2020/21?",
+        "options": [
+          "Manchester City",
+          "Manchester United",
+          "Liverpool",
+          "Chelsea"
+        ],
+        "explanation": "Manchester City"
+      },
+      "explanation": "Manchester City",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the 1997/98 title?",
+      "options": [
+        "Arsenal",
+        "Manchester United",
+        "Newcastle United",
+        "Chelsea"
+      ],
+      "de": {
+        "text": "Wer gewann den Titel 1997/98?",
+        "options": [
+          "Arsenal",
+          "Manchester United",
+          "Newcastle United",
+          "Chelsea"
+        ],
+        "explanation": "Arsenal"
+      },
+      "explanation": "Arsenal",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the 1998/99 title?",
+      "options": [
+        "Manchester United",
+        "Arsenal",
+        "Leeds United",
+        "Chelsea"
+      ],
+      "de": {
+        "text": "Wer gewann den Titel 1998/99?",
+        "options": [
+          "Manchester United",
+          "Arsenal",
+          "Leeds United",
+          "Chelsea"
+        ],
+        "explanation": "Manchester United"
+      },
+      "explanation": "Manchester United",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the 2021/22 title?",
+      "options": [
+        "Manchester City",
+        "Liverpool",
+        "Chelsea",
+        "Tottenham Hotspur"
+      ],
+      "de": {
+        "text": "Wer gewann den Titel 2021/22?",
+        "options": [
+          "Manchester City",
+          "Liverpool",
+          "Chelsea",
+          "Tottenham Hotspur"
+        ],
+        "explanation": "Manchester City"
+      },
+      "explanation": "Manchester City",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the 2022/23 title?",
+      "options": [
+        "Manchester City",
+        "Arsenal",
+        "Newcastle United",
+        "Manchester United"
+      ],
+      "de": {
+        "text": "Wer gewann den Titel 2022/23?",
+        "options": [
+          "Manchester City",
+          "Arsenal",
+          "Newcastle United",
+          "Manchester United"
+        ],
+        "explanation": "Manchester City"
+      },
+      "explanation": "Manchester City",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the 2023/24 title?",
+      "options": [
+        "Manchester City",
+        "Arsenal",
+        "Liverpool",
+        "Aston Villa"
+      ],
+      "de": {
+        "text": "Wer gewann den Titel 2023/24?",
+        "options": [
+          "Manchester City",
+          "Arsenal",
+          "Liverpool",
+          "Aston Villa"
+        ],
+        "explanation": "Manchester City"
+      },
+      "explanation": "Manchester City",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the 2024/25 title?",
+      "options": [
+        "Liverpool",
+        "Arsenal",
+        "Manchester City",
+        "Chelsea"
+      ],
+      "de": {
+        "text": "Wer gewann den Titel 2024/25?",
+        "options": [
+          "Liverpool",
+          "Arsenal",
+          "Manchester City",
+          "Chelsea"
+        ],
+        "explanation": "Liverpool"
+      },
+      "explanation": "Liverpool",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who won the 2025/26 title?",
+      "options": [
+        "Arsenal",
+        "Manchester City",
+        "Liverpool",
+        "Aston Villa"
+      ],
+      "de": {
+        "text": "Wer gewann den Titel 2025/26?",
+        "options": [
+          "Arsenal",
+          "Manchester City",
+          "Liverpool",
+          "Aston Villa"
+        ],
+        "explanation": "Arsenal"
+      },
+      "explanation": "Arsenal",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "How many points is a league win worth?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "4"
+      ],
+      "de": {
+        "text": "Wie viele Punkte gibt ein Ligasieg?",
+        "options": [
+          "3",
+          "2",
+          "1",
+          "4"
+        ],
+        "explanation": "3"
+      },
+      "explanation": "3",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "How many points is a league draw worth?",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "de": {
+        "text": "Wie viele Punkte gibt ein Unentschieden?",
+        "options": [
+          "1",
+          "0",
+          "2",
+          "3"
+        ],
+        "explanation": "1"
+      },
+      "explanation": "1",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "How many clubs are in the usual modern Premier League season?",
+      "options": [
+        "20",
+        "18",
+        "22",
+        "24"
+      ],
+      "de": {
+        "text": "Wie viele Klubs spielen in einer regulären modernen Premier-League-Saison?",
+        "options": [
+          "20",
+          "18",
+          "22",
+          "24"
+        ],
+        "explanation": "20"
+      },
+      "explanation": "20",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "How many matches does each club play in a 20-team season?",
+      "options": [
+        "38",
+        "36",
+        "40",
+        "42"
+      ],
+      "de": {
+        "text": "Wie viele Spiele absolviert ein Klub in einer Saison mit 20 Teams?",
+        "options": [
+          "38",
+          "36",
+          "40",
+          "42"
+        ],
+        "explanation": "38"
+      },
+      "explanation": "38",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "How many clubs normally go down at season end?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "de": {
+        "text": "Wie viele Klubs steigen normalerweise am Saisonende ab?",
+        "options": [
+          "3",
+          "2",
+          "4",
+          "5"
+        ],
+        "explanation": "3"
+      },
+      "explanation": "3",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "How many points did Manchester City earn in 2017/18?",
+      "options": [
+        "100",
+        "98",
+        "97",
+        "95"
+      ],
+      "de": {
+        "text": "Wie viele Punkte erzielte Manchester City 2017/18?",
+        "options": [
+          "100",
+          "98",
+          "97",
+          "95"
+        ],
+        "explanation": "100"
+      },
+      "explanation": "100",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "How many points did Liverpool earn without winning in 2018/19?",
+      "options": [
+        "97",
+        "89",
+        "92",
+        "100"
+      ],
+      "de": {
+        "text": "Wie viele Punkte erzielte Liverpool 2018/19 ohne Titelgewinn?",
+        "options": [
+          "97",
+          "89",
+          "92",
+          "100"
+        ],
+        "explanation": "97"
+      },
+      "explanation": "97",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club plays at Anfield?",
+      "options": [
+        "Liverpool",
+        "Everton",
+        "Arsenal",
+        "Chelsea"
+      ],
+      "de": {
+        "text": "Welcher Klub spielt an der Anfield Road?",
+        "options": [
+          "Liverpool",
+          "Everton",
+          "Arsenal",
+          "Chelsea"
+        ],
+        "explanation": "Liverpool"
+      },
+      "explanation": "Liverpool",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club plays at Old Trafford?",
+      "options": [
+        "Manchester United",
+        "Manchester City",
+        "Leeds United",
+        "Newcastle United"
+      ],
+      "de": {
+        "text": "Welcher Klub spielt im Old Trafford?",
+        "options": [
+          "Manchester United",
+          "Manchester City",
+          "Leeds United",
+          "Newcastle United"
+        ],
+        "explanation": "Manchester United"
+      },
+      "explanation": "Manchester United",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club plays at Stamford Bridge?",
+      "options": [
+        "Chelsea",
+        "Fulham",
+        "West Ham United",
+        "Arsenal"
+      ],
+      "de": {
+        "text": "Welcher Klub spielt an der Stamford Bridge?",
+        "options": [
+          "Chelsea",
+          "Fulham",
+          "West Ham United",
+          "Arsenal"
+        ],
+        "explanation": "Chelsea"
+      },
+      "explanation": "Chelsea",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club plays at the Emirates Stadium?",
+      "options": [
+        "Arsenal",
+        "Tottenham Hotspur",
+        "Chelsea",
+        "Brentford"
+      ],
+      "de": {
+        "text": "Welcher Klub spielt im Emirates Stadium?",
+        "options": [
+          "Arsenal",
+          "Tottenham Hotspur",
+          "Chelsea",
+          "Brentford"
+        ],
+        "explanation": "Arsenal"
+      },
+      "explanation": "Arsenal",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club plays at St James' Park in Newcastle?",
+      "options": [
+        "Newcastle United",
+        "Sunderland",
+        "Middlesbrough",
+        "Burnley"
+      ],
+      "de": {
+        "text": "Welcher Klub spielt im St James' Park in Newcastle?",
+        "options": [
+          "Newcastle United",
+          "Sunderland",
+          "Middlesbrough",
+          "Burnley"
+        ],
+        "explanation": "Newcastle United"
+      },
+      "explanation": "Newcastle United",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club plays at Villa Park?",
+      "options": [
+        "Aston Villa",
+        "Birmingham City",
+        "Wolves",
+        "West Bromwich Albion"
+      ],
+      "de": {
+        "text": "Welcher Klub spielt im Villa Park?",
+        "options": [
+          "Aston Villa",
+          "Birmingham City",
+          "Wolves",
+          "West Bromwich Albion"
+        ],
+        "explanation": "Aston Villa"
+      },
+      "explanation": "Aston Villa",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club plays at the King Power Stadium?",
+      "options": [
+        "Leicester City",
+        "Nottingham Forest",
+        "Derby County",
+        "Coventry City"
+      ],
+      "de": {
+        "text": "Welcher Klub spielt im King Power Stadium?",
+        "options": [
+          "Leicester City",
+          "Nottingham Forest",
+          "Derby County",
+          "Coventry City"
+        ],
+        "explanation": "Leicester City"
+      },
+      "explanation": "Leicester City",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club plays at Carrow Road?",
+      "options": [
+        "Norwich City",
+        "Ipswich Town",
+        "Watford",
+        "Burnley"
+      ],
+      "de": {
+        "text": "Welcher Klub spielt an der Carrow Road?",
+        "options": [
+          "Norwich City",
+          "Ipswich Town",
+          "Watford",
+          "Burnley"
+        ],
+        "explanation": "Norwich City"
+      },
+      "explanation": "Norwich City",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club plays at Craven Cottage?",
+      "options": [
+        "Fulham",
+        "Chelsea",
+        "Brentford",
+        "Crystal Palace"
+      ],
+      "de": {
+        "text": "Welcher Klub spielt im Craven Cottage?",
+        "options": [
+          "Fulham",
+          "Chelsea",
+          "Brentford",
+          "Crystal Palace"
+        ],
+        "explanation": "Fulham"
+      },
+      "explanation": "Fulham",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club plays at Selhurst Park?",
+      "options": [
+        "Crystal Palace",
+        "Brighton",
+        "Fulham",
+        "Charlton Athletic"
+      ],
+      "de": {
+        "text": "Welcher Klub spielt im Selhurst Park?",
+        "options": [
+          "Crystal Palace",
+          "Brighton",
+          "Fulham",
+          "Charlton Athletic"
+        ],
+        "explanation": "Crystal Palace"
+      },
+      "explanation": "Crystal Palace",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club is nicknamed the Toffees?",
+      "options": [
+        "Everton",
+        "Liverpool",
+        "Arsenal",
+        "Burnley"
+      ],
+      "de": {
+        "text": "Welcher Klub trägt den Spitznamen Toffees?",
+        "options": [
+          "Everton",
+          "Liverpool",
+          "Arsenal",
+          "Burnley"
+        ],
+        "explanation": "Everton"
+      },
+      "explanation": "Everton",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club is nicknamed the Gunners?",
+      "options": [
+        "Arsenal",
+        "Chelsea",
+        "Tottenham Hotspur",
+        "West Ham United"
+      ],
+      "de": {
+        "text": "Welcher Klub trägt den Spitznamen Gunners?",
+        "options": [
+          "Arsenal",
+          "Chelsea",
+          "Tottenham Hotspur",
+          "West Ham United"
+        ],
+        "explanation": "Arsenal"
+      },
+      "explanation": "Arsenal",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club is nicknamed the Canaries?",
+      "options": [
+        "Norwich City",
+        "Watford",
+        "Swansea City",
+        "Hull City"
+      ],
+      "de": {
+        "text": "Welcher Klub trägt den Spitznamen Canaries?",
+        "options": [
+          "Norwich City",
+          "Watford",
+          "Swansea City",
+          "Hull City"
+        ],
+        "explanation": "Norwich City"
+      },
+      "explanation": "Norwich City",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club is nicknamed the Magpies?",
+      "options": [
+        "Newcastle United",
+        "Liverpool",
+        "Aston Villa",
+        "Leicester City"
+      ],
+      "de": {
+        "text": "Welcher Klub der Premier-League-Geschichte trägt den Spitznamen Magpies?",
+        "options": [
+          "Newcastle United",
+          "Liverpool",
+          "Aston Villa",
+          "Leicester City"
+        ],
+        "explanation": "Newcastle United"
+      },
+      "explanation": "Newcastle United",
+      "source": "https://www.premierleague.com/en/stats/records"
+    },
+    {
+      "category": "Premier League",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which club is nicknamed the Seagulls?",
+      "options": [
+        "Brighton & Hove Albion",
+        "Bournemouth",
+        "Southampton",
+        "Portsmouth"
+      ],
+      "de": {
+        "text": "Welcher Klub trägt den Spitznamen Seagulls?",
+        "options": [
+          "Brighton & Hove Albion",
+          "Bournemouth",
+          "Southampton",
+          "Portsmouth"
+        ],
+        "explanation": "Brighton & Hove Albion"
+      },
+      "explanation": "Brighton & Hove Albion",
+      "source": "https://www.premierleague.com/en/stats/records"
+    }
+  ],
+  "aviation": [
+    {
+      "category": "Aviation",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does ATC stand for?",
+      "options": [
+        "Air Traffic Control",
+        "Air Terminal Cargo",
+        "Aircraft Taxi Code",
+        "Altitude Tracking Chart"
+      ],
+      "de": {
+        "text": "Wofür steht ATC?",
+        "options": [
+          "Air Traffic Control",
+          "Air Terminal Cargo",
+          "Aircraft Taxi Code",
+          "Altitude Tracking Chart"
+        ],
+        "explanation": "Air Traffic Control"
+      },
+      "explanation": "Air Traffic Control",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does VFR stand for?",
+      "options": [
+        "Visual Flight Rules",
+        "Vertical Fuel Reserve",
+        "Verified Flight Route",
+        "Variable Flap Rate"
+      ],
+      "de": {
+        "text": "Wofür steht VFR?",
+        "options": [
+          "Visual Flight Rules",
+          "Vertical Fuel Reserve",
+          "Verified Flight Route",
+          "Variable Flap Rate"
+        ],
+        "explanation": "Visual Flight Rules"
+      },
+      "explanation": "Visual Flight Rules",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does IFR stand for?",
+      "options": [
+        "Instrument Flight Rules",
+        "International Fuel Reserve",
+        "Internal Flight Radar",
+        "Integrated Flight Runway"
+      ],
+      "de": {
+        "text": "Wofür steht IFR?",
+        "options": [
+          "Instrument Flight Rules",
+          "International Fuel Reserve",
+          "Internal Flight Radar",
+          "Integrated Flight Runway"
+        ],
+        "explanation": "Instrument Flight Rules"
+      },
+      "explanation": "Instrument Flight Rules",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which instrument measures indicated airspeed?",
+      "options": [
+        "Airspeed indicator",
+        "Altimeter",
+        "Compass",
+        "Fuel gauge"
+      ],
+      "de": {
+        "text": "Welches Instrument zeigt die angezeigte Fluggeschwindigkeit an?",
+        "options": [
+          "Fahrtmesser",
+          "Höhenmesser",
+          "Kompass",
+          "Tankanzeige"
+        ],
+        "explanation": "Fahrtmesser"
+      },
+      "explanation": "Airspeed indicator",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which instrument indicates altitude?",
+      "options": [
+        "Altimeter",
+        "Airspeed indicator",
+        "Tachometer",
+        "Clock"
+      ],
+      "de": {
+        "text": "Welches Instrument zeigt die Höhe an?",
+        "options": [
+          "Höhenmesser",
+          "Fahrtmesser",
+          "Drehzahlmesser",
+          "Uhr"
+        ],
+        "explanation": "Höhenmesser"
+      },
+      "explanation": "Altimeter",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What controls roll on a conventional aircraft?",
+      "options": [
+        "Ailerons",
+        "Rudder",
+        "Elevator",
+        "Landing gear"
+      ],
+      "de": {
+        "text": "Was steuert bei einem konventionellen Flugzeug das Rollen?",
+        "options": [
+          "Querruder",
+          "Seitenruder",
+          "Höhenruder",
+          "Fahrwerk"
+        ],
+        "explanation": "Querruder"
+      },
+      "explanation": "Ailerons",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What controls yaw?",
+      "options": [
+        "Rudder",
+        "Ailerons",
+        "Elevator",
+        "Flaps"
+      ],
+      "de": {
+        "text": "Was steuert das Gieren?",
+        "options": [
+          "Seitenruder",
+          "Querruder",
+          "Höhenruder",
+          "Landeklappen"
+        ],
+        "explanation": "Seitenruder"
+      },
+      "explanation": "Rudder",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What controls pitch on a conventional aircraft?",
+      "options": [
+        "Elevator",
+        "Rudder",
+        "Ailerons",
+        "Wheel brakes"
+      ],
+      "de": {
+        "text": "Was steuert bei einem konventionellen Flugzeug das Nicken?",
+        "options": [
+          "Höhenruder",
+          "Seitenruder",
+          "Querruder",
+          "Radbremsen"
+        ],
+        "explanation": "Höhenruder"
+      },
+      "explanation": "Elevator",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which force acts opposite to thrust?",
+      "options": [
+        "Drag",
+        "Lift",
+        "Weight",
+        "Buoyancy"
+      ],
+      "de": {
+        "text": "Welche Kraft wirkt dem Schub entgegen?",
+        "options": [
+          "Luftwiderstand",
+          "Auftrieb",
+          "Gewichtskraft",
+          "Auftrieb im Wasser"
+        ],
+        "explanation": "Luftwiderstand"
+      },
+      "explanation": "Drag",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which aerodynamic force opposes weight in steady level flight?",
+      "options": [
+        "Lift",
+        "Drag",
+        "Thrust",
+        "Friction"
+      ],
+      "de": {
+        "text": "Welche aerodynamische Kraft wirkt im stationären Horizontalflug der Gewichtskraft entgegen?",
+        "options": [
+          "Auftrieb",
+          "Luftwiderstand",
+          "Schub",
+          "Reibung"
+        ],
+        "explanation": "Auftrieb"
+      },
+      "explanation": "Lift",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is an aerodynamic stall primarily caused by?",
+      "options": [
+        "Exceeding critical angle of attack",
+        "Running out of fuel",
+        "Closing cabin doors",
+        "Switching radio off"
+      ],
+      "de": {
+        "text": "Was verursacht einen aerodynamischen Strömungsabriss?",
+        "options": [
+          "Überschreiten des kritischen Anstellwinkels",
+          "Treibstoffmangel",
+          "Schließen der Kabinentüren",
+          "Ausschalten des Funkgeräts"
+        ],
+        "explanation": "Überschreiten des kritischen Anstellwinkels"
+      },
+      "explanation": "Exceeding critical angle of attack",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does the Mach number express?",
+      "options": [
+        "Speed divided by local speed of sound",
+        "Altitude in feet",
+        "Fuel flow",
+        "Wing area"
+      ],
+      "de": {
+        "text": "Was beschreibt die Machzahl?",
+        "options": [
+          "Geschwindigkeit geteilt durch lokale Schallgeschwindigkeit",
+          "Höhe in Fuß",
+          "Treibstoffdurchfluss",
+          "Flügelfläche"
+        ],
+        "explanation": "Geschwindigkeit geteilt durch lokale Schallgeschwindigkeit"
+      },
+      "explanation": "Speed divided by local speed of sound",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the main purpose of landing flaps?",
+      "options": [
+        "Increase lift and drag at low speeds",
+        "Reduce fuel tank capacity",
+        "Control radio frequency",
+        "Steer wheels"
+      ],
+      "de": {
+        "text": "Wozu dienen Landeklappen hauptsächlich?",
+        "options": [
+          "Auftrieb und Widerstand bei niedriger Geschwindigkeit erhöhen",
+          "Tankvolumen reduzieren",
+          "Funkfrequenz steuern",
+          "Räder lenken"
+        ],
+        "explanation": "Auftrieb und Widerstand bei niedriger Geschwindigkeit erhöhen"
+      },
+      "explanation": "Increase lift and drag at low speeds",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a windsock indicate?",
+      "options": [
+        "Wind direction and approximate strength",
+        "Temperature",
+        "Visibility only",
+        "Runway length"
+      ],
+      "de": {
+        "text": "Was zeigt ein Windsack an?",
+        "options": [
+          "Windrichtung und ungefähre Stärke",
+          "Temperatur",
+          "Nur Sichtweite",
+          "Pistenlänge"
+        ],
+        "explanation": "Windrichtung und ungefähre Stärke"
+      },
+      "explanation": "Wind direction and approximate strength",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a runway number generally represent?",
+      "options": [
+        "Magnetic heading rounded to nearest ten degrees divided by ten",
+        "Runway length",
+        "Airport gate",
+        "Airport elevation"
+      ],
+      "de": {
+        "text": "Was stellt eine Pistennummer gewöhnlich dar?",
+        "options": [
+          "Magnetischer Kurs auf zehn Grad gerundet und durch zehn geteilt",
+          "Pistenlänge",
+          "Flugsteig",
+          "Flugplatzhöhe"
+        ],
+        "explanation": "Magnetischer Kurs auf zehn Grad gerundet und durch zehn geteilt"
+      },
+      "explanation": "Magnetic heading rounded to nearest ten degrees divided by ten",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the ICAO phonetic word for A?",
+      "options": [
+        "Alfa",
+        "Able",
+        "Apple",
+        "Atlas"
+      ],
+      "de": {
+        "text": "Was ist das ICAO-Buchstabierwort für A?",
+        "options": [
+          "Alfa",
+          "Able",
+          "Apple",
+          "Atlas"
+        ],
+        "explanation": "Alfa"
+      },
+      "explanation": "Alfa",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the ICAO phonetic word for B?",
+      "options": [
+        "Bravo",
+        "Beta",
+        "Baker",
+        "Berlin"
+      ],
+      "de": {
+        "text": "Was ist das ICAO-Buchstabierwort für B?",
+        "options": [
+          "Bravo",
+          "Beta",
+          "Baker",
+          "Berlin"
+        ],
+        "explanation": "Bravo"
+      },
+      "explanation": "Bravo",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the ICAO phonetic word for J?",
+      "options": [
+        "Juliett",
+        "Jupiter",
+        "John",
+        "Jet"
+      ],
+      "de": {
+        "text": "Was ist das ICAO-Buchstabierwort für J?",
+        "options": [
+          "Juliett",
+          "Jupiter",
+          "John",
+          "Jet"
+        ],
+        "explanation": "Juliett"
+      },
+      "explanation": "Juliett",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the ICAO phonetic word for Q?",
+      "options": [
+        "Quebec",
+        "Queen",
+        "Quick",
+        "Quartz"
+      ],
+      "de": {
+        "text": "Was ist das ICAO-Buchstabierwort für Q?",
+        "options": [
+          "Quebec",
+          "Queen",
+          "Quick",
+          "Quartz"
+        ],
+        "explanation": "Quebec"
+      },
+      "explanation": "Quebec",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the ICAO phonetic word for W?",
+      "options": [
+        "Whiskey",
+        "Walter",
+        "Wind",
+        "Wales"
+      ],
+      "de": {
+        "text": "Was ist das ICAO-Buchstabierwort für W?",
+        "options": [
+          "Whiskey",
+          "Walter",
+          "Wind",
+          "Wales"
+        ],
+        "explanation": "Whiskey"
+      },
+      "explanation": "Whiskey",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the primary function of a transponder?",
+      "options": [
+        "Respond to surveillance interrogations",
+        "Measure fuel density",
+        "Move flaps",
+        "Heat the cabin"
+      ],
+      "de": {
+        "text": "Was ist die Hauptfunktion eines Transponders?",
+        "options": [
+          "Auf Überwachungsabfragen antworten",
+          "Treibstoffdichte messen",
+          "Klappen bewegen",
+          "Kabine heizen"
+        ],
+        "explanation": "Auf Überwachungsabfragen antworten"
+      },
+      "explanation": "Respond to surveillance interrogations",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does GPS stand for?",
+      "options": [
+        "Global Positioning System",
+        "General Pilot Service",
+        "Ground Pressure Sensor",
+        "Glide Path Signal"
+      ],
+      "de": {
+        "text": "Wofür steht GPS?",
+        "options": [
+          "Global Positioning System",
+          "General Pilot Service",
+          "Ground Pressure Sensor",
+          "Glide Path Signal"
+        ],
+        "explanation": "Global Positioning System"
+      },
+      "explanation": "Global Positioning System",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does ILS stand for?",
+      "options": [
+        "Instrument Landing System",
+        "Internal Lighting Switch",
+        "Integrated Lift Sensor",
+        "International Line Service"
+      ],
+      "de": {
+        "text": "Wofür steht ILS?",
+        "options": [
+          "Instrument Landing System",
+          "Internal Lighting Switch",
+          "Integrated Lift Sensor",
+          "International Line Service"
+        ],
+        "explanation": "Instrument Landing System"
+      },
+      "explanation": "Instrument Landing System",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a go-around?",
+      "options": [
+        "Discontinuing an approach and climbing away",
+        "Taxiing to a gate",
+        "Turning off avionics",
+        "Refuelling"
+      ],
+      "de": {
+        "text": "Was ist ein Durchstarten?",
+        "options": [
+          "Anflug abbrechen und wieder steigen",
+          "Rollen zum Gate",
+          "Avionik ausschalten",
+          "Betanken"
+        ],
+        "explanation": "Anflug abbrechen und wieder steigen"
+      },
+      "explanation": "Discontinuing an approach and climbing away",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a taxiway?",
+      "options": [
+        "Path for aircraft ground movement",
+        "A runway threshold",
+        "A baggage belt",
+        "An air route"
+      ],
+      "de": {
+        "text": "Was ist ein Rollweg?",
+        "options": [
+          "Weg für Flugzeugbewegungen am Boden",
+          "Eine Pistenschwelle",
+          "Ein Gepäckband",
+          "Eine Flugroute"
+        ],
+        "explanation": "Weg für Flugzeugbewegungen am Boden"
+      },
+      "explanation": "Path for aircraft ground movement",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which unit is commonly used for aviation altitude?",
+      "options": [
+        "Feet",
+        "Litres",
+        "Watts",
+        "Kilograms"
+      ],
+      "de": {
+        "text": "Welche Einheit wird häufig für die Flughöhe verwendet?",
+        "options": [
+          "Fuß",
+          "Liter",
+          "Watt",
+          "Kilogramm"
+        ],
+        "explanation": "Fuß"
+      },
+      "explanation": "Feet",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which unit is commonly used for aircraft speed?",
+      "options": [
+        "Knots",
+        "Joules",
+        "Volts",
+        "Pascals"
+      ],
+      "de": {
+        "text": "Welche Einheit wird häufig für Fluggeschwindigkeit verwendet?",
+        "options": [
+          "Knoten",
+          "Joule",
+          "Volt",
+          "Pascal"
+        ],
+        "explanation": "Knoten"
+      },
+      "explanation": "Knots",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "One nautical mile is how many metres?",
+      "options": [
+        "1852",
+        "1609",
+        "1000",
+        "2000"
+      ],
+      "de": {
+        "text": "Wie viele Meter hat eine Seemeile?",
+        "options": [
+          "1852",
+          "1609",
+          "1000",
+          "2000"
+        ],
+        "explanation": "1852"
+      },
+      "explanation": "1852",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a fuselage?",
+      "options": [
+        "Main aircraft body",
+        "Wing tip",
+        "Propeller blade",
+        "Brake pad"
+      ],
+      "de": {
+        "text": "Was ist ein Flugzeugrumpf?",
+        "options": [
+          "Hauptkörper des Flugzeugs",
+          "Flügelspitze",
+          "Propellerblatt",
+          "Bremsbelag"
+        ],
+        "explanation": "Hauptkörper des Flugzeugs"
+      },
+      "explanation": "Main aircraft body",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does APU stand for?",
+      "options": [
+        "Auxiliary Power Unit",
+        "Aircraft Pressure Unit",
+        "Automatic Pitch Update",
+        "Aviation Planning Utility"
+      ],
+      "de": {
+        "text": "Wofür steht APU?",
+        "options": [
+          "Auxiliary Power Unit",
+          "Aircraft Pressure Unit",
+          "Automatic Pitch Update",
+          "Aviation Planning Utility"
+        ],
+        "explanation": "Auxiliary Power Unit"
+      },
+      "explanation": "Auxiliary Power Unit",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a pitot tube measure for airspeed indication?",
+      "options": [
+        "Total pressure",
+        "Fuel temperature",
+        "Cabin humidity",
+        "Magnetic field"
+      ],
+      "de": {
+        "text": "Was erfasst ein Pitotrohr zur Geschwindigkeitsanzeige?",
+        "options": [
+          "Gesamtdruck",
+          "Treibstofftemperatur",
+          "Kabinenfeuchte",
+          "Magnetfeld"
+        ],
+        "explanation": "Gesamtdruck"
+      },
+      "explanation": "Total pressure",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a headwind?",
+      "options": [
+        "Wind blowing against the direction of travel",
+        "Wind from behind",
+        "Wind straight down",
+        "No wind"
+      ],
+      "de": {
+        "text": "Was ist Gegenwind?",
+        "options": [
+          "Wind entgegen der Bewegungsrichtung",
+          "Wind von hinten",
+          "Wind direkt nach unten",
+          "Windstille"
+        ],
+        "explanation": "Wind entgegen der Bewegungsrichtung"
+      },
+      "explanation": "Wind blowing against the direction of travel",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a crosswind?",
+      "options": [
+        "Wind with a sideways component",
+        "Wind only from ahead",
+        "No wind",
+        "A type of cloud"
+      ],
+      "de": {
+        "text": "Was ist Seitenwind?",
+        "options": [
+          "Wind mit seitlicher Komponente",
+          "Wind nur von vorne",
+          "Windstille",
+          "Eine Wolkenart"
+        ],
+        "explanation": "Wind mit seitlicher Komponente"
+      },
+      "explanation": "Wind with a sideways component",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a vertical speed indicator show?",
+      "options": [
+        "Rate of climb or descent",
+        "Engine temperature",
+        "Ground distance",
+        "Fuel mass"
+      ],
+      "de": {
+        "text": "Was zeigt ein Variometer?",
+        "options": [
+          "Steig- oder Sinkrate",
+          "Motortemperatur",
+          "Bodenentfernung",
+          "Treibstoffmasse"
+        ],
+        "explanation": "Steig- oder Sinkrate"
+      },
+      "explanation": "Rate of climb or descent",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a magnetic compass indicate?",
+      "options": [
+        "Magnetic heading",
+        "Cabin pressure",
+        "Rate of climb",
+        "Engine RPM"
+      ],
+      "de": {
+        "text": "Was zeigt ein Magnetkompass an?",
+        "options": [
+          "Magnetischen Steuerkurs",
+          "Kabinendruck",
+          "Steigrate",
+          "Motordrehzahl"
+        ],
+        "explanation": "Magnetischen Steuerkurs"
+      },
+      "explanation": "Magnetic heading",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a glider primarily lack compared with a conventional powered aircraft?",
+      "options": [
+        "Powered propulsion",
+        "Wings",
+        "Control surfaces",
+        "Cockpit"
+      ],
+      "de": {
+        "text": "Was fehlt einem reinen Segelflugzeug gegenüber einem Motorflugzeug hauptsächlich?",
+        "options": [
+          "Motorischer Antrieb",
+          "Flügel",
+          "Steuerflächen",
+          "Cockpit"
+        ],
+        "explanation": "Motorischer Antrieb"
+      },
+      "explanation": "Powered propulsion",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a propeller convert engine power into?",
+      "options": [
+        "Thrust",
+        "Cabin pressure",
+        "Radio waves",
+        "Electrical resistance"
+      ],
+      "de": {
+        "text": "In was wandelt ein Propeller Motorleistung um?",
+        "options": [
+          "Schub",
+          "Kabinendruck",
+          "Funkwellen",
+          "Elektrischen Widerstand"
+        ],
+        "explanation": "Schub"
+      },
+      "explanation": "Thrust",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the purpose of a seat belt?",
+      "options": [
+        "Restrain occupant",
+        "Control altitude",
+        "Measure fuel",
+        "Steer aircraft"
+      ],
+      "de": {
+        "text": "Wozu dient ein Sicherheitsgurt?",
+        "options": [
+          "Insassen sichern",
+          "Höhe steuern",
+          "Treibstoff messen",
+          "Flugzeug lenken"
+        ],
+        "explanation": "Insassen sichern"
+      },
+      "explanation": "Restrain occupant",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a hangar?",
+      "options": [
+        "Building for housing aircraft",
+        "Navigation beacon",
+        "Runway light",
+        "Passenger gate"
+      ],
+      "de": {
+        "text": "Was ist ein Hangar?",
+        "options": [
+          "Gebäude zur Unterbringung von Flugzeugen",
+          "Funkfeuer",
+          "Pistenlicht",
+          "Flugsteig"
+        ],
+        "explanation": "Gebäude zur Unterbringung von Flugzeugen"
+      },
+      "explanation": "Building for housing aircraft",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "category": "Aviation",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a flight plan used for?",
+      "options": [
+        "Communicating intended flight information",
+        "Painting an aircraft",
+        "Calculating passenger meals only",
+        "Booking hotel rooms"
+      ],
+      "de": {
+        "text": "Wozu dient ein Flugplan?",
+        "options": [
+          "Übermitteln geplanter Fluginformationen",
+          "Lackieren eines Flugzeugs",
+          "Nur Berechnen von Mahlzeiten",
+          "Buchen von Hotelzimmern"
+        ],
+        "explanation": "Übermitteln geplanter Fluginformationen"
+      },
+      "explanation": "Communicating intended flight information",
+      "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    }
+  ],
+  "maritime": [
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which side of a vessel is port when facing forward?",
+      "options": [
+        "Left",
+        "Right",
+        "Stern",
+        "Bow"
+      ],
+      "de": {
+        "text": "Welche Schiffsseite ist Backbord bei Blick nach vorn?",
+        "options": [
+          "Links",
+          "Rechts",
+          "Heck",
+          "Bug"
+        ],
+        "explanation": "Links"
+      },
+      "explanation": "Left",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which side is starboard when facing forward?",
+      "options": [
+        "Right",
+        "Left",
+        "Stern",
+        "Bow"
+      ],
+      "de": {
+        "text": "Welche Seite ist Steuerbord bei Blick nach vorn?",
+        "options": [
+          "Rechts",
+          "Links",
+          "Heck",
+          "Bug"
+        ],
+        "explanation": "Rechts"
+      },
+      "explanation": "Right",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the bow?",
+      "options": [
+        "Front of vessel",
+        "Rear",
+        "Engine room",
+        "Anchor chain"
+      ],
+      "de": {
+        "text": "Was ist der Bug?",
+        "options": [
+          "Vorderteil des Schiffs",
+          "Heck",
+          "Maschinenraum",
+          "Ankerkette"
+        ],
+        "explanation": "Vorderteil des Schiffs"
+      },
+      "explanation": "Front of vessel",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the stern?",
+      "options": [
+        "Rear of vessel",
+        "Front",
+        "Masthead",
+        "Bridge"
+      ],
+      "de": {
+        "text": "Was ist das Heck?",
+        "options": [
+          "Hinterteil des Schiffs",
+          "Bug",
+          "Masttopp",
+          "Brücke"
+        ],
+        "explanation": "Hinterteil des Schiffs"
+      },
+      "explanation": "Rear of vessel",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which colour is the port navigation sidelight?",
+      "options": [
+        "Red",
+        "Green",
+        "White",
+        "Blue"
+      ],
+      "de": {
+        "text": "Welche Farbe hat das Backbord-Seitenlicht?",
+        "options": [
+          "Rot",
+          "Grün",
+          "Weiß",
+          "Blau"
+        ],
+        "explanation": "Rot"
+      },
+      "explanation": "Red",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which colour is the starboard navigation sidelight?",
+      "options": [
+        "Green",
+        "Red",
+        "Yellow",
+        "Blue"
+      ],
+      "de": {
+        "text": "Welche Farbe hat das Steuerbord-Seitenlicht?",
+        "options": [
+          "Grün",
+          "Rot",
+          "Gelb",
+          "Blau"
+        ],
+        "explanation": "Grün"
+      },
+      "explanation": "Green",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does AIS stand for?",
+      "options": [
+        "Automatic Identification System",
+        "Automatic Inland Steering",
+        "Advanced Ice Sensor",
+        "Atlantic Information Service"
+      ],
+      "de": {
+        "text": "Wofür steht AIS?",
+        "options": [
+          "Automatic Identification System",
+          "Automatic Inland Steering",
+          "Advanced Ice Sensor",
+          "Atlantic Information Service"
+        ],
+        "explanation": "Automatic Identification System"
+      },
+      "explanation": "Automatic Identification System",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does VTS stand for?",
+      "options": [
+        "Vessel Traffic Services",
+        "Vertical Tide Scale",
+        "Voyage Tank System",
+        "Vessel Tracking Signal"
+      ],
+      "de": {
+        "text": "Wofür steht VTS?",
+        "options": [
+          "Vessel Traffic Services",
+          "Vertical Tide Scale",
+          "Voyage Tank System",
+          "Vessel Tracking Signal"
+        ],
+        "explanation": "Vessel Traffic Services"
+      },
+      "explanation": "Vessel Traffic Services",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does GMDSS stand for?",
+      "options": [
+        "Global Maritime Distress and Safety System",
+        "General Marine Direction and Steering System",
+        "Global Motor Data Security Service",
+        "Geographic Maritime Depth Survey System"
+      ],
+      "de": {
+        "text": "Wofür steht GMDSS?",
+        "options": [
+          "Global Maritime Distress and Safety System",
+          "General Marine Direction and Steering System",
+          "Global Motor Data Security Service",
+          "Geographic Maritime Depth Survey System"
+        ],
+        "explanation": "Global Maritime Distress and Safety System"
+      },
+      "explanation": "Global Maritime Distress and Safety System",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does SOLAS stand for?",
+      "options": [
+        "Safety of Life at Sea",
+        "Shipping Operations and Logistics at Sea",
+        "Standard Ocean Landfall Alert System",
+        "System of Local Anchor Signals"
+      ],
+      "de": {
+        "text": "Wofür steht SOLAS?",
+        "options": [
+          "Safety of Life at Sea",
+          "Shipping Operations and Logistics at Sea",
+          "Standard Ocean Landfall Alert System",
+          "System of Local Anchor Signals"
+        ],
+        "explanation": "Safety of Life at Sea"
+      },
+      "explanation": "Safety of Life at Sea",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which convention addresses collision prevention at sea?",
+      "options": [
+        "COLREGs",
+        "MARPOL only",
+        "STCW only",
+        "ICAO Annex 2"
+      ],
+      "de": {
+        "text": "Welches Regelwerk behandelt Kollisionsverhütung auf See?",
+        "options": [
+          "COLREGs",
+          "Nur MARPOL",
+          "Nur STCW",
+          "ICAO Annex 2"
+        ],
+        "explanation": "COLREGs"
+      },
+      "explanation": "COLREGs",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does ECDIS stand for?",
+      "options": [
+        "Electronic Chart Display and Information System",
+        "Emergency Collision Detection and Identification System",
+        "Electronic Cargo Data Inspection Service",
+        "Engine Control Digital Interface System"
+      ],
+      "de": {
+        "text": "Wofür steht ECDIS?",
+        "options": [
+          "Electronic Chart Display and Information System",
+          "Emergency Collision Detection and Identification System",
+          "Electronic Cargo Data Inspection Service",
+          "Engine Control Digital Interface System"
+        ],
+        "explanation": "Electronic Chart Display and Information System"
+      },
+      "explanation": "Electronic Chart Display and Information System",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a ship's draught?",
+      "options": [
+        "Vertical distance from waterline to keel",
+        "Maximum beam",
+        "Air temperature",
+        "Length overall"
+      ],
+      "de": {
+        "text": "Was ist der Tiefgang eines Schiffs?",
+        "options": [
+          "Senkrechter Abstand von Wasserlinie zum Kiel",
+          "Maximale Breite",
+          "Lufttemperatur",
+          "Gesamtlänge"
+        ],
+        "explanation": "Senkrechter Abstand von Wasserlinie zum Kiel"
+      },
+      "explanation": "Vertical distance from waterline to keel",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a vessel's beam?",
+      "options": [
+        "Width",
+        "Length",
+        "Draught",
+        "Speed"
+      ],
+      "de": {
+        "text": "Was bezeichnet die Schiffsbreite (Beam)?",
+        "options": [
+          "Breite",
+          "Länge",
+          "Tiefgang",
+          "Geschwindigkeit"
+        ],
+        "explanation": "Breite"
+      },
+      "explanation": "Width",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the keel?",
+      "options": [
+        "Longitudinal structural member at the bottom",
+        "Top of mast",
+        "Navigation light",
+        "Lifeboat"
+      ],
+      "de": {
+        "text": "Was ist der Kiel?",
+        "options": [
+          "Längsbauteil am Schiffsboden",
+          "Mastspitze",
+          "Positionslicht",
+          "Rettungsboot"
+        ],
+        "explanation": "Längsbauteil am Schiffsboden"
+      },
+      "explanation": "Longitudinal structural member at the bottom",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a knot measure?",
+      "options": [
+        "Speed",
+        "Mass",
+        "Depth",
+        "Pressure"
+      ],
+      "de": {
+        "text": "Was misst ein Knoten?",
+        "options": [
+          "Geschwindigkeit",
+          "Masse",
+          "Tiefe",
+          "Druck"
+        ],
+        "explanation": "Geschwindigkeit"
+      },
+      "explanation": "Speed",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "A speed of 10 knots is how many nautical miles per hour?",
+      "options": [
+        "10",
+        "5",
+        "18.52",
+        "100"
+      ],
+      "de": {
+        "text": "Wie viele Seemeilen pro Stunde entsprechen 10 Knoten?",
+        "options": [
+          "10",
+          "5",
+          "18.52",
+          "100"
+        ],
+        "explanation": "10"
+      },
+      "explanation": "10",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a fathom in feet?",
+      "options": [
+        "6",
+        "3",
+        "10",
+        "12"
+      ],
+      "de": {
+        "text": "Wie viele Fuß hat ein Faden (Fathom)?",
+        "options": [
+          "6",
+          "3",
+          "10",
+          "12"
+        ],
+        "explanation": "6"
+      },
+      "explanation": "6",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does an echo sounder measure?",
+      "options": [
+        "Water depth below transducer",
+        "Air humidity",
+        "Engine torque",
+        "Wind direction"
+      ],
+      "de": {
+        "text": "Was misst ein Echolot?",
+        "options": [
+          "Wassertiefe unter dem Schwinger",
+          "Luftfeuchtigkeit",
+          "Motordrehmoment",
+          "Windrichtung"
+        ],
+        "explanation": "Wassertiefe unter dem Schwinger"
+      },
+      "explanation": "Water depth below transducer",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the primary purpose of radar on a ship?",
+      "options": [
+        "Detect objects and measure range/bearing",
+        "Measure salinity",
+        "Heat fuel",
+        "Store charts"
+      ],
+      "de": {
+        "text": "Wozu dient Radar an Bord hauptsächlich?",
+        "options": [
+          "Objekte erkennen und Entfernung/Peilung messen",
+          "Salzgehalt messen",
+          "Treibstoff erwärmen",
+          "Seekarten speichern"
+        ],
+        "explanation": "Objekte erkennen und Entfernung/Peilung messen"
+      },
+      "explanation": "Detect objects and measure range/bearing",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a nautical chart used for?",
+      "options": [
+        "Marine navigation",
+        "Engine lubrication",
+        "Cooking",
+        "Cargo invoicing"
+      ],
+      "de": {
+        "text": "Wozu dient eine Seekarte?",
+        "options": [
+          "Seenavigation",
+          "Motorschmierung",
+          "Kochen",
+          "Frachtabrechnung"
+        ],
+        "explanation": "Seenavigation"
+      },
+      "explanation": "Marine navigation",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does an EPIRB do?",
+      "options": [
+        "Transmits emergency distress signals",
+        "Measures sea temperature",
+        "Controls rudder",
+        "Displays cargo weight"
+      ],
+      "de": {
+        "text": "Wozu dient eine EPIRB?",
+        "options": [
+          "Sendet Notfallsignale",
+          "Misst Wassertemperatur",
+          "Steuert Ruder",
+          "Zeigt Frachtgewicht"
+        ],
+        "explanation": "Sendet Notfallsignale"
+      },
+      "explanation": "Transmits emergency distress signals",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the standard international VHF voice distress and calling channel?",
+      "options": [
+        "16",
+        "70",
+        "12",
+        "6"
+      ],
+      "de": {
+        "text": "Welcher UKW-Sprechfunkkanal dient international Notrufen und Anrufen?",
+        "options": [
+          "16",
+          "70",
+          "12",
+          "6"
+        ],
+        "explanation": "16"
+      },
+      "explanation": "16",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which VHF channel is reserved for DSC signalling?",
+      "options": [
+        "70",
+        "16",
+        "8",
+        "72"
+      ],
+      "de": {
+        "text": "Welcher UKW-Kanal ist für DSC-Signale vorgesehen?",
+        "options": [
+          "70",
+          "16",
+          "8",
+          "72"
+        ],
+        "explanation": "70"
+      },
+      "explanation": "70",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does DSC stand for?",
+      "options": [
+        "Digital Selective Calling",
+        "Direct Ship Control",
+        "Depth Sounding Computer",
+        "Distress Signal Chart"
+      ],
+      "de": {
+        "text": "Wofür steht DSC?",
+        "options": [
+          "Digital Selective Calling",
+          "Direct Ship Control",
+          "Depth Sounding Computer",
+          "Distress Signal Chart"
+        ],
+        "explanation": "Digital Selective Calling"
+      },
+      "explanation": "Digital Selective Calling",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the international spoken distress signal?",
+      "options": [
+        "Mayday",
+        "Panorama",
+        "Over",
+        "Roger"
+      ],
+      "de": {
+        "text": "Wie lautet das internationale gesprochene Notsignal?",
+        "options": [
+          "Mayday",
+          "Panorama",
+          "Over",
+          "Roger"
+        ],
+        "explanation": "Mayday"
+      },
+      "explanation": "Mayday",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a mooring line used for?",
+      "options": [
+        "Securing a vessel to a berth",
+        "Measuring fuel",
+        "Measuring voltage",
+        "Fishing"
+      ],
+      "de": {
+        "text": "Wozu dient eine Festmacherleine?",
+        "options": [
+          "Festmachen eines Schiffs am Liegeplatz",
+          "Treibstoff messen",
+          "Spannung messen",
+          "Fischen"
+        ],
+        "explanation": "Festmachen eines Schiffs am Liegeplatz"
+      },
+      "explanation": "Securing a vessel to a berth",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is an anchor principally used for?",
+      "options": [
+        "Holding a vessel in position",
+        "Propulsion",
+        "Measuring wind",
+        "Communications"
+      ],
+      "de": {
+        "text": "Wozu dient ein Anker hauptsächlich?",
+        "options": [
+          "Halten eines Schiffs an einer Position",
+          "Antrieb",
+          "Windmessung",
+          "Kommunikation"
+        ],
+        "explanation": "Halten eines Schiffs an einer Position"
+      },
+      "explanation": "Holding a vessel in position",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a tug used for?",
+      "options": [
+        "Assisting manoeuvring or towing",
+        "Flying passengers",
+        "Loading aircraft",
+        "Measuring air pressure"
+      ],
+      "de": {
+        "text": "Wozu dient ein Schlepper?",
+        "options": [
+          "Manövrierhilfe oder Schleppen",
+          "Fluggäste transportieren",
+          "Flugzeuge beladen",
+          "Luftdruck messen"
+        ],
+        "explanation": "Manövrierhilfe oder Schleppen"
+      },
+      "explanation": "Assisting manoeuvring or towing",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a pilot do aboard a ship?",
+      "options": [
+        "Provides local navigational expertise",
+        "Cooks meals",
+        "Repairs every engine",
+        "Handles passenger tickets"
+      ],
+      "de": {
+        "text": "Was macht ein Seelotse an Bord?",
+        "options": [
+          "Berät mit örtlicher Navigationskenntnis",
+          "Kocht Mahlzeiten",
+          "Repariert alle Motoren",
+          "Kontrolliert Fahrkarten"
+        ],
+        "explanation": "Berät mit örtlicher Navigationskenntnis"
+      },
+      "explanation": "Provides local navigational expertise",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which ship type is designed mainly to carry standard containers?",
+      "options": [
+        "Container ship",
+        "Tanker",
+        "Tug",
+        "Dredger"
+      ],
+      "de": {
+        "text": "Welcher Schiffstyp transportiert hauptsächlich Standardcontainer?",
+        "options": [
+          "Containerschiff",
+          "Tanker",
+          "Schlepper",
+          "Baggerschiff"
+        ],
+        "explanation": "Containerschiff"
+      },
+      "explanation": "Container ship",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which ship type carries liquid bulk cargo?",
+      "options": [
+        "Tanker",
+        "Container ship",
+        "Tug",
+        "Pilot boat"
+      ],
+      "de": {
+        "text": "Welcher Schiffstyp befördert flüssige Massengüter?",
+        "options": [
+          "Tanker",
+          "Containerschiff",
+          "Schlepper",
+          "Lotsenboot"
+        ],
+        "explanation": "Tanker"
+      },
+      "explanation": "Tanker",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does Ro-Ro mean?",
+      "options": [
+        "Roll-on/Roll-off",
+        "Route-on/Route-off",
+        "Radio-on/Radio-off",
+        "Radar-over/Radar-out"
+      ],
+      "de": {
+        "text": "Wofür steht Ro-Ro?",
+        "options": [
+          "Roll-on/Roll-off",
+          "Route-on/Route-off",
+          "Radio-on/Radio-off",
+          "Radar-over/Radar-out"
+        ],
+        "explanation": "Roll-on/Roll-off"
+      },
+      "explanation": "Roll-on/Roll-off",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is ballast water used for?",
+      "options": [
+        "Stability and trim",
+        "Drinking water",
+        "Radar cooling only",
+        "Navigation lights"
+      ],
+      "de": {
+        "text": "Wozu dient Ballastwasser?",
+        "options": [
+          "Stabilität und Trimm",
+          "Trinkwasser",
+          "Nur Radarkühlung",
+          "Positionslichter"
+        ],
+        "explanation": "Stabilität und Trimm"
+      },
+      "explanation": "Stability and trim",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a tidal range?",
+      "options": [
+        "Difference between high and low water levels",
+        "Distance to harbour",
+        "Wave speed",
+        "Ship height"
+      ],
+      "de": {
+        "text": "Was ist der Tidenhub?",
+        "options": [
+          "Unterschied zwischen Hoch- und Niedrigwasser",
+          "Entfernung zum Hafen",
+          "Wellengeschwindigkeit",
+          "Schiffshöhe"
+        ],
+        "explanation": "Unterschied zwischen Hoch- und Niedrigwasser"
+      },
+      "explanation": "Difference between high and low water levels",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a breakwater designed to do?",
+      "options": [
+        "Reduce wave action in sheltered waters",
+        "Increase wind",
+        "Generate charts",
+        "Load containers"
+      ],
+      "de": {
+        "text": "Wozu dient ein Wellenbrecher?",
+        "options": [
+          "Welleneinwirkung in geschützten Gewässern reduzieren",
+          "Wind verstärken",
+          "Seekarten erstellen",
+          "Container laden"
+        ],
+        "explanation": "Welleneinwirkung in geschützten Gewässern reduzieren"
+      },
+      "explanation": "Reduce wave action in sheltered waters",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a ship's bridge primarily used for?",
+      "options": [
+        "Navigation and ship control",
+        "Cargo storage",
+        "Food storage",
+        "Anchor manufacture"
+      ],
+      "de": {
+        "text": "Wozu dient die Schiffsbrücke hauptsächlich?",
+        "options": [
+          "Navigation und Schiffsführung",
+          "Frachtlagerung",
+          "Lebensmittellagerung",
+          "Ankerherstellung"
+        ],
+        "explanation": "Navigation und Schiffsführung"
+      },
+      "explanation": "Navigation and ship control",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a rudder used to control?",
+      "options": [
+        "Heading",
+        "Fuel capacity",
+        "Draft marks",
+        "Radio volume"
+      ],
+      "de": {
+        "text": "Was steuert ein Ruder?",
+        "options": [
+          "Steuerkurs",
+          "Tankkapazität",
+          "Tiefgangsmarken",
+          "Funklautstärke"
+        ],
+        "explanation": "Steuerkurs"
+      },
+      "explanation": "Heading",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does the acronym IMO stand for?",
+      "options": [
+        "International Maritime Organization",
+        "International Motor Office",
+        "Inland Marine Operator",
+        "Integrated Mooring Organisation"
+      ],
+      "de": {
+        "text": "Wofür steht IMO?",
+        "options": [
+          "International Maritime Organization",
+          "International Motor Office",
+          "Inland Marine Operator",
+          "Integrated Mooring Organisation"
+        ],
+        "explanation": "International Maritime Organization"
+      },
+      "explanation": "International Maritime Organization",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    },
+    {
+      "category": "Maritime & shipping",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a dry dock used for?",
+      "options": [
+        "Inspecting and repairing hulls out of water",
+        "Training aircraft pilots",
+        "Storing drinking water",
+        "Generating tides"
+      ],
+      "de": {
+        "text": "Wozu dient ein Trockendock?",
+        "options": [
+          "Rumpfinspektion und -reparatur außerhalb des Wassers",
+          "Ausbildung von Piloten",
+          "Trinkwasser lagern",
+          "Gezeiten erzeugen"
+        ],
+        "explanation": "Rumpfinspektion und -reparatur außerhalb des Wassers"
+      },
+      "explanation": "Inspecting and repairing hulls out of water",
+      "source": "https://www.gov.uk/guidance/navigation-safety-for-uk-seafarers"
+    }
+  ],
+  "british-railways": [
+    {
+      "category": "British railways",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which London terminus serves the East Coast Main Line?",
+      "options": [
+        "King's Cross",
+        "Paddington",
+        "Victoria",
+        "Waterloo"
+      ],
+      "de": {
+        "text": "Welcher Londoner Bahnhof bedient die East Coast Main Line?",
+        "options": [
+          "King's Cross",
+          "Paddington",
+          "Victoria",
+          "Waterloo"
+        ],
+        "explanation": "King's Cross"
+      },
+      "explanation": "King's Cross",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which London terminus serves the Great Western Main Line?",
+      "options": [
+        "Paddington",
+        "King's Cross",
+        "Euston",
+        "Liverpool Street"
+      ],
+      "de": {
+        "text": "Welcher Londoner Bahnhof bedient die Great Western Main Line?",
+        "options": [
+          "Paddington",
+          "King's Cross",
+          "Euston",
+          "Liverpool Street"
+        ],
+        "explanation": "Paddington"
+      },
+      "explanation": "Paddington",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which London terminus serves the West Coast Main Line?",
+      "options": [
+        "Euston",
+        "Victoria",
+        "Paddington",
+        "Cannon Street"
+      ],
+      "de": {
+        "text": "Welcher Londoner Bahnhof bedient die West Coast Main Line?",
+        "options": [
+          "Euston",
+          "Victoria",
+          "Paddington",
+          "Cannon Street"
+        ],
+        "explanation": "Euston"
+      },
+      "explanation": "Euston",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which London terminus is associated with the Great Eastern Main Line?",
+      "options": [
+        "Liverpool Street",
+        "Waterloo",
+        "Charing Cross",
+        "Marylebone"
+      ],
+      "de": {
+        "text": "Welcher Londoner Bahnhof gehört zur Great Eastern Main Line?",
+        "options": [
+          "Liverpool Street",
+          "Waterloo",
+          "Charing Cross",
+          "Marylebone"
+        ],
+        "explanation": "Liverpool Street"
+      },
+      "explanation": "Liverpool Street",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which station serves Edinburgh's city centre as the main east-coast station?",
+      "options": [
+        "Edinburgh Waverley",
+        "Haymarket",
+        "Glasgow Central",
+        "Perth"
+      ],
+      "de": {
+        "text": "Welcher Bahnhof ist Edinburghs zentraler Ostküstenbahnhof?",
+        "options": [
+          "Edinburgh Waverley",
+          "Haymarket",
+          "Glasgow Central",
+          "Perth"
+        ],
+        "explanation": "Edinburgh Waverley"
+      },
+      "explanation": "Edinburgh Waverley",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which major station is in central Manchester, near Piccadilly Gardens?",
+      "options": [
+        "Manchester Piccadilly",
+        "Manchester Airport",
+        "Stockport",
+        "Bolton"
+      ],
+      "de": {
+        "text": "Welcher große Bahnhof liegt im Zentrum Manchesters nahe Piccadilly Gardens?",
+        "options": [
+          "Manchester Piccadilly",
+          "Manchester Airport",
+          "Stockport",
+          "Bolton"
+        ],
+        "explanation": "Manchester Piccadilly"
+      },
+      "explanation": "Manchester Piccadilly",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which station is in the centre of York?",
+      "options": [
+        "York",
+        "Leeds",
+        "Darlington",
+        "Hull"
+      ],
+      "de": {
+        "text": "Welcher Bahnhof liegt im Zentrum von York?",
+        "options": [
+          "York",
+          "Leeds",
+          "Darlington",
+          "Hull"
+        ],
+        "explanation": "York"
+      },
+      "explanation": "York",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which station is the main city-centre station in Norwich?",
+      "options": [
+        "Norwich",
+        "Wymondham",
+        "Hoveton & Wroxham",
+        "Diss"
+      ],
+      "de": {
+        "text": "Welcher Bahnhof ist der zentrale Hauptbahnhof von Norwich?",
+        "options": [
+          "Norwich",
+          "Wymondham",
+          "Hoveton & Wroxham",
+          "Diss"
+        ],
+        "explanation": "Norwich"
+      },
+      "explanation": "Norwich",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Scottish city is served by Central and Queen Street stations?",
+      "options": [
+        "Glasgow",
+        "Edinburgh",
+        "Aberdeen",
+        "Dundee"
+      ],
+      "de": {
+        "text": "Welche schottische Stadt hat die Bahnhöfe Central und Queen Street?",
+        "options": [
+          "Glasgow",
+          "Edinburgh",
+          "Aberdeen",
+          "Dundee"
+        ],
+        "explanation": "Glasgow"
+      },
+      "explanation": "Glasgow",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the standard track gauge in Great Britain in millimetres?",
+      "options": [
+        "1435",
+        "1000",
+        "1520",
+        "1676"
+      ],
+      "de": {
+        "text": "Welche Spurweite ist in Großbritannien Standard (Millimeter)?",
+        "options": [
+          "1435",
+          "1000",
+          "1520",
+          "1676"
+        ],
+        "explanation": "1435"
+      },
+      "explanation": "1435",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does a railway sleeper support?",
+      "options": [
+        "Rails",
+        "Signal head",
+        "Overhead wire only",
+        "Ticket machine"
+      ],
+      "de": {
+        "text": "Was trägt eine Eisenbahnschwelle?",
+        "options": [
+          "Schienen",
+          "Signalkopf",
+          "Nur Oberleitung",
+          "Fahrkartenautomat"
+        ],
+        "explanation": "Schienen"
+      },
+      "explanation": "Rails",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is ballast beneath a railway track used for?",
+      "options": [
+        "Support, drainage and stability",
+        "Ticket checking",
+        "Passenger seating",
+        "Radio reception"
+      ],
+      "de": {
+        "text": "Wozu dient der Schotter unter einem Gleis?",
+        "options": [
+          "Stützung, Entwässerung und Stabilität",
+          "Fahrkartenkontrolle",
+          "Sitzplätze",
+          "Funkempfang"
+        ],
+        "explanation": "Stützung, Entwässerung und Stabilität"
+      },
+      "explanation": "Support, drainage and stability",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a railway point used for?",
+      "options": [
+        "Directing trains between tracks",
+        "Measuring tickets",
+        "Cooling engines",
+        "Lighting platforms"
+      ],
+      "de": {
+        "text": "Wozu dient eine Weiche?",
+        "options": [
+          "Züge zwischen Gleisen leiten",
+          "Fahrkarten messen",
+          "Motoren kühlen",
+          "Bahnsteige beleuchten"
+        ],
+        "explanation": "Züge zwischen Gleisen leiten"
+      },
+      "explanation": "Directing trains between tracks",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does EMU mean?",
+      "options": [
+        "Electric Multiple Unit",
+        "Emergency Main Unit",
+        "Engine Monitoring Utility",
+        "European Motor Union"
+      ],
+      "de": {
+        "text": "Wofür steht EMU?",
+        "options": [
+          "Electric Multiple Unit",
+          "Emergency Main Unit",
+          "Engine Monitoring Utility",
+          "European Motor Union"
+        ],
+        "explanation": "Electric Multiple Unit"
+      },
+      "explanation": "Electric Multiple Unit",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does DMU mean?",
+      "options": [
+        "Diesel Multiple Unit",
+        "Direct Motor Utility",
+        "Dual Main Union",
+        "Digital Measurement Unit"
+      ],
+      "de": {
+        "text": "Wofür steht DMU?",
+        "options": [
+          "Diesel Multiple Unit",
+          "Direct Motor Utility",
+          "Dual Main Union",
+          "Digital Measurement Unit"
+        ],
+        "explanation": "Diesel Multiple Unit"
+      },
+      "explanation": "Diesel Multiple Unit",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What collects electric power from overhead wires?",
+      "options": [
+        "Pantograph",
+        "Buffer",
+        "Coupler",
+        "Wheel flange"
+      ],
+      "de": {
+        "text": "Was nimmt Strom von einer Oberleitung ab?",
+        "options": [
+          "Stromabnehmer",
+          "Puffer",
+          "Kupplung",
+          "Spurkranz"
+        ],
+        "explanation": "Stromabnehmer"
+      },
+      "explanation": "Pantograph",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a third rail used for?",
+      "options": [
+        "Supplying traction electricity",
+        "Drainage",
+        "Signalling only",
+        "Ticket checks"
+      ],
+      "de": {
+        "text": "Wozu dient eine Stromschiene?",
+        "options": [
+          "Versorgung mit Fahrstrom",
+          "Entwässerung",
+          "Nur Signalisierung",
+          "Fahrkartenkontrolle"
+        ],
+        "explanation": "Versorgung mit Fahrstrom"
+      },
+      "explanation": "Supplying traction electricity",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which company manages most mainline rail infrastructure in Great Britain?",
+      "options": [
+        "Network Rail",
+        "Transport for London",
+        "Eurostar",
+        "National Express"
+      ],
+      "de": {
+        "text": "Welches Unternehmen verwaltet den größten Teil der britischen Hauptstreckeninfrastruktur?",
+        "options": [
+          "Network Rail",
+          "Transport for London",
+          "Eurostar",
+          "National Express"
+        ],
+        "explanation": "Network Rail"
+      },
+      "explanation": "Network Rail",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a level crossing?",
+      "options": [
+        "Road and railway cross at the same level",
+        "Bridge over rail",
+        "Tunnel under road",
+        "Station platform"
+      ],
+      "de": {
+        "text": "Was ist ein Bahnübergang?",
+        "options": [
+          "Straße und Bahn kreuzen sich auf gleicher Höhe",
+          "Brücke über die Bahn",
+          "Tunnel unter Straße",
+          "Bahnsteig"
+        ],
+        "explanation": "Straße und Bahn kreuzen sich auf gleicher Höhe"
+      },
+      "explanation": "Road and railway cross at the same level",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a railway viaduct?",
+      "options": [
+        "Long bridge carrying railway",
+        "Railway ticket",
+        "Signal box",
+        "Freight wagon"
+      ],
+      "de": {
+        "text": "Was ist ein Eisenbahnviadukt?",
+        "options": [
+          "Lange Brücke für eine Bahnstrecke",
+          "Fahrkarte",
+          "Stellwerk",
+          "Güterwagen"
+        ],
+        "explanation": "Lange Brücke für eine Bahnstrecke"
+      },
+      "explanation": "Long bridge carrying railway",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which locomotive is famously associated with the 126 mph steam speed record in 1938?",
+      "options": [
+        "Mallard",
+        "Flying Scotsman",
+        "Rocket",
+        "Evening Star"
+      ],
+      "de": {
+        "text": "Welche Lok ist mit dem Dampflok-Geschwindigkeitsrekord von 126 mph 1938 verbunden?",
+        "options": [
+          "Mallard",
+          "Flying Scotsman",
+          "Rocket",
+          "Evening Star"
+        ],
+        "explanation": "Mallard"
+      },
+      "explanation": "Mallard",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "In which year did the Rainhill Trials take place?",
+      "options": [
+        "1829",
+        "1835",
+        "1845",
+        "1851"
+      ],
+      "de": {
+        "text": "In welchem Jahr fanden die Rainhill Trials statt?",
+        "options": [
+          "1829",
+          "1835",
+          "1845",
+          "1851"
+        ],
+        "explanation": "1829"
+      },
+      "explanation": "1829",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which historic railway opened in 1825?",
+      "options": [
+        "Stockton and Darlington Railway",
+        "London Underground",
+        "Great Central Railway",
+        "High Speed 1"
+      ],
+      "de": {
+        "text": "Welche historische Bahn eröffnete 1825?",
+        "options": [
+          "Stockton and Darlington Railway",
+          "London Underground",
+          "Great Central Railway",
+          "High Speed 1"
+        ],
+        "explanation": "Stockton and Darlington Railway"
+      },
+      "explanation": "Stockton and Darlington Railway",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which historic intercity railway opened in 1830?",
+      "options": [
+        "Liverpool and Manchester Railway",
+        "East London Railway",
+        "Channel Tunnel Rail Link",
+        "Bakerloo line"
+      ],
+      "de": {
+        "text": "Welche historische Fernbahn eröffnete 1830?",
+        "options": [
+          "Liverpool and Manchester Railway",
+          "East London Railway",
+          "Channel Tunnel Rail Link",
+          "Bakerloo line"
+        ],
+        "explanation": "Liverpool and Manchester Railway"
+      },
+      "explanation": "Liverpool and Manchester Railway",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Who designed the original broad-gauge Great Western Railway?",
+      "options": [
+        "Isambard Kingdom Brunel",
+        "George Stephenson",
+        "Nigel Gresley",
+        "Robert Peel"
+      ],
+      "de": {
+        "text": "Wer entwarf die ursprüngliche Breitspurstrecke der Great Western Railway?",
+        "options": [
+          "Isambard Kingdom Brunel",
+          "George Stephenson",
+          "Nigel Gresley",
+          "Robert Peel"
+        ],
+        "explanation": "Isambard Kingdom Brunel"
+      },
+      "explanation": "Isambard Kingdom Brunel",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the term for a train made of self-propelled passenger vehicles without a separate locomotive?",
+      "options": [
+        "Multiple unit",
+        "Ballast train",
+        "Brake van",
+        "Sleeper track"
+      ],
+      "de": {
+        "text": "Wie heißt ein Zug aus selbstangetriebenen Personenfahrzeugen ohne separate Lok?",
+        "options": [
+          "Triebzug",
+          "Schotterzug",
+          "Bremswagen",
+          "Schwellengleis"
+        ],
+        "explanation": "Triebzug"
+      },
+      "explanation": "Multiple unit",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a locomotive primarily designed to do?",
+      "options": [
+        "Provide traction to move trains",
+        "Sell tickets",
+        "Operate platform clocks",
+        "Store track maps"
+      ],
+      "de": {
+        "text": "Wozu dient eine Lokomotive hauptsächlich?",
+        "options": [
+          "Zugkraft zur Fortbewegung von Zügen liefern",
+          "Fahrkarten verkaufen",
+          "Bahnsteiguhren bedienen",
+          "Gleispläne speichern"
+        ],
+        "explanation": "Zugkraft zur Fortbewegung von Zügen liefern"
+      },
+      "explanation": "Provide traction to move trains",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a buffer stop designed to mark and protect?",
+      "options": [
+        "End of a track",
+        "Start of a tunnel",
+        "Station entrance",
+        "Bridge span"
+      ],
+      "de": {
+        "text": "Was kennzeichnet und schützt ein Prellbock?",
+        "options": [
+          "Gleisende",
+          "Tunnelanfang",
+          "Bahnhofseingang",
+          "Brückenfeld"
+        ],
+        "explanation": "Gleisende"
+      },
+      "explanation": "End of a track",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the purpose of a coupling?",
+      "options": [
+        "Join rail vehicles",
+        "Measure speed",
+        "Supply drinking water",
+        "Sell tickets"
+      ],
+      "de": {
+        "text": "Wozu dient eine Kupplung?",
+        "options": [
+          "Schienenfahrzeuge verbinden",
+          "Geschwindigkeit messen",
+          "Trinkwasser liefern",
+          "Tickets verkaufen"
+        ],
+        "explanation": "Schienenfahrzeuge verbinden"
+      },
+      "explanation": "Join rail vehicles",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is the function of a train's bogie?",
+      "options": [
+        "Support vehicle and guide wheels",
+        "Store tickets",
+        "Display destination only",
+        "Heat the station"
+      ],
+      "de": {
+        "text": "Wozu dient ein Drehgestell?",
+        "options": [
+          "Fahrzeug stützen und Räder führen",
+          "Fahrkarten lagern",
+          "Nur Ziel anzeigen",
+          "Bahnhof heizen"
+        ],
+        "explanation": "Fahrzeug stützen und Räder führen"
+      },
+      "explanation": "Support vehicle and guide wheels",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which train service uses the Channel Tunnel for passenger travel?",
+      "options": [
+        "Eurostar",
+        "Caledonian Sleeper",
+        "Thameslink",
+        "Elizabeth line"
+      ],
+      "de": {
+        "text": "Welcher Zugdienst nutzt den Eurotunnel für Personenverkehr?",
+        "options": [
+          "Eurostar",
+          "Caledonian Sleeper",
+          "Thameslink",
+          "Elizabeth line"
+        ],
+        "explanation": "Eurostar"
+      },
+      "explanation": "Eurostar",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which body investigates serious railway accidents in Great Britain?",
+      "options": [
+        "RAIB",
+        "AAIB",
+        "MAIB",
+        "DVLA"
+      ],
+      "de": {
+        "text": "Welche Stelle untersucht schwere Eisenbahnunfälle in Großbritannien?",
+        "options": [
+          "RAIB",
+          "AAIB",
+          "MAIB",
+          "DVLA"
+        ],
+        "explanation": "RAIB"
+      },
+      "explanation": "RAIB",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What does ORR stand for in British rail regulation?",
+      "options": [
+        "Office of Rail and Road",
+        "Operator of Railway Routes",
+        "Office of Regional Revenue",
+        "Overhead Rail Regulator"
+      ],
+      "de": {
+        "text": "Wofür steht ORR bei der britischen Eisenbahnaufsicht?",
+        "options": [
+          "Office of Rail and Road",
+          "Operator of Railway Routes",
+          "Office of Regional Revenue",
+          "Overhead Rail Regulator"
+        ],
+        "explanation": "Office of Rail and Road"
+      },
+      "explanation": "Office of Rail and Road",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which named railway route connects London with the Channel Tunnel?",
+      "options": [
+        "High Speed 1",
+        "East Coast Main Line",
+        "West Coast Main Line",
+        "Great Western Main Line"
+      ],
+      "de": {
+        "text": "Welche Bahnstrecke verbindet London mit dem Eurotunnel?",
+        "options": [
+          "High Speed 1",
+          "East Coast Main Line",
+          "West Coast Main Line",
+          "Great Western Main Line"
+        ],
+        "explanation": "High Speed 1"
+      },
+      "explanation": "High Speed 1",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which main London station serves Eurostar trains?",
+      "options": [
+        "St Pancras International",
+        "Waterloo East",
+        "Paddington",
+        "Victoria"
+      ],
+      "de": {
+        "text": "Welcher Londoner Hauptbahnhof bedient Eurostar-Züge?",
+        "options": [
+          "St Pancras International",
+          "Waterloo East",
+          "Paddington",
+          "Victoria"
+        ],
+        "explanation": "St Pancras International"
+      },
+      "explanation": "St Pancras International",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a sleeper train designed for?",
+      "options": [
+        "Overnight passenger journeys",
+        "Track inspection only",
+        "Shipping containers only",
+        "Station construction"
+      ],
+      "de": {
+        "text": "Wozu dient ein Nachtzug mit Schlafwagen?",
+        "options": [
+          "Nächtliche Personenreisen",
+          "Nur Gleisprüfung",
+          "Nur Containertransport",
+          "Bahnhofsbau"
+        ],
+        "explanation": "Nächtliche Personenreisen"
+      },
+      "explanation": "Overnight passenger journeys",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a freight train designed to carry?",
+      "options": [
+        "Goods",
+        "Only passengers",
+        "Only station staff",
+        "Only maps"
+      ],
+      "de": {
+        "text": "Was transportiert ein Güterzug?",
+        "options": [
+          "Güter",
+          "Nur Fahrgäste",
+          "Nur Bahnhofspersonal",
+          "Nur Karten"
+        ],
+        "explanation": "Güter"
+      },
+      "explanation": "Goods",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which city houses the National Railway Museum?",
+      "options": [
+        "York",
+        "Norwich",
+        "Bristol",
+        "Exeter"
+      ],
+      "de": {
+        "text": "In welcher Stadt liegt das National Railway Museum?",
+        "options": [
+          "York",
+          "Norwich",
+          "Bristol",
+          "Exeter"
+        ],
+        "explanation": "York"
+      },
+      "explanation": "York",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a platform used for?",
+      "options": [
+        "Boarding and alighting",
+        "Refuelling aircraft",
+        "Carriage painting",
+        "Track drainage"
+      ],
+      "de": {
+        "text": "Wozu dient ein Bahnsteig?",
+        "options": [
+          "Ein- und Aussteigen",
+          "Flugzeuge betanken",
+          "Wagen lackieren",
+          "Gleisentwässerung"
+        ],
+        "explanation": "Ein- und Aussteigen"
+      },
+      "explanation": "Boarding and alighting",
+      "source": "https://www.railwaymuseum.org.uk/"
+    },
+    {
+      "category": "British railways",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "What is a signal box traditionally used for?",
+      "options": [
+        "Controlling signals and points",
+        "Serving food",
+        "Selling newspapers",
+        "Storing baggage"
+      ],
+      "de": {
+        "text": "Wozu dient ein Stellwerk traditionell?",
+        "options": [
+          "Signale und Weichen steuern",
+          "Essen servieren",
+          "Zeitungen verkaufen",
+          "Gepäck lagern"
+        ],
+        "explanation": "Signale und Weichen steuern"
+      },
+      "explanation": "Controlling signals and points",
+      "source": "https://www.railwaymuseum.org.uk/"
+    }
+  ],
+  "london-underground": [
+    {
+      "category": "London Underground",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which line is dark blue on the Tube map?",
+      "options": [
+        "Piccadilly",
+        "Victoria",
+        "Central",
+        "District"
+      ],
+      "de": {
+        "text": "Welche Linie ist auf dem Tube-Plan dunkelblau?",
+        "options": [
+          "Piccadilly",
+          "Victoria",
+          "Central",
+          "District"
+        ],
+        "explanation": "Piccadilly"
+      },
+      "explanation": "Piccadilly",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which line is light blue on the Tube map?",
+      "options": [
+        "Victoria",
+        "Piccadilly",
+        "Jubilee",
+        "Bakerloo"
+      ],
+      "de": {
+        "text": "Welche Linie ist auf dem Tube-Plan hellblau?",
+        "options": [
+          "Victoria",
+          "Piccadilly",
+          "Jubilee",
+          "Bakerloo"
+        ],
+        "explanation": "Victoria"
+      },
+      "explanation": "Victoria",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which line is red on the Tube map?",
+      "options": [
+        "Central",
+        "Northern",
+        "Circle",
+        "District"
+      ],
+      "de": {
+        "text": "Welche Linie ist auf dem Tube-Plan rot?",
+        "options": [
+          "Central",
+          "Northern",
+          "Circle",
+          "District"
+        ],
+        "explanation": "Central"
+      },
+      "explanation": "Central",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which line is brown on the Tube map?",
+      "options": [
+        "Bakerloo",
+        "Central",
+        "Metropolitan",
+        "Waterloo & City"
+      ],
+      "de": {
+        "text": "Welche Linie ist auf dem Tube-Plan braun?",
+        "options": [
+          "Bakerloo",
+          "Central",
+          "Metropolitan",
+          "Waterloo & City"
+        ],
+        "explanation": "Bakerloo"
+      },
+      "explanation": "Bakerloo",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which line is yellow on the Tube map?",
+      "options": [
+        "Circle",
+        "District",
+        "Jubilee",
+        "Northern"
+      ],
+      "de": {
+        "text": "Welche Linie ist auf dem Tube-Plan gelb?",
+        "options": [
+          "Circle",
+          "District",
+          "Jubilee",
+          "Northern"
+        ],
+        "explanation": "Circle"
+      },
+      "explanation": "Circle",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which line is green on the Tube map?",
+      "options": [
+        "District",
+        "Circle",
+        "Central",
+        "Victoria"
+      ],
+      "de": {
+        "text": "Welche Linie ist auf dem Tube-Plan grün?",
+        "options": [
+          "District",
+          "Circle",
+          "Central",
+          "Victoria"
+        ],
+        "explanation": "District"
+      },
+      "explanation": "District",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which line is grey on the Tube map?",
+      "options": [
+        "Jubilee",
+        "Northern",
+        "Piccadilly",
+        "Central"
+      ],
+      "de": {
+        "text": "Welche Linie ist auf dem Tube-Plan grau?",
+        "options": [
+          "Jubilee",
+          "Northern",
+          "Piccadilly",
+          "Central"
+        ],
+        "explanation": "Jubilee"
+      },
+      "explanation": "Jubilee",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which line is black on the Tube map?",
+      "options": [
+        "Northern",
+        "Bakerloo",
+        "Metropolitan",
+        "Victoria"
+      ],
+      "de": {
+        "text": "Welche Linie ist auf dem Tube-Plan schwarz?",
+        "options": [
+          "Northern",
+          "Bakerloo",
+          "Metropolitan",
+          "Victoria"
+        ],
+        "explanation": "Northern"
+      },
+      "explanation": "Northern",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which line is magenta on the Tube map?",
+      "options": [
+        "Metropolitan",
+        "Hammersmith & City",
+        "Jubilee",
+        "Central"
+      ],
+      "de": {
+        "text": "Welche Linie ist auf dem Tube-Plan magenta?",
+        "options": [
+          "Metropolitan",
+          "Hammersmith & City",
+          "Jubilee",
+          "Central"
+        ],
+        "explanation": "Metropolitan"
+      },
+      "explanation": "Metropolitan",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which line is pink on the Tube map?",
+      "options": [
+        "Hammersmith & City",
+        "Metropolitan",
+        "District",
+        "Piccadilly"
+      ],
+      "de": {
+        "text": "Welche Linie ist auf dem Tube-Plan rosa?",
+        "options": [
+          "Hammersmith & City",
+          "Metropolitan",
+          "District",
+          "Piccadilly"
+        ],
+        "explanation": "Hammersmith & City"
+      },
+      "explanation": "Hammersmith & City",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which line connects Waterloo and Bank directly with no intermediate stations?",
+      "options": [
+        "Waterloo & City",
+        "Northern",
+        "Bakerloo",
+        "Jubilee"
+      ],
+      "de": {
+        "text": "Welche Linie verbindet Waterloo und Bank direkt ohne Zwischenstation?",
+        "options": [
+          "Waterloo & City",
+          "Northern",
+          "Bakerloo",
+          "Jubilee"
+        ],
+        "explanation": "Waterloo & City"
+      },
+      "explanation": "Waterloo & City",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Heathrow Airport?",
+      "options": [
+        "Piccadilly",
+        "Victoria",
+        "Bakerloo",
+        "Jubilee"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient den Flughafen Heathrow?",
+        "options": [
+          "Piccadilly",
+          "Victoria",
+          "Bakerloo",
+          "Jubilee"
+        ],
+        "explanation": "Piccadilly"
+      },
+      "explanation": "Piccadilly",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Brixton?",
+      "options": [
+        "Victoria",
+        "Piccadilly",
+        "Central",
+        "Jubilee"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Brixton?",
+        "options": [
+          "Victoria",
+          "Piccadilly",
+          "Central",
+          "Jubilee"
+        ],
+        "explanation": "Victoria"
+      },
+      "explanation": "Victoria",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "easy",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Morden?",
+      "options": [
+        "Northern",
+        "Victoria",
+        "Central",
+        "Metropolitan"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Morden?",
+        "options": [
+          "Northern",
+          "Victoria",
+          "Central",
+          "Metropolitan"
+        ],
+        "explanation": "Northern"
+      },
+      "explanation": "Northern",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Cockfosters?",
+      "options": [
+        "Piccadilly",
+        "Bakerloo",
+        "District",
+        "Jubilee"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Cockfosters?",
+        "options": [
+          "Piccadilly",
+          "Bakerloo",
+          "District",
+          "Jubilee"
+        ],
+        "explanation": "Piccadilly"
+      },
+      "explanation": "Piccadilly",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Amersham?",
+      "options": [
+        "Metropolitan",
+        "Central",
+        "Northern",
+        "Victoria"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Amersham?",
+        "options": [
+          "Metropolitan",
+          "Central",
+          "Northern",
+          "Victoria"
+        ],
+        "explanation": "Metropolitan"
+      },
+      "explanation": "Metropolitan",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Epping?",
+      "options": [
+        "Central",
+        "Northern",
+        "Bakerloo",
+        "District"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Epping?",
+        "options": [
+          "Central",
+          "Northern",
+          "Bakerloo",
+          "District"
+        ],
+        "explanation": "Central"
+      },
+      "explanation": "Central",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Richmond?",
+      "options": [
+        "District",
+        "Piccadilly",
+        "Victoria",
+        "Central"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Richmond?",
+        "options": [
+          "District",
+          "Piccadilly",
+          "Victoria",
+          "Central"
+        ],
+        "explanation": "District"
+      },
+      "explanation": "District",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Stanmore?",
+      "options": [
+        "Jubilee",
+        "Northern",
+        "Central",
+        "District"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Stanmore?",
+        "options": [
+          "Jubilee",
+          "Northern",
+          "Central",
+          "District"
+        ],
+        "explanation": "Jubilee"
+      },
+      "explanation": "Jubilee",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Walthamstow Central?",
+      "options": [
+        "Victoria",
+        "Bakerloo",
+        "Jubilee",
+        "Metropolitan"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Walthamstow Central?",
+        "options": [
+          "Victoria",
+          "Bakerloo",
+          "Jubilee",
+          "Metropolitan"
+        ],
+        "explanation": "Victoria"
+      },
+      "explanation": "Victoria",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Harrow & Wealdstone?",
+      "options": [
+        "Bakerloo",
+        "Victoria",
+        "Jubilee",
+        "Central"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Harrow & Wealdstone?",
+        "options": [
+          "Bakerloo",
+          "Victoria",
+          "Jubilee",
+          "Central"
+        ],
+        "explanation": "Bakerloo"
+      },
+      "explanation": "Bakerloo",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Uxbridge alongside the Metropolitan line?",
+      "options": [
+        "Piccadilly",
+        "Northern",
+        "Victoria",
+        "District"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Uxbridge neben der Metropolitan Line?",
+        "options": [
+          "Piccadilly",
+          "Northern",
+          "Victoria",
+          "District"
+        ],
+        "explanation": "Piccadilly"
+      },
+      "explanation": "Piccadilly",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves South Wimbledon?",
+      "options": [
+        "Northern",
+        "District",
+        "Central",
+        "Jubilee"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient South Wimbledon?",
+        "options": [
+          "Northern",
+          "District",
+          "Central",
+          "Jubilee"
+        ],
+        "explanation": "Northern"
+      },
+      "explanation": "Northern",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Upminster?",
+      "options": [
+        "District",
+        "Central",
+        "Victoria",
+        "Bakerloo"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Upminster?",
+        "options": [
+          "District",
+          "Central",
+          "Victoria",
+          "Bakerloo"
+        ],
+        "explanation": "District"
+      },
+      "explanation": "District",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves North Greenwich?",
+      "options": [
+        "Jubilee",
+        "Central",
+        "Victoria",
+        "Northern"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient North Greenwich?",
+        "options": [
+          "Jubilee",
+          "Central",
+          "Victoria",
+          "Northern"
+        ],
+        "explanation": "Jubilee"
+      },
+      "explanation": "Jubilee",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Arsenal station?",
+      "options": [
+        "Piccadilly",
+        "Central",
+        "Victoria",
+        "District"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Arsenal?",
+        "options": [
+          "Piccadilly",
+          "Central",
+          "Victoria",
+          "District"
+        ],
+        "explanation": "Piccadilly"
+      },
+      "explanation": "Piccadilly",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Camden Town?",
+      "options": [
+        "Northern",
+        "Central",
+        "Jubilee",
+        "Bakerloo"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Camden Town?",
+        "options": [
+          "Northern",
+          "Central",
+          "Jubilee",
+          "Bakerloo"
+        ],
+        "explanation": "Northern"
+      },
+      "explanation": "Northern",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "medium",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Redbridge?",
+      "options": [
+        "Central",
+        "District",
+        "Victoria",
+        "Bakerloo"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Redbridge?",
+        "options": [
+          "Central",
+          "District",
+          "Victoria",
+          "Bakerloo"
+        ],
+        "explanation": "Central"
+      },
+      "explanation": "Central",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Oval?",
+      "options": [
+        "Northern",
+        "Bakerloo",
+        "Central",
+        "Metropolitan"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Oval?",
+        "options": [
+          "Northern",
+          "Bakerloo",
+          "Central",
+          "Metropolitan"
+        ],
+        "explanation": "Northern"
+      },
+      "explanation": "Northern",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves East Putney?",
+      "options": [
+        "District",
+        "Central",
+        "Northern",
+        "Victoria"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient East Putney?",
+        "options": [
+          "District",
+          "Central",
+          "Northern",
+          "Victoria"
+        ],
+        "explanation": "District"
+      },
+      "explanation": "District",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves St John's Wood?",
+      "options": [
+        "Jubilee",
+        "Bakerloo",
+        "Northern",
+        "District"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient St John's Wood?",
+        "options": [
+          "Jubilee",
+          "Bakerloo",
+          "Northern",
+          "District"
+        ],
+        "explanation": "Jubilee"
+      },
+      "explanation": "Jubilee",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Warwick Avenue?",
+      "options": [
+        "Bakerloo",
+        "Victoria",
+        "Piccadilly",
+        "Central"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Warwick Avenue?",
+        "options": [
+          "Bakerloo",
+          "Victoria",
+          "Piccadilly",
+          "Central"
+        ],
+        "explanation": "Bakerloo"
+      },
+      "explanation": "Bakerloo",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Russell Square?",
+      "options": [
+        "Piccadilly",
+        "Central",
+        "District",
+        "Victoria"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Russell Square?",
+        "options": [
+          "Piccadilly",
+          "Central",
+          "District",
+          "Victoria"
+        ],
+        "explanation": "Piccadilly"
+      },
+      "explanation": "Piccadilly",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Pimlico?",
+      "options": [
+        "Victoria",
+        "Bakerloo",
+        "Northern",
+        "Central"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Pimlico?",
+        "options": [
+          "Victoria",
+          "Bakerloo",
+          "Northern",
+          "Central"
+        ],
+        "explanation": "Victoria"
+      },
+      "explanation": "Victoria",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Chesham?",
+      "options": [
+        "Metropolitan",
+        "Piccadilly",
+        "Jubilee",
+        "Northern"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Chesham?",
+        "options": [
+          "Metropolitan",
+          "Piccadilly",
+          "Jubilee",
+          "Northern"
+        ],
+        "explanation": "Metropolitan"
+      },
+      "explanation": "Metropolitan",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Loughton?",
+      "options": [
+        "Central",
+        "District",
+        "Metropolitan",
+        "Victoria"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Loughton?",
+        "options": [
+          "Central",
+          "District",
+          "Metropolitan",
+          "Victoria"
+        ],
+        "explanation": "Central"
+      },
+      "explanation": "Central",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Golders Green?",
+      "options": [
+        "Northern",
+        "Jubilee",
+        "Bakerloo",
+        "Victoria"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Golders Green?",
+        "options": [
+          "Northern",
+          "Jubilee",
+          "Bakerloo",
+          "Victoria"
+        ],
+        "explanation": "Northern"
+      },
+      "explanation": "Northern",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves South Ealing?",
+      "options": [
+        "Piccadilly",
+        "District",
+        "Central",
+        "Bakerloo"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient South Ealing?",
+        "options": [
+          "Piccadilly",
+          "District",
+          "Central",
+          "Bakerloo"
+        ],
+        "explanation": "Piccadilly"
+      },
+      "explanation": "Piccadilly",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves Eastcote?",
+      "options": [
+        "Metropolitan",
+        "Central",
+        "Northern",
+        "District"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient Eastcote?",
+        "options": [
+          "Metropolitan",
+          "Central",
+          "Northern",
+          "District"
+        ],
+        "explanation": "Metropolitan"
+      },
+      "explanation": "Metropolitan",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    },
+    {
+      "category": "London Underground",
+      "difficulty": "hard",
+      "kind": "single",
+      "keys": [
+        0
+      ],
+      "text": "Which Underground line serves West Ruislip?",
+      "options": [
+        "Central",
+        "Metropolitan",
+        "Piccadilly",
+        "Jubilee"
+      ],
+      "de": {
+        "text": "Welche Underground-Linie bedient West Ruislip?",
+        "options": [
+          "Central",
+          "Metropolitan",
+          "Piccadilly",
+          "Jubilee"
+        ],
+        "explanation": "Central"
+      },
+      "explanation": "Central",
+      "source": "https://tfl.gov.uk/maps/track/tube"
+    }
+  ]
+}

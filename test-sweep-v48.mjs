@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {randomBytes,randomInt} from 'node:crypto';
+import * as A from './lib/arcade-engine.js';
+import * as C from './lib/career.js';
+import * as P from './lib/progression.js';
+import * as E from './lib/interactive-engine.js';
+import {parseCode} from './lib/party-engine.js';
+import {customVictory} from './lib/conquest-victory.js';
+const now=Date.UTC(2026,11,13,12),pool=Array.from({length:20},(_,i)=>({kind:'single',text:'Question '+i,options:['A','B'],de:{text:'Frage '+i,options:['A','B']},correct:0}));
+assert.equal(parseCode('i-abc234').kind,'interactive');assert.equal(parseCode('IABC234').code,'ABC234');assert.throws(()=>parseCode('I-ABC23'));
+assert.deepEqual(customVictory({kind:'tiles',value:'12'}),{kind:'tiles',value:12});for(const value of [null,true,2.5,'2.5',''])assert.throws(()=>customVictory({kind:'tiles',value}));assert.throws(()=>customVictory({kind:'constructor',value:2}));
+const r=A.newRoom('ABC234',{mode:'royale',rounds:5,pack:'mixed'},pool,now),a=A.addPlayer(r,'Alice',now);assert.throws(()=>A.addPlayer(r,'ALICE',now));const b=A.addPlayer(r,'Bob',now),c=A.addPlayer(r,'Alice',now,{bot:true});assert.notEqual(c.name,a.name);a.lives=b.lives=2;c.lives=1;a.score=10;b.score=20;c.score=999;r.phase='reveal';r.round=r.rounds;r.deadline=now;A.tick(r,now);assert.deepEqual(r.winner,[b.slot]);
+assert.throws(()=>C.summarize('arcade',r,a,now));a.careerN=1;a.careerAttempts=1;a.record=Array.from({length:5},()=>({points:0,ms:500}));assert.equal(C.summarize('arcade',r,a,now).questions,5);
+const ir=E.create('ABC234',{kind:'route',count:5,solo:true},now),ip=E.add(ir,'Player',now);ir.phase='finished';const pp=P.fresh('test',now);assert.throws(()=>P.rewardMatch(pp,ir,ip,now));assert.throws(()=>C.summarize('interactive',ir,ip,now));ip.careerN=1;assert.deepEqual(P.rewardMatch(pp,ir,ip,now),{coins:5,xp:10});assert.throws(()=>P.rewardMatch(pp,ir,ip,now));
+const src=fs.readFileSync('api/game.js','utf8').replace(/^import (\w+) from "\.\.\/data\/([^"]+)" with \{type:"json"\};$/gm,(_,name,file)=>'const '+name+'='+fs.readFileSync('data/'+file,'utf8').trim()+';').replace(/^import .*;$/gm,'').replace('export default async function handler','async function handler');const {handler,view,player}=new Function('fetch','process','randomBytes','randomInt','sameOrigin',src+';return {handler,view,player}')(async()=>{throw Error('unexpected database access')},{env:{}},randomBytes,randomInt,req=>['https://quizhex.vercel.app','https://neukoelln-quiz-night.vercel.app'].includes(req.headers?.origin));
+async function request(body,headers,status){let n=200;const res={setHeader(){},status(v){n=v;return this},json(v){this.body=v;return this}};await handler({method:'POST',body,headers},res);assert.equal(n,status,JSON.stringify(res.body))}
+await request('{',{},400);await request('[]',{},400);await request({action:'create'}, {origin:'https://bad.invalid'},403);await request({action:'create'},{cookie:'__Host-qc_session=test'},403);await request('x'.repeat(131073),{},413);
+const me=player('Alice','token'),room={code:'ABC234',players:[me],host:'token',created:now,phase:'question',index:0,deadline:now+20000,duration:20,questions:[pool[0]],game:1};me.answers[0]={points:100,correct:true,choice:0,priorStreak:0};assert.equal(view(room,'token').me.availableScore,0);assert.equal(view(room,'token').players[0].score,0);assert.equal(view(room,'token').question.correct,undefined);room.phase='reveal';assert.equal(view(room,'token').me.availableScore,100);assert.equal(view(room,'token').question.correct,0);
+console.log('V48: code parsing, victory inputs, nicknames, Royale tie break, career accuracy, idle claims, duplicate rewards, request guards and Classic pre-reveal privacy passed');

@@ -1,0 +1,40 @@
+Which film features a lion cub named Simba?|Welcher Film handelt von einem Löwenjungen namens Simba?|The Lion King/Der König der Löwen|Finding Nemo/Findet Nemo|Aladdin|Tarzan
+Which film series follows a wizard named Harry?|Welche Filmreihe folgt einem Zauberer namens Harry?|Harry Potter|The Lord of the Rings/Der Herr der Ringe|The Chronicles of Narnia/Die Chroniken von Narnia|Percy Jackson
+Which film features a toy cowboy named Woody?|In welchem Film kommt der Spielzeugcowboy Woody vor?|Toy Story|Cars|Shrek|Monsters, Inc./Die Monster AG
+Which series features a spaceship called the Millennium Falcon?|In welcher Reihe kommt das Raumschiff Millennium Falcon vor?|Star Wars|Star Trek|Battlestar Galactica|Doctor Who
+Which animated film features a princess named Elsa?|In welchem Animationsfilm tritt eine Prinzessin namens Elsa auf?|Frozen/Die Eiskönigin|Tangled/Rapunzel – Neu verföhnt|Moana/Vaiana|Brave/Merida
+Which fictional detective lives at 221B Baker Street?|Welcher fiktive Detektiv wohnt in der Baker Street 221B?|Sherlock Holmes|Hercule Poirot|Columbo|Inspector Morse
+Which film features a time-travelling DeLorean?|Welcher Film enthält einen zeitreisenden DeLorean?|Back to the Future/Zurück in die Zukunft|Ghostbusters|The Matrix/Matrix|E.T.
+Which television series features the TARDIS?|Welche Fernsehserie enthält die TARDIS?|Doctor Who|Red Dwarf|Star Trek|The X-Files/Akte X
+Which animated family is the focus of a series set in Springfield?|Welche Zeichentrickfamilie steht im Mittelpunkt einer Serie in Springfield?|The Simpsons/Die Simpsons|The Flintstones/Familie Feuerstein|The Jetsons/Die Jetsons|The Griffins/Die Griffins
+Which television series features a café called Central Perk?|Welche Fernsehserie enthält ein Café namens Central Perk?|Friends|Seinfeld|The Office|Frasier
+Which actor played Jack Dawson in Titanic?|Welcher Schauspieler spielte Jack Dawson in Titanic?|Leonardo DiCaprio|Brad Pitt|Tom Cruise|Matt Damon
+Which film features a theme park with cloned dinosaurs?|Welcher Film enthält einen Freizeitpark mit geklonten Dinosauriern?|Jurassic Park|King Kong|Godzilla|Planet of the Apes/Planet der Affen
+Which film series features Captain Jack Sparrow?|Welche Filmreihe enthält Captain Jack Sparrow?|Pirates of the Caribbean/Fluch der Karibik|Indiana Jones|The Mummy/Die Mumie|National Treasure/Das Vermächtnis der Tempelritter
+What is a sequel?|Was ist ein Sequel?|A continuation of an earlier story/Eine Fortsetzung einer früheren Geschichte|A soundtrack/Ein Soundtrack|A film poster/Ein Filmplakat|A trailer/Ein Trailer
+Who directed the 1975 film Jaws?|Wer führte Regie bei dem Film Der weiße Hai von 1975?|Steven Spielberg|George Lucas|Ridley Scott|Martin Scorsese
+Which actor played Peter Venkman in the original 1984 Ghostbusters?|Welcher Schauspieler spielte Peter Venkman in Ghostbusters von 1984?|Bill Murray|Dan Aykroyd|Harold Ramis|Ernie Hudson
+Which film series features a character named Neo?|Welche Filmreihe enthält eine Figur namens Neo?|The Matrix/Matrix|Tron|Terminator|Blade Runner
+Which actor played the first incarnation of the Doctor on television in 1963?|Welcher Schauspieler spielte 1963 die erste Inkarnation des Doktors im Fernsehen?|William Hartnell|Patrick Troughton|Jon Pertwee|Tom Baker
+Which film follows the adventures of a robot named WALL-E?|Welcher Film folgt den Abenteuern eines Roboters namens WALL-E?|WALL-E|Robots|Big Hero 6/Baymax|The Iron Giant/Der Gigant aus dem All
+Which film director made the 1997 Titanic and the 2009 Avatar?|Welcher Regisseur drehte Titanic von 1997 und Avatar von 2009?|James Cameron|Christopher Nolan|Peter Jackson|Ron Howard
+Which television series follows Walter White as its central protagonist?|Welche Fernsehserie folgt Walter White als zentraler Hauptfigur?|Breaking Bad|Better Call Saul|The Wire|Mad Men
+Which actor played the archaeologist Indiana Jones in Raiders of the Lost Ark?|Welcher Schauspieler spielte den Archäologen Indiana Jones in Jäger des verlorenen Schatzes?|Harrison Ford|Sean Connery|Michael Douglas|Kevin Costner
+Which fictional hotel is central to the 1980 film The Shining?|Welches fiktive Hotel steht im Mittelpunkt des Films Shining von 1980?|Overlook Hotel|Bates Motel|Grand Budapest Hotel|Hotel Transylvania
+Which film features the character Forrest Gump?|Welcher Film enthält die Figur Forrest Gump?|Forrest Gump|Cast Away/Verschollen|The Green Mile|Philadelphia
+Which studio produced the original 1995 Toy Story?|Welches Studio produzierte den ersten Toy Story von 1995?|Pixar|DreamWorks|Studio Ghibli|Aardman
+Which film features a character named Amélie Poulain?|Welcher Film enthält die Figur Amélie Poulain?|Amélie/Die fabelhafte Welt der Amélie|Chocolat|La La Land|Notting Hill
+What does CGI stand for in film production?|Wofür steht CGI in der Filmproduktion?|Computer-generated imagery/Computergenerierte Bilder|Cinema graphics integration/Kinografikintegration|Camera guide interface/Kameraführungsschnittstelle|Colour gradient index/Farbverlaufsindex
+What is a film's diegetic sound?|Was ist diegetischer Ton in einem Film?|Sound from within the story world/Ton aus der erzählten Welt|All sounds added after editing/Alle nach dem Schnitt hinzugefügten Töne|Only the orchestral score/Nur die Orchestermusik|Only the cinema speakers/Nur die Kinolautsprecher
+Who directed the 1941 film Citizen Kane?|Wer führte Regie bei Citizen Kane von 1941?|Orson Welles|Alfred Hitchcock|Billy Wilder|John Ford
+Which 1927 science-fiction film was directed by Fritz Lang?|Welchen Science-Fiction-Film von 1927 drehte Fritz Lang?|Metropolis|Nosferatu|The Cabinet of Dr. Caligari/Das Cabinet des Dr. Caligari|M
+Which director made Seven Samurai in 1954?|Welcher Regisseur drehte 1954 Die sieben Samurai?|Akira Kurosawa|Yasujirō Ozu|Kenji Mizoguchi|Hayao Miyazaki
+Which director made the 1968 film 2001: A Space Odyssey?|Wer drehte den Film 2001: Odyssee im Weltraum von 1968?|Stanley Kubrick|Andrei Tarkovsky/Andrei Tarkowski|Steven Spielberg|Ridley Scott
+Which film won the Academy Award for Best Picture at the 2020 ceremony?|Welcher Film gewann bei der Oscar-Verleihung 2020 den Preis für den besten Film?|Parasite|1917|Joker|Once Upon a Time in Hollywood
+Which composer wrote the original 1977 Star Wars film score?|Welcher Komponist schrieb die Filmmusik zum ersten Star-Wars-Film von 1977?|John Williams|Hans Zimmer|James Horner|Howard Shore
+Which film features the fictional newspaper magnate Charles Foster Kane?|Welcher Film enthält den fiktiven Zeitungsmagnaten Charles Foster Kane?|Citizen Kane|The Third Man/Der dritte Mann|Casablanca|Sunset Boulevard/Boulevard der Dämmerung
+Which editing technique combines shots to convey an idea or passage of time?|Welche Schnitttechnik kombiniert Einstellungen, um eine Idee oder Zeitablauf zu vermitteln?|Montage|Zoom|Pan/Schwenk|Rack focus/Schärfeverlagerung
+What is the role of a cinematographer?|Welche Aufgabe hat ein Kameramann bzw. eine Kamerafrau in leitender Funktion?|Oversees photographic look and camera work/Verantwortet Bildgestaltung und Kameraarbeit|Negotiates all actor contracts/Verhandelt alle Schauspielerverträge|Runs theatre ticket sales/Leitet den Kinokartenverkauf|Writes every line of dialogue/Schreibt jeden Dialogsatz
+Which director made the animated film Spirited Away?|Wer drehte den Animationsfilm Chihiros Reise ins Zauberland?|Hayao Miyazaki|Satoshi Kon|Isao Takahata|Makoto Shinkai
+What is a non-diegetic film score?|Was ist eine nichtdiegetische Filmmusik?|Music outside the characters' story world/Musik außerhalb der erzählten Welt der Figuren|A band visibly playing in a scene/Eine sichtbar in der Szene spielende Band|A radio heard by a character/Ein von einer Figur gehörtes Radio|Dialogue between two characters/Dialog zwischen zwei Figuren
+Which technique photographs physical models one frame at a time to create motion?|Welche Technik fotografiert physische Modelle Bild für Bild, um Bewegung zu erzeugen?|Stop motion/Stop-Motion|Motion capture/Motion-Capture|Live broadcast/Liveübertragung|Timecode synchronization/Timecode-Synchronisierung

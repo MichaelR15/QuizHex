@@ -1,0 +1,40 @@
+What does CPU stand for?|Wofür steht CPU?|Central Processing Unit|Central Processing Unit|Central Power Unit|Computer Peripheral Unit|Control Packet Utility
+Which memory normally loses its contents when power is removed?|Welcher Speicher verliert normalerweise seinen Inhalt ohne Strom?|RAM|RAM|SSD|ROM|HDD
+What does SSD stand for?|Wofür steht SSD?|Solid State Drive|Solid State Drive|Serial Storage Disc|System Software Device|Secure Signal Driver
+Which component provides power to a desktop computer's components?|Welche Komponente versorgt die Teile eines Desktop-PCs mit Strom?|Power supply|Netzteil|Graphics card/Grafikkarte|Network switch/Netzwerk-Switch|Heat sink/Kühlkörper
+Which component primarily renders graphics?|Welche Komponente rendert hauptsächlich Grafik?|GPU|GPU|PSU|NIC|RAM
+Which base does the binary number system use?|Welche Basis nutzt das Binärsystem?|2|2|8|10|16
+How many bits form a byte?|Wie viele Bits bilden ein Byte?|8|8|4|16|32
+What is hexadecimal's base?|Welche Basis hat das Hexadezimalsystem?|16|16|2|8|10
+Which software manages hardware and applications?|Welche Software verwaltet Hardware und Anwendungen?|Operating system|Betriebssystem|Spreadsheet/Tabellenkalkulation|Web page/Webseite|Image file/Bilddatei
+What is an algorithm?|Was ist ein Algorithmus?|A defined procedure to solve a problem|Ein festgelegtes Verfahren zur Problemlösung|A screen connector/Bildschirmanschluss|A storage device/Speichergerät|A network cable/Netzwerkkabel
+What does DNS mainly do?|Was macht DNS hauptsächlich?|Resolve domain names|Domainnamen auflösen|Encrypt disks/Datenträger verschlüsseln|Compress images/Bilder komprimieren|Supply electricity/Strom liefern
+Which protocol automatically assigns IP configuration on many networks?|Welches Protokoll vergibt in vielen Netzen automatisch IP-Konfigurationen?|DHCP|DHCP|SMTP|FTP|SSH
+Which device forwards packets between IP networks?|Welches Gerät leitet Pakete zwischen IP-Netzen weiter?|Router|Router|Keyboard/Tastatur|Monitor/Bildschirm|Printer/Drucker
+Which device normally forwards Ethernet frames using MAC addresses?|Welches Gerät leitet normalerweise Ethernet-Frames anhand von MAC-Adressen weiter?|Switch|Switch|Microphone/Mikrofon|UPS/USV|Projector/Projektor
+What is the usual TCP port for HTTPS?|Welcher TCP-Port ist für HTTPS üblich?|443|443|21|25|53
+What is the usual TCP port for SSH?|Welcher TCP-Port ist für SSH üblich?|22|22|80|110|3389
+How many bits are in an IPv4 address?|Wie viele Bits hat eine IPv4-Adresse?|32|32|16|48|128
+How many bits are in an IPv6 address?|Wie viele Bits hat eine IPv6-Adresse?|128|128|32|64|256
+Which address is an IPv4 loopback example?|Welche Adresse ist ein IPv4-Loopback-Beispiel?|127.0.0.1|127.0.0.1|8.8.8.8|192.168.1.1|1.1.1.1
+What does LAN stand for?|Wofür steht LAN?|Local Area Network|Local Area Network|Long Access Node|Logical Address Number|Local Application Name
+Which language defines HTML document structure?|Welche Sprache beschreibt die Struktur von HTML-Dokumenten?|HTML|HTML|SQL|Python|CSS
+Which technology normally defines web-page visual styling?|Welche Technik bestimmt normalerweise das Aussehen von Webseiten?|CSS|CSS|DNS|SQL|DHCP
+Which SQL command reads data from tables?|Welcher SQL-Befehl liest Daten aus Tabellen?|SELECT|SELECT|DROP|INSERT|DELETE
+What is a primary key in a relational table?|Was ist ein Primärschlüssel in einer relationalen Tabelle?|Unique row identifier|Eindeutige Zeilenkennung|Table colour/Tabellenfarbe|Backup filename/Backup-Dateiname|Column font/Spaltenschrift
+What does API stand for?|Wofür steht API?|Application Programming Interface|Application Programming Interface|Automatic Peripheral Installation|Advanced Packet Identifier|Application Power Input
+What is a Boolean value?|Was ist ein boolescher Wert?|True or false|Wahr oder falsch|Any decimal number/Beliebige Dezimalzahl|An image/Ein Bild|A file path/Ein Dateipfad
+Which data structure follows last-in, first-out?|Welche Datenstruktur folgt Last-in, First-out?|Stack|Stapel|Queue/Warteschlange|Set/Menge|Graph
+Which data structure follows first-in, first-out?|Welche Datenstruktur folgt First-in, First-out?|Queue|Warteschlange|Stack/Stapel|Tree/Baum|Set/Menge
+What does recursion involve?|Was bedeutet Rekursion?|A function calling itself|Eine Funktion ruft sich selbst auf|Deleting a file/Datei löschen|Turning off the CPU/CPU ausschalten|Changing the clock/Uhr ändern
+Which Git command records staged changes in history?|Welcher Git-Befehl speichert bereitgestellte Änderungen im Verlauf?|git commit|git commit|git status|git diff|git fetch
+What is a virtual machine?|Was ist eine virtuelle Maschine?|Software-emulated computing environment|Softwarebasierte Rechnerumgebung|Physical keyboard/Physische Tastatur|Network cable/Netzwerkkabel|Printed manual/Gedrucktes Handbuch
+What does RAID 1 normally provide?|Was bietet RAID 1 normalerweise?|Mirroring|Spiegelung|Compression/Komprimierung|Encryption/Verschlüsselung|Wireless access/Funkzugang
+What is the purpose of a UPS?|Wozu dient eine USV?|Temporary backup electrical power|Vorübergehende Notstromversorgung|IP routing/IP-Routing|File compression/Dateikomprimierung|Cooling water/Kühlwasser
+Which unit measures processor clock frequency?|Welche Einheit misst den Prozessortakt?|Hertz|Hertz|Volt|Ohm|Watt-hour/Wattstunde
+What is a deadlock?|Was ist ein Deadlock?|Processes waiting indefinitely for each other|Prozesse warten dauerhaft aufeinander|A fast boot/Ein schneller Start|A disk format/Ein Datenträgerformat|A software update/Ein Softwareupdate
+What is a compiler?|Was ist ein Compiler?|A program translating source code|Ein Programm, das Quellcode übersetzt|A network cable/Ein Netzwerkkabel|An input device/Ein Eingabegerät|A storage partition/Eine Speicherpartition
+What does UTF-8 encode?|Was kodiert UTF-8?|Unicode text|Unicode-Text|Only sound/Nur Ton|Only pictures/Nur Bilder|IP routes/IP-Routen
+Which is a lossless compression format?|Welches ist ein verlustfreies Komprimierungsformat?|PNG|PNG|MP3|Typical JPEG/Typisches JPEG|AAC
+What does a hash function produce?|Was erzeugt eine Hashfunktion?|A digest from input data|Einen Prüfwert aus Eingabedaten|A screen image/Ein Bildschirmbild|An IP address/Eine IP-Adresse|A power signal/Ein Stromsignal
+What does O(log n) commonly describe for binary search?|Was beschreibt O(log n) bei der binären Suche typischerweise?|Logarithmic growth|Logarithmisches Wachstum|Linear growth/Lineares Wachstum|Quadratic growth/Quadratisches Wachstum|Constant growth/Konstantes Wachstum

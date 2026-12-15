@@ -1,0 +1,13 @@
+const fs=require('node:fs');function edit(f,marker,changes){let s=fs.readFileSync(f,'utf8');if(s.includes(marker))return;for(const [a,b] of changes){if(!s.includes(a))throw Error('V38 anchor '+f+' '+a.slice(0,100));s=s.replace(a,b)}fs.writeFileSync(f,s+'\n/* '+marker+' */\n')}
+edit('lib/conquest-v33.js','Q38_VICTORY',[
+["import {MAPS,SIZES,makeMap,capitals,distance}","import {customVictory,goalSide} from './conquest-victory.js';\nimport {MAPS,SIZES,makeMap,capitals,distance}"],
+["return setupWorld({schema:33,code,visibility:","return setupWorld({schema:33,code,victory:opts.campaign?null:customVictory(opts.victory),visibility:"],
+["const starts=capitals(r.tiles,r.mode==='teams'?2:r.players.length);","if(r.victory?.kind==='tiles'&&r.victory.value>r.tiles.length)fail('Victory tile target exceeds map size');const starts=capitals(r.tiles,r.mode==='teams'?2:r.players.length);"],
+["if(r.mode==='capital'&&t.capital!==null&&t.capital!==p.side){","const goal=goalSide(r,s);if(goal!==null){finish(r,goal);return true}if(!r.victory&&r.mode==='capital'&&t.capital!==null&&t.capital!==p.side){"],
+["if(r.mode==='domination'&&s[0].tiles>total/2)","if(!r.victory&&r.mode==='domination'&&s[0].tiles>total/2)"],
+["worldRules:!!r.worldRules,powers:","victory:r.victory||null,worldRules:!!r.worldRules,powers:"]
+]);
+edit('api/health.js','Q38_INTERACTIVE',[["headers(res);","headers(res);if(req.query?.interactive==='1')return interactive(req,res);"],["import {headers,redis,configured,getAccount}","import interactive from '../lib/interactive-api.js';\nimport {headers,redis,configured,getAccount}"]]);
+const f='public/index.html';let h=fs.readFileSync(f,'utf8');if(!h.includes('/interactive-v38.js')){h=h.replace('</head>','<link rel="stylesheet" href="/interactive-v38.css"></head>');h=h.replace('</body>','<script src="/interactive-v38.js"></script></body>');fs.writeFileSync(f,h)}
+const rf='ROADMAP.json',r=JSON.parse(fs.readFileSync(rf,'utf8'));r.version='38.0.0';r.batch5={ids:[25,27,28,29,30,31,32,33,34,35],status:'initial implementation',limitations:['Interactive Arena separate from normal Classic, Arcade, and Conquest question banks','Dedicated geography, F1, science, logic and mixed content','Progressive picture reveal uses sourced circuit silhouettes, not photos','Private multiplayer rooms up to eight; no ranked/profile integration','Closest answer uses numeric error, map pin uses geodesic distance','Custom Conquest target applies to non-campaign matches; time/round/all-owned fallback remains']};fs.writeFileSync(rf,JSON.stringify(r,null,2));
+console.log('V38 interactive arena and validated custom Conquest goals installed');

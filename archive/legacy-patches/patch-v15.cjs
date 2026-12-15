@@ -1,0 +1,8 @@
+const fs=require('node:fs');const p='api/game.js';let s=fs.readFileSync(p,'utf8');if(s.includes("import {getAccount,recordFinishedRoom}"))process.exit(0);function e(a,b){if(!s.includes(a))throw Error('Missing '+a);s=s.replace(a,b)}
+s="import {getAccount,recordFinishedRoom} from '../lib/accounts.js';\n"+s;
+e("if(a==='create'){const name=","const account=['create','join'].includes(a)&&req.headers?.cookie?.includes('__Host-qc_session=')?await getAccount(req):null;\n if(a==='create'){const name=");
+e("await save(r);return res.json({token:tk,state:view(r,tk)})","if(account){r.players[0].accountId=account.id;r.players[0].accountGeneration=account.generation}await save(r);return res.json({token:tk,state:view(r,tk)})");
+e("const joined=player(n,tk,b.avatar);","if(account&&r.players.some(x=>x.accountId===account.id&&x.accountGeneration===account.generation))fail('This account is already in the room.');const joined=player(n,tk,b.avatar);if(account){joined.accountId=account.id;joined.accountGeneration=account.generation}");
+e("const {r,etag}=await load(b.code);","const {r,etag}=await load(b.code);const beforePhase=r.phase;");
+e("await save(r,etag);return res.json","await save(r,etag);if(beforePhase!=='finished'&&r.phase==='finished'&&r.players.some(x=>x.accountId))await recordFinishedRoom(r);return res.json");
+fs.writeFileSync(p,s);console.log('V15 verified account binding and game-result persistence');

@@ -1,0 +1,40 @@
+What does ICE stand for?|Wofür steht ICE?|Intercity Express|Intercity Express|International City Express|Interregional City Express|Intercontinental Express
+Which abbreviation denotes a Regionalbahn?|Welche Abkürzung bezeichnet eine Regionalbahn?|RB|RB|IC|ICE|EC
+Which abbreviation denotes a Regional-Express?|Welche Abkürzung bezeichnet einen Regional-Express?|RE|RE|RB|ICE|EC
+What is a Hauptbahnhof?|Was ist ein Hauptbahnhof?|Main railway station|Hauptbahnhof|Airport/Flughafen|Freight terminal/Güterterminal|Tram depot/Straßenbahndepot
+Which train category typically serves urban and suburban networks?|Welche Zuggattung bedient typischerweise städtische und vorstädtische Netze?|S-Bahn|S-Bahn|ICE|EC|IC
+What does EC stand for in European rail service?|Wofür steht EC im europäischen Bahnverkehr?|EuroCity|EuroCity|Express Cargo|Electric Coach|Euro Connect
+Which city has a central station named Berlin Hauptbahnhof?|In welcher Stadt liegt der Berliner Hauptbahnhof?|Berlin|Berlin|Hamburg|Bremen|Dresden
+Which abbreviation means a main station on German signs?|Welche Abkürzung steht auf deutschen Schildern für Hauptbahnhof?|Hbf|Hbf|Bst|BfH|Hst
+What is a Bahnsteig?|Was ist ein Bahnsteig?|Platform|Bahnsteig|Ticket/Fahrkarte|Tunnel|Locomotive/Lokomotive
+What does Gleis mean on a departure board?|Was bedeutet Gleis auf einer Abfahrtstafel?|Track|Gleis|Fare/Fahrpreis|Delay/Verspätung|Carriage/Wagen
+What is the German word for a train change?|Wie heißt ein Zugwechsel auf Deutsch?|Umstieg|Umstieg|Abfahrt|Ankunft|Ausgang
+What does Verspätung indicate?|Was bedeutet Verspätung?|Delay|Verspätung|Cancellation/Ausfall|Platform change/Gleiswechsel|Arrival/Ankunft
+Which station serves central Frankfurt am Main as its main station?|Welcher Bahnhof ist der Hauptbahnhof von Frankfurt am Main?|Frankfurt (Main) Hbf|Frankfurt (Main) Hbf|Frankfurt Süd|Frankfurt Flughafen Regionalbahnhof|Frankfurt West
+Which city is associated with the Elbe and its Hauptbahnhof?|Welche Stadt an der Elbe besitzt diesen Hauptbahnhof?|Hamburg|Hamburg|Stuttgart|München|Bonn
+Which German city is home to the railway station München Hbf?|In welcher deutschen Stadt liegt München Hbf?|Munich|München|Cologne/Köln|Leipzig|Hanover/Hannover
+What is a Fahrkarte?|Was ist eine Fahrkarte?|Ticket|Fahrkarte|Signal|Platform/Bahnsteig|Switch/Weiche
+What does Ausstieg mean?|Was bedeutet Ausstieg?|Getting off|Aussteigen|Changing trains/Umsteigen|Boarding/Einsteigen|Buying a ticket/Fahrkartenkauf
+Which component collects electricity from an overhead railway line?|Welches Bauteil eines Zuges nimmt Strom aus der Oberleitung auf?|Pantograph|Stromabnehmer|Buffer/Puffer|Coupler/Kupplung|Wheel/Rad
+What is a Weiche used for?|Wozu dient eine Weiche?|Directing trains between tracks|Züge auf andere Gleise leiten|Measuring fares/Fahrpreise messen|Heating carriages/Wagen heizen|Cleaning rails/Schienen reinigen
+What does Oberleitung mean?|Was bedeutet Oberleitung?|Overhead contact line|Oberleitung|Underpass/Unterführung|Ticket office/Fahrkartenschalter|Platform roof/Bahnsteigdach
+Which German city has a station adjoining the famous Cologne Cathedral?|In welcher Stadt liegt der Hauptbahnhof neben dem Kölner Dom?|Cologne|Köln|Bonn|Aachen|Düsseldorf
+What is the standard track gauge used on most German main lines?|Welche Normalspurweite haben die meisten deutschen Hauptstrecken?|1435 mm|1435 mm|1000 mm|1520 mm|1676 mm
+What is the usual AC voltage on electrified German main lines?|Welche Wechselspannung ist auf elektrifizierten deutschen Hauptstrecken üblich?|15 kV|15 kV|25 kV|750 V|3 kV
+Which frequency is standard for Germany's 15 kV railway AC system?|Welche Frequenz nutzt das deutsche 15-kV-Bahnnetz üblicherweise?|16.7 Hz|16,7 Hz|50 Hz|60 Hz|100 Hz
+What does PZB refer to?|Wofür steht PZB?|Punktförmige Zugbeeinflussung|Punktförmige Zugbeeinflussung|Passenger Zone Booking|Public Zone Barrier|Platform Zug-Betrieb
+What is the principal purpose of railway signalling?|Was ist die Hauptaufgabe der Eisenbahnsignalisierung?|Safe train movements|Sichere Zugfahrten|Selling tickets/Fahrkartenverkauf|Passenger catering/Gastronomie|Cleaning trains/Zugreinigung
+What does ETCS stand for?|Wofür steht ETCS?|European Train Control System|European Train Control System|Express Train Catering Service|European Ticket Collection System|Electric Track Cooling System
+What is a Triebwagen?|Was ist ein Triebwagen?|Self-propelled railcar|Triebwagen|Unpowered freight wagon/Antriebsloser Güterwagen|Platform trolley/Bahnsteigwagen|Track switch/Weiche
+What is a Güterzug?|Was ist ein Güterzug?|Freight train|Güterzug|High-speed passenger train/Hochgeschwindigkeitsreisezug|Tram/Straßenbahn|Funicular/Standseilbahn
+What is a Stellwerk?|Was ist ein Stellwerk?|Signal control facility|Stellwerk|Dining car/Speisewagen|Ticket machine/Fahrkartenautomat|Station café/Bahnhofscafé
+What is a Bahnübergang?|Was ist ein Bahnübergang?|Level crossing|Bahnübergang|Rail bridge/Eisenbahnbrücke|Platform/Bahnsteig|Turntable/Drehscheibe
+Which city is at the eastern end of the historic Berlin–Hamburg railway?|Welche Stadt liegt am östlichen Ende der historischen Berlin-Hamburger Bahn?|Berlin|Berlin|Hamburg|Kiel|Bremen
+What does DB stand for?|Wofür steht DB?|Deutsche Bahn|Deutsche Bahn|Deutschland Bus|Dresdner Betrieb|Direkt Bahnsteig
+Which city is served by Stuttgart Hbf?|Welche Stadt wird durch Stuttgart Hbf bedient?|Stuttgart|Stuttgart|Karlsruhe|Mannheim|Ulm
+Which river runs through the city served by Dresden Hbf?|Welcher Fluss fließt durch die Stadt mit Dresden Hbf?|Elbe|Elbe|Rhine/Rhein|Main|Danube/Donau
+Which station label indicates an airport?|Welche Bahnhofsbezeichnung weist auf einen Flughafen hin?|Flughafen|Flughafen|Markt|West|Mitte
+What does Nahverkehr refer to?|Was bedeutet Nahverkehr?|Local and regional transport|Nahverkehr|International air travel/Internationaler Flugverkehr|Freight only/Nur Güterverkehr|Sea transport/Seeverkehr
+What does Fernverkehr refer to?|Was bedeutet Fernverkehr?|Long-distance transport|Fernverkehr|Local tram only/Nur örtliche Straßenbahn|Station maintenance/Bahnhofswartung|Ticket inspection/Fahrkartenkontrolle
+What does a Zugzielanzeiger display?|Was zeigt ein Zugzielanzeiger an?|Train destination and service information|Zugziel und Fahrgastinformationen|Engine temperature/Motortemperatur|Track gauge/Spurweite|Driver's licence/Führerschein
+What is a Speisewagen?|Was ist ein Speisewagen?|Dining car|Speisewagen|Sleeping car/Schlafwagen|Freight wagon/Güterwagen|Locomotive/Lokomotive

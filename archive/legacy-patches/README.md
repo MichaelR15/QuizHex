@@ -1,0 +1,1 @@
+Historical release patch scripts and copied inputs, retained for reference only. Do not execute them on V49 or later: they expect older source layouts and can overwrite current fixes. The active build uses scripts/build.mjs.

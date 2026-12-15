@@ -1,0 +1,40 @@
+Which planet is closest to the Sun?|Welcher Planet ist der Sonne am nächsten?|Mercury|Merkur|Venus|Earth/Erde|Mars
+Which particle carries a negative electric charge?|Welches Teilchen trägt eine negative elektrische Ladung?|Electron|Elektron|Proton|Neutron|Photon
+What is the chemical symbol for oxygen?|Wie lautet das chemische Symbol für Sauerstoff?|O|O|Ox|Og|Os
+What is the chemical symbol for gold?|Wie lautet das chemische Symbol für Gold?|Au|Au|Ag|Gd|Go
+What is the atomic number of hydrogen?|Welche Ordnungszahl hat Wasserstoff?|1|1|2|8|10
+Which gas is most abundant in Earth's dry atmosphere?|Welches Gas ist in der trockenen Erdatmosphäre am häufigsten?|Nitrogen|Stickstoff|Oxygen/Sauerstoff|Carbon dioxide/Kohlenstoffdioxid|Argon
+What is the SI unit of force?|Was ist die SI-Einheit der Kraft?|Newton|Newton|Joule|Watt|Pascal
+What is the SI unit of electric current?|Was ist die SI-Einheit der elektrischen Stromstärke?|Ampere|Ampere|Volt|Ohm|Watt
+What is the SI unit of energy?|Was ist die SI-Einheit der Energie?|Joule|Joule|Newton|Ampere|Tesla
+What is the SI unit of pressure?|Was ist die SI-Einheit des Drucks?|Pascal|Pascal|Newton|Hertz|Volt
+Which process converts light energy into chemical energy in plants?|Welcher Prozess wandelt in Pflanzen Lichtenergie in chemische Energie um?|Photosynthesis|Fotosynthese|Respiration/Zellatmung|Evaporation/Verdunstung|Fermentation/Gärung
+What is the chemical formula of water?|Wie lautet die chemische Formel für Wasser?|H₂O|H₂O|CO₂|H₂|O₂
+Which simple machine consists of a wheel with a rope running around it?|Welche einfache Maschine besteht aus einem Rad mit einem umlaufenden Seil?|Pulley|Seilrolle|Lever/Hebel|Wedge/Keil|Screw/Schraube
+Which form of heat transfer involves bulk movement of a fluid?|Welche Wärmeübertragung erfolgt durch Strömung eines Fluids?|Convection|Konvektion|Conduction/Wärmeleitung|Radiation/Wärmestrahlung|Reflection/Reflexion
+Can sound travel through a perfect vacuum?|Kann sich Schall in einem idealen Vakuum ausbreiten?|No|Nein|Yes, faster/Ja, schneller|Only ultrasound/Nur Ultraschall|Only low frequencies/Nur tiefe Frequenzen
+What type of lens converges parallel rays of light?|Welche Linse bündelt parallele Lichtstrahlen?|Convex converging lens|Konvexe Sammellinse|Concave diverging lens/Konkave Zerstreuungslinse|Flat window/Ebene Scheibe|Plane mirror/Ebener Spiegel
+Which instrument measures atmospheric pressure?|Welches Instrument misst den Luftdruck?|Barometer|Barometer|Thermometer|Anemometer|Hygrometer
+What does a seismometer measure?|Was misst ein Seismometer?|Ground motion|Bodenbewegung|Air humidity/Luftfeuchtigkeit|Ocean salinity/Meeressalzgehalt|Light intensity/Lichtstärke
+Which geological layer lies below Earth's crust?|Welche geologische Schicht liegt unter der Erdkruste?|Mantle|Erdmantel|Inner core/Innerer Kern|Atmosphere/Atmosphäre|Hydrosphere/Hydrosphäre
+What is the process of a solid becoming a gas directly called?|Wie heißt der direkte Übergang vom festen zum gasförmigen Zustand?|Sublimation|Sublimation|Condensation/Kondensation|Freezing/Erstarren|Melting/Schmelzen
+What does a catalyst do in a chemical reaction?|Was bewirkt ein Katalysator in einer chemischen Reaktion?|Changes the rate without being consumed overall|Ändert die Reaktionsgeschwindigkeit ohne insgesamt verbraucht zu werden|Increases total mass/Erhöht die Gesamtmasse|Changes the elements involved/Ändert die beteiligten Elemente|Stops all reactions/Stoppt alle Reaktionen
+At 25°C, what pH is neutral in pure water?|Welcher pH-Wert ist bei 25 °C für reines Wasser neutral?|7|7|0|4|14
+What determines the atomic number of an element?|Was bestimmt die Ordnungszahl eines Elements?|Number of protons|Anzahl der Protonen|Number of neutrons/Anzahl der Neutronen|Atomic mass in grams/Atommasse in Gramm|Number of bonds/Anzahl der Bindungen
+What differs between isotopes of the same element?|Worin unterscheiden sich Isotope desselben Elements?|Number of neutrons|Anzahl der Neutronen|Number of protons/Anzahl der Protonen|Chemical symbol/Chemisches Symbol|Atomic number/Ordnungszahl
+Which physical law is expressed by V = IR?|Welches physikalische Gesetz wird durch U = RI ausgedrückt?|Ohm's law|Ohmsches Gesetz|Hooke's law/Hookesches Gesetz|Boyle's law/Boyle-Mariotte-Gesetz|Newton's first law/Erstes newtonsches Gesetz
+What is the unit of electrical resistance?|Was ist die Einheit des elektrischen Widerstands?|Ohm|Ohm|Volt|Farad|Henry
+What does a capacitor store?|Was speichert ein Kondensator?|Energy in an electric field|Energie in einem elektrischen Feld|Energy only in motion/Energie nur in Bewegung|Nuclear fuel/Kernbrennstoff|Pressurised gas/Druckgas
+Which component is commonly used to allow current mainly in one direction?|Welches Bauteil lässt Strom hauptsächlich in eine Richtung fließen?|Diode|Diode|Resistor/Widerstand|Fuse/Sicherung|Inductor/Spule
+What does a photovoltaic cell convert into electricity?|Was wandelt eine Photovoltaikzelle in Strom um?|Light|Licht|Sound/Schall|Gravity/Schwerkraft|Humidity/Feuchtigkeit
+What is the purpose of a transformer in an AC circuit?|Wozu dient ein Transformator in einem Wechselstromkreis?|Change voltage levels|Spannungsniveaus ändern|Store fuel/Kraftstoff speichern|Produce direct sunlight/Sonnenlicht erzeugen|Measure mass/Masse messen
+Which energy source uses the movement of air?|Welche Energiequelle nutzt die Bewegung von Luft?|Wind power|Windenergie|Geothermal energy/Geothermie|Nuclear fission/Kernspaltung|Tidal range energy/Gezeitenenergie
+What does a lithium-ion battery store when charged?|Was speichert ein Lithium-Ionen-Akku beim Laden?|Chemical energy|Chemische Energie|Pure light/Reines Licht|Sound energy/Schallenergie|Gravitational energy/Lageenergie
+Which wave has a shorter wavelength than visible light?|Welche Welle hat eine kürzere Wellenlänge als sichtbares Licht?|X-rays|Röntgenstrahlung|Radio waves/Radiowellen|Microwaves/Mikrowellen|Infrared/Infrarot
+Which technology uses satellite signals to determine position?|Welche Technik nutzt Satellitensignale zur Positionsbestimmung?|GNSS|GNSS|NFC|OLED|USB
+Which optical technology sends signals through thin glass fibres?|Welche optische Technik überträgt Signale durch dünne Glasfasern?|Fibre optics|Glasfasertechnik|Copper Ethernet/Kupfer-Ethernet|AM radio/AM-Radio|Magnetic tape/Magnetband
+What does a laser produce?|Was erzeugt ein Laser?|Coherent light|Kohärentes Licht|Only ultrasound/Nur Ultraschall|Static pressure/Statischen Druck|A magnetic tape/Magnetband
+What is a semiconductor?|Was ist ein Halbleiter?|Material with controllable electrical conductivity|Material mit beeinflussbarer elektrischer Leitfähigkeit|A perfect insulator/Ein idealer Isolator|A liquid fuel/Ein Flüssigbrennstoff|An acoustic instrument/Ein akustisches Instrument
+What does nuclear fission involve?|Was geschieht bei der Kernspaltung?|Splitting a heavy atomic nucleus|Spaltung eines schweren Atomkerns|Combining electrons/Verbindung von Elektronen|Melting ice/Schmelzen von Eis|Condensing gas/Kondensation von Gas
+What is the principle behind radar distance measurement?|Worauf beruht die Entfernungsmessung beim Radar?|Time taken for a radio echo to return|Laufzeit eines zurückkehrenden Radarechos|Colour of a target/Farbe eines Ziels|Air humidity/Luftfeuchtigkeit|Battery voltage/Akkuspannung
+What does a feedback control system compare with its setpoint?|Was vergleicht ein Regelkreis mit seinem Sollwert?|Measured output|Gemessener Istwert|Serial number/Seriennummer|Housing colour/Gehäusefarbe|Purchase price/Kaufpreis

@@ -1,0 +1,19 @@
+const fs=require('node:fs'),cp=require('node:child_process');
+const support=['lib/support.js','public/support-v35.js'];
+if(process.argv[2]==='reset'){for(const f of support){const s=fs.readFileSync(f,'utf8');fs.writeFileSync(f,s.replaceAll("VERSION='41.0.0'","VERSION='40.0.0'").replaceAll("'QuizHex V41'","'QuizHex V40'"))}process.exit(0)}
+function edit(f,mark,changes){let s=fs.readFileSync(f,'utf8');if(s.includes(mark))return;for(const [a,b] of changes){if(!s.includes(a))throw Error('V41 anchor missing: '+f+' '+a.slice(0,110));s=s.replace(a,b)}fs.writeFileSync(f,s+'\n/* '+mark+' */\n')}
+for(const f of fs.readdirSync('v41-assets'))fs.copyFileSync('v41-assets/'+f,'public/'+f);
+const h='public/index.html';let html=fs.readFileSync(h,'utf8');if(!html.includes('/integration-v41.js')){html=html.replace('</head>','<link rel="stylesheet" href="/presentation-v41.css"></head>').replace('</body>','<script src="/presentation-v41.js"></script><script src="/integration-v41.js"></script></body>');fs.writeFileSync(h,html)}
+// Called after all previous build steps and tests; keep their legacy source anchors intact.
+for(const f of support){const s=fs.readFileSync(f,'utf8');fs.writeFileSync(f,s.replaceAll("VERSION='40.0.0'","VERSION='41.0.0'").replaceAll("'QuizHex V40'","'QuizHex V41'"))}
+const arcade='public/arcade-v36.js',interactive='public/interactive-v38.js';
+edit(arcade,'Q41_PRESENTATION',[
+ ["body.append(scoreboard(r));","body.append(scoreboard(r));window.QuizHexPresentationIntegration?.renderFamily(body,r,modeName(r.mode),'arcade');"],
+ ["working=true;setNotice('');try{await fn()}","working=true;setNotice('');try{if(dialog?.dataset.stage!=='game'||state?.phase==='lobby'){const hook=window.QuizHexPresentationIntegration;await (hook&&body?hook.loading(body,fn):fn())}else await fn()}"]]);
+edit(interactive,'Q41_PRESENTATION',[
+ ["body.append(players);","body.append(players);window.QuizHexPresentationIntegration?.renderFamily(body,r,'Interactive Arena','interactive');"],
+ ["working=true;notice('');try{await fn()}","working=true;notice('');try{if(dlg?.dataset.stage!=='game'||state?.phase==='lobby'){const hook=window.QuizHexPresentationIntegration;await (hook&&body?hook.loading(body,fn):fn())}else await fn()}"]]);
+// Retain previous brand SVG/maskable SVG; add raster sizes for installable browser apps.
+const mf='public/manifest.webmanifest',m=JSON.parse(fs.readFileSync(mf,'utf8'));m.description='Quiz games, territory conquest and multiplayer challenges.';m.icons=(m.icons||[]).filter(x=>!['/icon-192.png','/icon-512.png','/icon-maskable-512.png'].includes(x.src));m.icons.push({src:'/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'});fs.writeFileSync(mf,JSON.stringify(m,null,2));
+const roadmap='ROADMAP.json',r=JSON.parse(fs.readFileSync(roadmap,'utf8'));r.version='41.0.0';r.batch8={ids:[69,70,71,72,73,74,75,76,77,78],status:'integration candidate',limitations:['Classic intro uses only existing server countdown; other modes use lobby lineups to avoid stealing answer time','Winner cards show authoritative names, scores and available correct counts; rank and achievements not exposed by room state','Tutorials are local practice exercises, not every game rule','Music synthesised and optional; legacy sound effects unchanged','Install prompt depends on browser; offline fallback only, no offline multiplayer','Full authenticated multiplayer and real-device visual verification outstanding']};fs.writeFileSync(roadmap,JSON.stringify(r,null,2));
+for(const f of [arcade,interactive,'public/presentation-v41.js','public/integration-v41.js','public/sw.js'])cp.execFileSync(process.execPath,['--check',f],{stdio:'inherit'});console.log('V41 presentation candidate integrated');

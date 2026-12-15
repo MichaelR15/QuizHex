@@ -1,0 +1,55 @@
+/* Launch cards: keep icons, text and actions in separate grid tracks. A legacy .full button
+   must never claim the full width of a horizontal card. Scoped to the home screen. */
+#landing .qc-home-pane > :is(.qh36-launch,.qh36a-launch,.q38-launch) {
+  display:grid!important; grid-template-columns:48px minmax(0,1fr) minmax(0,max-content)!important;
+  align-items:center!important; gap:12px!important; min-width:0; max-width:100%;
+  box-sizing:border-box; padding:16px!important; min-height:0!important; height:auto!important;
+}
+#landing .qc-home-pane > :is(.qh36-launch,.qh36a-launch,.q38-launch) > :nth-child(2) {
+  grid-column:2; min-width:0!important; width:auto!important; max-width:100%;
+  overflow-wrap:anywhere;
+}
+#landing .qc-home-pane > :is(.qh36-launch,.qh36a-launch,.q38-launch) > button {
+  grid-column:3; position:static!important; width:auto!important; min-width:0!important;
+  max-width:min(100%,16rem)!important; margin:0!important; white-space:normal!important;
+  overflow-wrap:anywhere; min-height:44px!important; box-sizing:border-box;
+}
+#landing .qc-home-pane :is(.qh36-launch,.qh36a-launch,.q38-launch) > div > p {
+  line-height:1.45!important; overflow-wrap:anywhere; max-width:100%;
+}
+@media(max-width:640px) {
+  #landing .qc-home-pane > :is(.qh36-launch,.qh36a-launch,.q38-launch) {
+    grid-template-columns:40px minmax(0,1fr)!important; padding:12px!important; gap:10px!important;
+  }
+  #landing .qc-home-pane > :is(.qh36-launch,.qh36a-launch,.q38-launch) > button {
+    grid-column:1/-1; width:100%!important; max-width:100%!important;
+  }
+  #landing .qc-home-pane > :is(.qh36-launch,.qh36a-launch,.q38-launch) > :first-child {
+    max-width:40px; max-height:40px;
+  }
+}
+/* The reorganised homepage uses the same self-contained grid cards. The icon never
+   shares a horizontal track with a full-width action. */
+#landing.q47-home .q47-section-grid > :is(.qh36-launch,.qh36a-launch,.q38-launch):not(.q39-launch):not(.q40-launch) {
+  display:grid!important; grid-template-columns:40px minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr) auto!important; align-items:start!important;
+  gap:10px!important; min-width:0!important; box-sizing:border-box;
+}
+#landing.q47-home .q47-section-grid > :is(.qh36-launch,.qh36a-launch,.q38-launch):not(.q39-launch):not(.q40-launch) > :nth-child(2) {
+  grid-column:2; min-width:0!important; max-width:100%; width:auto!important;
+  align-self:start; overflow-wrap:anywhere;
+}
+#landing.q47-home .q47-section-grid > :is(.qh36-launch,.qh36a-launch,.q38-launch):not(.q39-launch):not(.q40-launch) > button {
+  grid-column:1/-1; grid-row:2; align-self:end; position:static!important;
+  width:100%!important; min-width:0!important; max-width:100%!important;
+  margin:0!important; min-height:44px!important; white-space:normal!important; box-sizing:border-box;
+}
+#landing.q47-home .q47-section-grid h3 {overflow-wrap:anywhere;}
+#landing.q47-home .q51-host-hint{color:#f1e8ff!important;font-size:12px!important;line-height:1.45;margin:0!important;}
+#landing.q47-home .q47-launch #q51VotingRoom{background:#ffda78!important;color:#231a35!important;box-shadow:0 4px 0 #c19744!important;}
+@media(max-width:560px) {
+  #landing.q47-home .q47-modes .q47-section-grid,
+  #landing.q47-home .q47-together .q47-section-grid {grid-template-columns:minmax(0,1fr)!important;}
+  #landing.q47-home .q47-modes .q32-conquest-launch{grid-column:auto;}
+  #landing.q47-home .q47-section-grid > :is(.qh36-launch,.qh36a-launch,.q38-launch):not(.q39-launch):not(.q40-launch) {gap:8px!important;}
+}

@@ -1,0 +1,40 @@
+Which planet is closest to the Sun?|Welcher Planet ist der Sonne am nächsten?|Mercury/Merkur|Venus|Earth/Erde|Mars
+Which planet is often called the Red Planet?|Welcher Planet wird oft der Rote Planet genannt?|Mars|Jupiter|Mercury/Merkur|Neptune/Neptun
+Which planet is the largest in the Solar System?|Welcher Planet ist der größte im Sonnensystem?|Jupiter|Saturn|Uranus|Neptune/Neptun
+Which planet is especially famous for its prominent ring system?|Welcher Planet ist besonders für sein auffälliges Ringsystem bekannt?|Saturn|Mars|Venus|Mercury/Merkur
+What is Earth's natural satellite called?|Wie heißt der natürliche Satellit der Erde?|Moon/Mond|Europa|Titan|Phobos
+What type of object is the Sun?|Welche Art von Objekt ist die Sonne?|Star/Stern|Planet|Comet/Komet|Asteroid
+Which galaxy contains the Solar System?|In welcher Galaxie befindet sich das Sonnensystem?|Milky Way/Milchstraße|Andromeda|Triangulum Galaxy/Dreiecksgalaxie|Whirlpool Galaxy/Whirlpool-Galaxie
+Which planet is between Earth and Mercury?|Welcher Planet liegt zwischen Erde und Merkur?|Venus|Mars|Saturn|Uranus
+How many planets are officially recognised in our Solar System?|Wie viele Planeten sind in unserem Sonnensystem offiziell anerkannt?|8|7|9|10
+What is a comet's tail primarily made of?|Woraus besteht der Schweif eines Kometen hauptsächlich?|Gas and dust/Gas und Staub|Liquid water/Flüssigem Wasser|Solid iron/Festem Eisen|Plastic particles/Kunststoffpartikeln
+What is the name of the first human to travel into space?|Wie heißt der erste Mensch im Weltraum?|Yuri Gagarin/Juri Gagarin|Neil Armstrong|Buzz Aldrin|John Glenn
+Who first stepped onto the Moon?|Wer betrat als Erster den Mond?|Neil Armstrong|Buzz Aldrin|Michael Collins|Alan Shepard
+What force keeps planets in orbit around the Sun?|Welche Kraft hält die Planeten auf ihrer Umlaufbahn um die Sonne?|Gravity/Gravitation|Magnetism/Magnetismus|Friction/Reibung|Buoyancy/Auftrieb
+What causes day and night on Earth?|Was verursacht Tag und Nacht auf der Erde?|Earth's rotation/Erdrotation|Earth's orbit around the Sun/Erdumlauf um die Sonne|The Moon's phases/Mondphasen|Solar flares/Sonneneruptionen
+What is a light-year a measure of?|Was misst ein Lichtjahr?|Distance/Entfernung|Time/Zeit|Mass/Masse|Temperature/Temperatur
+Which planet has the hottest average surface temperature?|Welcher Planet hat die höchste durchschnittliche Oberflächentemperatur?|Venus|Mercury/Merkur|Mars|Jupiter
+Which moon is the largest in the Solar System?|Welcher Mond ist der größte im Sonnensystem?|Ganymede/Ganymed|Titan|Callisto/Kallisto|Europa
+Which planet does Titan orbit?|Welchen Planeten umkreist Titan?|Saturn|Jupiter|Uranus|Neptune/Neptun
+Between which planets is the main asteroid belt located?|Zwischen welchen Planeten liegt der Hauptasteroidengürtel?|Mars and Jupiter/Mars und Jupiter|Earth and Mars/Erde und Mars|Jupiter and Saturn/Jupiter und Saturn|Venus and Earth/Venus und Erde
+Which former ninth planet was reclassified as a dwarf planet in 2006?|Welcher ehemalige neunte Planet wurde 2006 als Zwergplanet neu klassifiziert?|Pluto|Ceres|Eris|Haumea
+Which mission first landed humans on the Moon?|Welche Mission brachte erstmals Menschen auf den Mond?|Apollo 11|Apollo 8|Apollo 13|Gemini 4
+Which space telescope was launched in 1990?|Welches Weltraumteleskop wurde 1990 gestartet?|Hubble|James Webb|Kepler|Spitzer
+What is a lunar eclipse?|Was ist eine Mondfinsternis?|The Moon passes through Earth's shadow/Der Mond durchquert den Erdschatten|The Moon blocks the Sun as seen from Earth/Der Mond verdeckt von der Erde aus die Sonne|The Sun stops emitting light/Die Sonne hört auf zu leuchten|Venus passes in front of the Sun/Venus zieht vor der Sonne vorbei
+What is the name of the largest volcano on Mars?|Wie heißt der größte Vulkan auf dem Mars?|Olympus Mons|Mauna Loa|Arsia Mons|Vesuvius/Vesuv
+Which planet is notable for rotating on its side relative to its orbit?|Welcher Planet fällt durch seine stark gekippte Rotationsachse auf?|Uranus|Mercury/Merkur|Jupiter|Earth/Erde
+Which planet has a prominent storm known as the Great Red Spot?|Welcher Planet hat einen auffälligen Sturm namens Großer Roter Fleck?|Jupiter|Mars|Saturn|Venus
+What is the principal cause of Earth's seasons?|Was ist die Hauptursache für die Jahreszeiten der Erde?|Axial tilt/Neigung der Erdachse|Changing Earth-Moon distance/Veränderlicher Abstand zwischen Erde und Mond|Changes in solar mass/Veränderungen der Sonnenmasse|Daily rotation alone/Nur die tägliche Rotation
+What is an exoplanet?|Was ist ein Exoplanet?|A planet outside our Solar System/Ein Planet außerhalb unseres Sonnensystems|A moon outside Earth/Ein Mond außerhalb der Erde|A comet inside Earth's orbit/Ein Komet innerhalb der Erdbahn|A planet without gravity/Ein Planet ohne Gravitation
+What is the boundary beyond which light cannot escape a black hole called?|Wie heißt die Grenze, hinter der Licht einem Schwarzen Loch nicht entkommen kann?|Event horizon/Ereignishorizont|Photosphere/Photosphäre|Heliopause|Chromosphere/Chromosphäre
+Which stellar process powers the Sun's core?|Welcher stellare Prozess liefert die Energie im Sonnenkern?|Nuclear fusion/Kernfusion|Nuclear fission/Kernspaltung|Chemical combustion/Chemische Verbrennung|Radioactive decay alone/Nur radioaktiver Zerfall
+Which element is fused into helium in the Sun's core?|Welches Element wird im Sonnenkern zu Helium fusioniert?|Hydrogen/Wasserstoff|Carbon/Kohlenstoff|Oxygen/Sauerstoff|Iron/Eisen
+Which unit is approximately the average Earth-Sun distance?|Welche Einheit entspricht ungefähr dem mittleren Abstand zwischen Erde und Sonne?|Astronomical unit/Astronomische Einheit|Parsec/Parsek|Light-year/Lichtjahr|Kiloparsec/Kiloparsek
+Which region marks the boundary where the solar wind meets the interstellar medium?|Welche Grenzregion markiert das Aufeinandertreffen von Sonnenwind und interstellarem Medium?|Heliopause|Magnetopause|Tropopause|Photosphere/Photosphäre
+Which planet was discovered in 1846 following mathematical predictions?|Welcher Planet wurde 1846 nach mathematischen Vorhersagen entdeckt?|Neptune/Neptun|Uranus|Saturn|Mercury/Merkur
+Which telescope observes primarily in infrared and operates near the Sun-Earth L2 point?|Welches Teleskop beobachtet hauptsächlich im Infrarotbereich und arbeitet nahe dem Sonne-Erde-L2-Punkt?|James Webb Space Telescope/James-Webb-Weltraumteleskop|Hubble Space Telescope/Hubble-Weltraumteleskop|Chandra X-ray Observatory/Chandra-Röntgenobservatorium|Fermi Gamma-ray Space Telescope/Fermi-Gammastrahlen-Weltraumteleskop
+What is a rapidly rotating neutron star observed through regular pulses called?|Wie nennt man einen schnell rotierenden Neutronenstern, der durch regelmäßige Pulse beobachtet wird?|Pulsar|Quasar|Red giant/Roter Riese|White dwarf/Weißer Zwerg
+What is the name of the first spacecraft to reach interstellar space?|Wie heißt die erste Raumsonde, die den interstellaren Raum erreichte?|Voyager 1|Voyager 2|Pioneer 10|New Horizons
+Which moon of Jupiter is known for intense volcanic activity?|Welcher Jupitermond ist für intensive Vulkanaktivität bekannt?|Io|Europa|Ganymede/Ganymed|Callisto/Kallisto
+Which astronomical object is the compact remnant of a Sun-like star after its outer layers are lost?|Welches astronomische Objekt ist der kompakte Überrest eines sonnenähnlichen Sterns nach dem Verlust seiner äußeren Schichten?|White dwarf/Weißer Zwerg|Protostar/Protostern|Brown dwarf/Brauner Zwerg|Main-sequence star/Hauptreihenstern
+What is the term for the apparent change in a nearby star's position due to Earth's orbital motion?|Wie nennt man die scheinbare Positionsänderung eines nahen Sterns durch die Erdbahnbewegung?|Stellar parallax/Sternparallaxe|Gravitational lensing/Gravitationslinseneffekt|Redshift/Rotverschiebung|Precession/Präzession

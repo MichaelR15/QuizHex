@@ -1,0 +1,40 @@
+What is Roblox's virtual currency called?|Wie heißt die virtuelle Währung von Roblox?|Robux|V-Bucks|Minecoins|Simoleons
+What is the official Roblox creation tool called?|Wie heißt das offizielle Entwicklungswerkzeug von Roblox?|Roblox Studio|Unity Hub|Unreal Editor|GameMaker
+What is the player-controlled character called?|Wie nennt man die vom Spieler gesteuerte Figur?|Avatar|Plugin|Terrain|Server
+What is the name of Roblox's scripting language?|Wie heißt die Skriptsprache von Roblox?|Luau|Python|Java|C#
+What is an obby typically based on?|Worauf basiert ein Obby normalerweise?|Obstacle course/Hindernisparcours|Chess match/Schachpartie|Flight timetable/Flugplan|Music playlist/Musikliste
+Which editor window displays the hierarchy of objects?|Welches Editorfenster zeigt die Objekthierarchie?|Explorer|Output|Toolbox|Script Analysis
+Which Studio window displays selected object properties?|Welches Studio-Fenster zeigt Eigenschaften ausgewählter Objekte?|Properties|Explorer|Output|Asset Manager
+What does the Move tool primarily change?|Was verändert das Move-Werkzeug hauptsächlich?|Position|Colour/Farbe|Material|Transparency/Transparenz
+What does the Scale tool change?|Was verändert das Scale-Werkzeug?|Size/Größe|Name|Sound volume/Lautstärke|Script language/Skriptsprache
+What does the Rotate tool change?|Was verändert das Rotate-Werkzeug?|Orientation/Ausrichtung|Ownership/Besitz|Text|Texture resolution/Texturauflösung
+What can players equip to customise their character?|Was können Spieler zur Anpassung ihrer Figur ausrüsten?|Accessories/Accessoires|Server logs/Serverprotokolle|Remote events/RemoteEvents|Data stores/Datenspeicher
+What is the purpose of Studio's Play test button?|Wozu dient die Play-Test-Schaltfläche in Studio?|Test the experience as a player/Das Erlebnis als Spieler testen|Delete all objects/Alle Objekte löschen|Purchase Robux/Robux kaufen|Export chat logs/Chatprotokolle exportieren
+Which Roblox genre commonly involves assuming a character role?|Welches Roblox-Genre umfasst häufig das Spielen einer Rolle?|Roleplay/Rollenspiel|Obby|Tycoon|Rhythm game/Rhythmusspiel
+What is a Roblox private server generally used for?|Wozu dient ein privater Roblox-Server üblicherweise?|Playing with chosen people/Mit ausgewählten Personen spielen|Changing the engine code/Engine-Code ändern|Editing every experience/Jedes Erlebnis bearbeiten|Creating unlimited currency/Unbegrenzte Währung erstellen
+What does anchoring a BasePart prevent?|Was verhindert das Verankern eines BasePart?|Movement due to physics/Bewegung durch Physik|Changes to colour/Farbänderungen|Player joining/Spielerbeitritt|Script execution/Skriptausführung
+Which property controls whether a part blocks physical movement?|Welche Eigenschaft bestimmt, ob ein Part physische Bewegung blockiert?|CanCollide|Transparency|Name|Reflectance
+Which property controls how visible a BasePart is?|Welche Eigenschaft bestimmt die Sichtbarkeit eines BasePart?|Transparency|Anchored|CanTouch|Massless
+Where do objects generally exist in the rendered 3D world?|Wo befinden sich Objekte normalerweise in der dargestellten 3D-Welt?|Workspace|ServerStorage|StarterGui|SoundService
+Which service is intended for server-only scripts?|Welcher Dienst ist für serverseitige Skripte vorgesehen?|ServerScriptService|StarterGui|Lighting|StarterPack
+Which service holds objects accessible to both server and client?|Welcher Dienst enthält Objekte, auf die Server und Client zugreifen können?|ReplicatedStorage|ServerStorage|ServerScriptService|DataStoreService
+Which service stores server-only assets not replicated to clients?|Welcher Dienst speichert serverseitige Assets, die nicht an Clients repliziert werden?|ServerStorage|ReplicatedStorage|StarterPlayer|StarterGui
+What type of script conventionally runs on the client?|Welcher Skripttyp wird üblicherweise auf dem Client ausgeführt?|LocalScript|ModuleScript alone/ModuleScript allein|Server Script/Serverskript|Animation
+Which object contains reusable code loaded using require?|Welches Objekt enthält wiederverwendbaren Code, der mit require geladen wird?|ModuleScript|RemoteEvent|Folder|ScreenGui
+Which service manages long-term persistent player data?|Welcher Dienst verwaltet langfristig gespeicherte Spielerdaten?|DataStoreService|Lighting|TweenService|Chat
+Which service creates smooth property interpolations?|Welcher Dienst erstellt sanfte Übergänge zwischen Eigenschaftswerten?|TweenService|Players|Teams|CollectionService
+Which object is commonly used for one-way client-server messages?|Welches Objekt wird häufig für einseitige Client-Server-Nachrichten genutzt?|RemoteEvent|RemoteFunction|BindableFunction|ScreenGui
+Which service manages connected player instances?|Welcher Dienst verwaltet verbundene Spielerinstanzen?|Players|RunService|PhysicsService|InsertService
+What does Team Create enable?|Was ermöglicht Team Create?|Collaborative editing/Gemeinsames Bearbeiten|Unlimited server memory/Unbegrenzten Serverspeicher|Free Robux/Kostenlose Robux|Offline multiplayer/Offline-Mehrspieler
+Which object represents a position and orientation together?|Welches Objekt bzw. welcher Datentyp stellt Position und Ausrichtung gemeinsam dar?|CFrame|Vector2|Color3|UDim
+Which datatype represents a three-dimensional vector?|Welcher Datentyp stellt einen dreidimensionalen Vektor dar?|Vector3|Vector2|UDim2|Color3
+Which service provides frame update events?|Welcher Dienst stellt Ereignisse für Frame-Updates bereit?|RunService|Teams|Lighting|BadgeService
+Which service manages atmospheric and global lighting settings?|Welcher Dienst verwaltet atmosphärische und globale Beleuchtungseinstellungen?|Lighting|SoundService|TextService|TeleportService
+Which service can move players between places?|Welcher Dienst kann Spieler zwischen Places übertragen?|TeleportService|TweenService|PathfindingService|CollectionService
+Which service computes routes around obstacles for NPC movement?|Welcher Dienst berechnet Wege um Hindernisse für NPC-Bewegungen?|PathfindingService|MarketplaceService|UserInputService|Debris
+Which service helps label instances using tags?|Welcher Dienst hilft dabei, Instanzen mit Tags zu markieren?|CollectionService|DataStoreService|TextService|PhysicsService
+Which API method is used to update a data store value with a transformation callback?|Welche API-Methode aktualisiert einen DataStore-Wert mit einer Transformationsfunktion?|UpdateAsync|GetAsync|RemoveAsync|FindFirstChild
+What should determine whether a player legitimately receives an in-game reward?|Wer sollte entscheiden, ob ein Spieler eine Spielbelohnung rechtmäßig erhält?|Authoritative server/Autoritativer Server|Unverified client/Nicht geprüfter Client|A local GUI label/Ein lokales GUI-Label|A random texture/Eine zufällige Textur
+What is an experience made up of on Roblox?|Woraus besteht ein Erlebnis auf Roblox?|One or more places/Ein oder mehrere Places|Only one script/Nur ein Skript|Only an avatar/Nur ein Avatar|Only a badge/Nur ein Abzeichen
+Which Studio testing mode simulates multiple clients and a server?|Welcher Studio-Testmodus simuliert mehrere Clients und einen Server?|Server & Clients|Run without players/Run ohne Spieler|Animation Editor|Terrain Editor
+Which property is commonly used to check the unique numeric identity of a Roblox player?|Welche Eigenschaft dient zur Prüfung der eindeutigen numerischen Identität eines Roblox-Spielers?|UserId|DisplayName|NameColour|AccountAge

@@ -1,0 +1,5 @@
+const fs=require('node:fs');const p='api/game.js';let s=fs.readFileSync(p,'utf8');if(s.includes('function roomChatView(')){console.log('V10 already patched');process.exit(0)}function edit(a,b){if(!s.includes(a))throw Error('Missing '+a);s=s.replace(a,b)}
+edit("function view(r,t)","function roomChatView(r,t){const c=r.chat||{seq:0,messages:[]};return {seq:c.seq,messages:c.messages.map(m=>({id:m.id,name:m.name,text:m.text,at:m.at,isMe:m.sender===t}))}}function view(r,t)");
+edit("return {code:r.code,game:r.game||1","return {code:r.code,chat:roomChatView(r,t),game:r.game||1");
+edit("else if(a==='rematch')","else if(a==='chat'){const text=typeof b.message==='string'?b.message.replace(/[\\x00-\\x1f\\x7f]/g,' ').trim():'';if(!text||text.length>240)fail('Enter a message of 1–240 characters.');const now=Date.now();if(now-(p.lastChat||0)<1200)fail('Please wait before sending again.',429);p.lastChat=now;const c=r.chat||(r.chat={seq:0,messages:[]});c.messages.push({id:++c.seq,sender:t,name:p.name,text,at:now});if(c.messages.length>100)c.messages.splice(0,c.messages.length-100)}\n else if(a==='rematch')");
+fs.writeFileSync(p,s);console.log('Applied V10 bounded room chat');

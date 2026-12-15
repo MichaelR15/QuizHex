@@ -1,0 +1,16 @@
+const fs=require('node:fs');function edit(f,changes){let s=fs.readFileSync(f,'utf8');for(const [a,b] of changes){if(s.includes(b))continue;if(!s.includes(a))throw Error('Missing refinement anchor '+f+' '+a.slice(0,80));s=s.replace(a,b)}fs.writeFileSync(f,s)}
+edit('lib/party-api.js',[
+["try{if(req.method!=='POST')","try{if(req.method==='GET'&&req.query?.action==='directory'){await limited(req,'browse');return res.json(await directory(req))}if(req.method!=='POST')"],
+["const t=now(),priorVisibility=r.visibility;let p,left=false;","const t=now(),priorVisibility=r.visibility;if(kind==='party'&&b.action==='partyState'){const p=E.member(r,b.token),host=r.players.find(x=>x.id===r.host);if(t-p.last<45000&&host&&t-host.last<=E.LEASE)return {state:E.partyView(r,p,t)}}let p,left=false;"]
+]);
+edit('public/hub-v351.js',[
+["input.value.startsWith('P')?input.value:'P-'+input.value","/^P-/i.test(input.value.trim())?input.value.trim():'P-'+input.value.trim()"],
+["input.value.startsWith('Q')?input.value:'Q-'+input.value","/^Q-/i.test(input.value.trim())?input.value.trim():'Q-'+input.value.trim()"],
+["const joinBase=q29Join;q29Join=async function(b){if(/^[A-Z2-9]{6}$/.test(String(b.code||'').trim().toUpperCase())){try{const p=await api('resolve',{code:b.code});if(p.kind==='conquest'){await route('conquest',p.code);return}}catch{} }return joinBase(b)};","function attachHomeJoin(){const b=$('join');if(!b||b.dataset.hubJoin)return;b.dataset.hubJoin='1';b.onclick=async()=>{const code=String($('code').value||'').trim().toUpperCase(),password=$('joinPassword')?.value||'';if(!password&&/^[A-Z2-9]{6}$/.test(code)){b.disabled=true;try{const p=await api('resolve',{code});if(p.kind==='conquest'){await route('conquest',p.code);return}}catch{}finally{if(b.isConnected)b.disabled=false}}await q29Join({code,password})}}"],
+["function attach(){const landing=","function attach(){attachHomeJoin();const landing="],
+["function drawPlay(){const input=","function drawPlay(){if(q33Resume&&!inGame())body.append(btn(tr('Resume saved Conquest battle','Gespeicherten Kampf fortsetzen'),()=>{close();q33ResumeGame()},'full'));const input="],
+["catch(e){setNotice(e.message)}finally{working=false}","catch(e){if(!dialog?.open){if(sess||q32Session)open('party');else open(active)}setNotice(e.message)}finally{working=false}"]
+]);
+edit('lib/support.js',[["VERSION='35.0.0'","VERSION='35.1.0'"]]);edit('public/support-v35.js',[["VERSION='35.0.0'","VERSION='35.1.0'"],["'QuizHex V35'","'QuizHex V35.1'"]]);
+const test='test-party-v351.mjs';let s=fs.readFileSync(test,'utf8');if(!s.includes('Actual question-bank challenge')){s+="\nimport game from './api/game.js';for(const pack of ['mixed','f1','uk','berlin','world']){const r=E.createChallenge('ABC234','QA',pack,game.experienceBank(pack,40,'mixed'));assert.equal(r.questions.length,10)}console.log('Actual question-bank challenge samples passed');\n";fs.writeFileSync(test,s)}
+console.log('V35.1 final refinements: explicit room routing, code prefixes, resume affordance, read-only directory, lower heartbeat writes and consistent release label');

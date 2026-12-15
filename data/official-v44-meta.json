@@ -1,0 +1,72 @@
+{
+  "german-railways": [
+    "DB",
+    "German railways",
+    "Deutsche Eisenbahnen",
+    "Train types, stations, railway terminology and systems.",
+    "Zuggattungen, Bahnhöfe, Begriffe und Bahntechnik."
+  ],
+  "computer-science": [
+    "IT",
+    "Computer science & IT",
+    "Informatik und IT",
+    "Hardware, programming, networking and databases.",
+    "Hardware, Programmierung, Netzwerke und Datenbanken."
+  ],
+  "cybersecurity": [
+    "SEC",
+    "Cybersecurity",
+    "Cybersicherheit",
+    "Defensive security, identity, privacy and incident response.",
+    "IT-Schutz, Identität, Datenschutz und Vorfallreaktion."
+  ],
+  "science-technology": [
+    "SCI",
+    "Science & technology",
+    "Wissenschaft und Technik",
+    "Physics, chemistry, energy and engineering.",
+    "Physik, Chemie, Energie und Ingenieurwesen."
+  ],
+  "emergency-services": [
+    "SOS",
+    "Emergency services",
+    "Einsatz- und Rettungsdienste",
+    "UK and German services, communications and equipment.",
+    "Britische und deutsche Einsatzdienste, Funk und Ausrüstung."
+  ],
+  "medicine-biology": [
+    "MED",
+    "Medicine & human biology",
+    "Medizin und Humanbiologie",
+    "Anatomy, physiology, cells and immunity.",
+    "Anatomie, Physiologie, Zellen und Immunabwehr."
+  ],
+  "world-flags": [
+    "FLAG",
+    "Flags of the world",
+    "Flaggen der Welt",
+    "Identify national flags from their appearance.",
+    "Nationalflaggen anhand ihres Aussehens erkennen."
+  ],
+  "world-capitals": [
+    "CAP",
+    "World capitals",
+    "Hauptstädte der Welt",
+    "Match countries to their capitals.",
+    "Ländern ihre Hauptstädte zuordnen."
+  ],
+  "guess-country": [
+    "GEO",
+    "Guess the country",
+    "Land erraten",
+    "Identify countries from landmark and geography clues.",
+    "Länder anhand von Sehenswürdigkeiten und geografischen Hinweisen erkennen."
+  ],
+  "frankfurt": [
+    "FRA",
+    "Frankfurt",
+    "Frankfurt",
+    "Frankfurt am Main: sights, culture, transport and geography.",
+    "Frankfurt am Main: Sehenswürdigkeiten, Kultur, Verkehr und Geografie."
+  ]
+}
