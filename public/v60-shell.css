@@ -259,3 +259,49 @@ body.q60-active main:has(#landing.hidden) #q60,body.q60-active main.q54-page-ope
 #q60 :is(h1,h2,h3,button,input,select,summary,a){scroll-margin-block:16px}
 @media(max-width:680px){#q60 :is(button,input,select,summary,a){scroll-margin-block-end:calc(100px + env(safe-area-inset-bottom,0px))}}
 :root[data-motion=reduced] #q60 *, :root[data-motion=reduced] #q60-room *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+
+/* V60.25 — playful semantic colour, independent of the selected shell theme. */
+#q60{--shadow:0 5px 18px color-mix(in srgb,var(--ink) 7%,transparent)}
+#q60 .hero{position:relative;isolation:isolate;overflow:hidden;box-shadow:var(--shadow);background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--q22-spark) 30%,transparent),transparent 65%),linear-gradient(125deg,var(--q22-stage-a),var(--q22-stage-b))}
+#q60 .hero .intro{position:relative;z-index:1}
+#q60 .hero .launch{padding:16px;border-radius:16px;background:#0002;border:1px solid #ffffff30}
+#q60 .card[data-mode]{--game-a:#23558d;--game-b:#14304e;--game-pop:#a9dcff}
+#q60 .card[data-category=competitive]{--game-a:#a33b50;--game-b:#55233d;--game-pop:#ffd0d9}
+#q60 .card[data-category=party]{--game-a:#8a438e;--game-b:#472450;--game-pop:#ffd0f5}
+#q60 .card[data-category=solo]{--game-a:#227963;--game-b:#17483e;--game-pop:#b5f6d8}
+#q60 .card[data-category=events]{--game-a:#98601e;--game-b:#553615;--game-pop:#ffe1a1}
+#q60 .card[data-category=worlds],#q60 .card[data-mode=conquest]{--game-a:#247c70;--game-b:#16453f;--game-pop:#b1f4d4}
+#q60 .card[data-mode=interactive]{--game-a:#6449a4;--game-b:#38265e;--game-pop:#ded1ff}
+#q60 .card[data-mode=duel]{--game-a:#ad5034;--game-b:#602b26;--game-pop:#ffd1b0}
+#q60 .card[data-mode=ranked]{--game-a:#365ca6;--game-b:#25365e;--game-pop:#c4d7ff}
+#q60 .card[data-mode=jackpot]{--game-a:#94611c;--game-b:#513717;--game-pop:#ffe2a0}
+#q60 .card[data-mode=ghost]{--game-a:#3b6482;--game-b:#263c55;--game-pop:#bcecff}
+#q60 .card[data-mode],#q60 .daily{isolation:isolate;background:linear-gradient(135deg,var(--game-a),var(--game-b));color:#fff;border:1px solid #ffffff26;min-height:210px}
+#q60 .daily{--game-a:#9b591e;--game-b:#59351b;--game-pop:#ffe0a4}
+#q60 .daily.map{--game-a:#286c91;--game-b:#1b3e65;--game-pop:#b9e9ff;background:linear-gradient(135deg,var(--game-a),var(--game-b))}
+#q60 :is(.card[data-mode],.daily)::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;background:radial-gradient(circle at 90% 5%,#ffffff24,transparent 45%),repeating-linear-gradient(120deg,transparent 0 35px,#ffffff09 36px 37px,transparent 38px 70px)}
+#q60 :is(.card[data-mode],.daily) h3{color:#fff;font-size:clamp(18px,2vw,23px)}
+#q60 :is(.card[data-mode],.daily) p{color:#f4f6fb}
+#q60 :is(.card[data-mode],.daily) .badge{width:52px;height:52px;background:#ffffff20;color:var(--game-pop);border:1px solid #ffffff35}
+#q60 :is(.card[data-mode],.daily) .actions>button:first-child{background:var(--game-pop);color:#14202b;border:0;box-shadow:0 3px 0 #0003}
+#q60 .card[data-mode] .favorite{background:#ffffff18;color:#fff;border:1px solid #ffffff55;box-shadow:none}
+#q60 .card[data-mode] .favorite[aria-pressed=true]{background:#ffe19a;color:#32240d}
+#q60 .card[data-mode] :is(button,a):focus-visible{outline-color:white}
+#q60 .pack{--pack-a:#315b8c;--pack-b:#203b62}
+#q60 .pack:nth-child(4n+2){--pack-a:#287765;--pack-b:#17483e}
+#q60 .pack:nth-child(4n+3){--pack-a:#80509b;--pack-b:#492b64}
+#q60 .pack:nth-child(4n+4){--pack-a:#a05b2b;--pack-b:#61381d}
+#q60 .pack-art{min-height:100px;background:radial-gradient(circle at 20% 0%,#ffffff35,transparent 60%),linear-gradient(125deg,var(--pack-a),var(--pack-b));color:#fff}
+#q60 .pack-art>svg{width:40px;height:40px}
+#q60-nav button[aria-current=page]{box-shadow:none}
+#q60 .account button{box-shadow:none}
+#q60 .player .metric[data-metric=coins]{border-color:color-mix(in srgb,#d6a039 45%,var(--line))}
+#q60 .player .metric[data-metric=level]{border-color:color-mix(in srgb,#4f9cff 45%,var(--line))}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+#q60 :is(.card[data-mode],.daily,.pack){transition:transform .18s ease,box-shadow .18s ease}
+#q60 :is(.card[data-mode],.daily,.pack):hover{transform:translateY(-3px);box-shadow:0 9px 22px #0002}
+}
+@media(max-width:680px){#q60 .hero .launch{padding:12px}#q60 .card[data-mode],#q60 .daily{min-height:190px}#q60 :is(.card[data-mode],.daily) .badge{width:44px;height:44px}#q60 .pack-art{min-height:82px}}
+@media(max-width:460px){#q60 .cards.featured,#q60 .cards.two{grid-template-columns:minmax(0,1fr)}}
+:root[data-motion=reduced] #q60 :is(.card[data-mode],.daily,.pack):hover{transform:none}
