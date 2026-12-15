@@ -28,3 +28,13 @@
 body.q60-active #q54Page .q54-context button:not(:first-child){display:none}
 @media(max-width:850px){#q601 .q603-rank-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){#q601 .q603-rank-hero{padding:16px;gap:12px}#q601 .q603-rank-hero .q40-rank-badge{width:62px;height:68px}#q601 .q603-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#q601 .q603-rank-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#q601 .q603-stat{padding:10px}#q60 .q603-profile-tools .cards{grid-template-columns:1fr}}
+
+/* V60.15 — career rank hierarchy and compact statistics. */
+#q601 .q603-rank-hero{box-shadow:none}
+#q601 .q603-rank-tile{box-shadow:none}
+#q601 .q603-rank-tile[data-unlocked=false] .q40-rank-badge{opacity:.66}
+#q601 .q603-rank-tile[data-current=true]{background:var(--soft)}
+#q601 .q615-rank-status{color:var(--muted);font-size:12px}
+#q601 .q603-stat strong{font-variant-numeric:tabular-nums}
+#q601 .q603-stats.three .q603-stat{padding:9px;gap:4px}
+#q601 .q603-stats.three .q603-stat strong{font-size:clamp(16px,2vw,22px)}

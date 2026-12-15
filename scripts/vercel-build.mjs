@@ -16,6 +16,10 @@ if(preview){
  run('test-direct-oauth.mjs');
  run('test-theme-v6011.mjs');
  run('test-wiring-v6013.mjs');
+ process.env.QUIZHEX_SMOKE='1';
+ run('test-workspaces-v601.mjs');
+ run('test-career-v603.mjs');
+ delete process.env.QUIZHEX_SMOKE;
  console.log('Fast preview checks passed; full regression suite is required for release.');
 }else run('scripts/test-all.mjs');
 console.log('QuizHex validation completed in '+Math.round((Date.now()-start)/1000)+'s');

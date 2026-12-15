@@ -104,3 +104,17 @@
 #q601 .q614-custom[hidden]{display:none!important}
 #q601 .q614-custom input[type=color]{width:64px;height:44px;padding:3px;cursor:pointer}
 @media(max-width:680px){#q601 .q614-appearance .ws-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+
+/* V60.15 — cosmetics collection and purchase hierarchy. */
+#q601 .q615-filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,230px);gap:12px;align-items:start}
+#q601 .q615-categories button{min-height:44px}
+#q601 .q615-count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+#q601 .q615-balance{display:grid;gap:2px;text-align:right}
+#q601 .q615-balance small{font-size:12px;font-weight:650;color:#fff}
+#q601 .q601-item{padding:16px;gap:10px;box-shadow:none}
+#q601 .q601-item[data-equipped=true]{border:2px solid var(--green)}
+#q601 .q601-item .q601-art{padding:28px 8px 10px;min-height:132px}
+#q601 .q601-item .q601-state{font-weight:700;max-width:calc(100% - 16px)}
+#q601 .q601-item button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#q601 .q601-items>.empty{grid-column:1/-1;padding:18px}
+@media(max-width:680px){#q601 .q615-filter{grid-template-columns:minmax(0,1fr)}#q601 .q601-item{padding:10px}#q601 .q601-item .q601-art{min-height:110px}}

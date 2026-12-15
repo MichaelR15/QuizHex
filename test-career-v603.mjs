@@ -4,7 +4,7 @@ import path from 'node:path';
 import chromium from '@sparticuz/chromium';
 import {chromium as pw} from 'playwright-core';
 const root=path.resolve('public'),exe=await chromium.executablePath();
-for(const width of [1440,390,320]){
+for(const width of process.env.QUIZHEX_SMOKE==='1'?[390]:[1440,390,320]){
 const browser=await pw.launch({executablePath:exe,headless:true,args:chromium.args});
 try{
 const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}),errors=[],writes=[];
@@ -19,7 +19,7 @@ await page.evaluate(()=>QuizHexV603.openCareer());await page.locator('#q601').ge
 await page.evaluate(()=>{cloudProfile={displayName:'QA',publicId:'0123456789abcdef0123456789abcdef'};QuizHexV603.openCareer()});
 await page.locator('#q601 .q603-rank-hero').waitFor();await page.locator('[data-career-tab=ranks]').click();assert.equal(await page.locator('.q603-rank-tile').count(),10);assert.equal(await page.locator('.q603-rank-tile[data-current=true]').getAttribute('data-rank'),'3');
 await page.locator('[data-career-tab=mastery]').click();await page.locator('#q601').getByText('Skilled',{exact:true}).waitFor();await page.locator('[data-career-tab=rivals]').click();await page.locator('#q601').getByText('Tester',{exact:true}).waitFor();
-await page.locator('[data-career-tab=badges]').click();await page.locator('#q601').getByRole('checkbox',{name:'First win'}).check();await page.locator('#q601').getByRole('button',{name:'Save showcase'}).click();await page.waitForTimeout(100);assert.deepEqual(writes.at(-1),{action:'showcase',ids:['first'],publish:false});
+await page.locator('[data-career-tab=badges]').click();await page.locator('#q601').getByRole('checkbox',{name:'First win'}).check();await page.locator('[data-career-tab=ranks]').click();assert.equal(await page.locator('.q603-rank-tile[data-unlocked=true]').count(),4);await page.locator('[data-career-tab=badges]').click();assert.ok(await page.locator('#q601').getByRole('checkbox',{name:'First win'}).isChecked());await page.locator('#q601').getByRole('button',{name:'Save showcase'}).click();await page.waitForTimeout(100);assert.deepEqual(writes.at(-1),{action:'showcase',ids:['first'],publish:false});
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));assert.deepEqual(errors,[]);console.log(width+'px: announcement, profile tools, career rank gallery, mastery, rivals and showcase API contract passed');
 }finally{await browser.close()}
 }
