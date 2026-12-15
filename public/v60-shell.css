@@ -1,8 +1,7 @@
 /* V60 shell: original theme tokens, independent page components. */
 #q60{display:grid;gap:24px;min-width:0;padding:0 0 24px;color:var(--ink);--r:18px;--shadow:0 3px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
 body.q60-active main:not(.q54-page-open):has(#landing:not(.hidden))>header,body.q60-active main:not(.q54-page-open):has(#landing:not(.hidden))>#landing{display:none}
-body.q60-native main:not(.q54-page-open):has(#landing:not(.hidden))>#landing{display:block}
-body.q60-native #landing>.qc-home-nav,body.q60-active main:has(#landing.hidden) #q60,body.q60-active main.q54-page-open #q60-view,body.q60-active main.q54-page-open #q60-nav,#q60-view[hidden]{display:none}
+body.q60-active main:has(#landing.hidden) #q60,body.q60-active main.q54-page-open #q60-view,body.q60-active main.q54-page-open #q60-nav,#q60-view[hidden]{display:none}
 #q60 *{box-sizing:border-box}#q60 :is(h1,h2,h3,p){margin:0}
 #q60 h1{font-size:clamp(28px,4vw,38px);font-weight:900;line-height:1.15;letter-spacing:-.035em}#q60 h2{font-size:23px;line-height:1.25}#q60 h3{font-size:18px;line-height:1.3}#q60 p{font-size:14px;line-height:1.5;color:var(--muted)}
 #q60 button,#q60-room button{min-height:44px;max-width:100%;font-weight:800;white-space:normal}
@@ -17,7 +16,7 @@ body.q60-native #landing>.qc-home-nav,body.q60-active main:has(#landing.hidden) 
 #q60-view{display:grid;gap:22px;min-width:0}
 #q60 .title,#q60 .section{display:grid;gap:10px;min-width:0}
 #q60 .hero{background:linear-gradient(120deg,var(--q22-stage-a),var(--q22-stage-b));border-radius:var(--r);padding:24px;color:white;box-shadow:0 4px 0 color-mix(in srgb,var(--q22-edge) 55%,transparent);display:grid;grid-template-columns:1fr 1.4fr;gap:20px;align-items:center}
-#q60 .hero p,#q60 .feature p,#q60 .daily p,#q60 .player p{color:#fff}
+#q60 .hero p,#q60 .feature p,#q60 .daily p{color:#fff}
 #q60 .intro,#q60 .launch{display:grid;gap:9px}#q60 .kicker{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--q22-spark)}
 #q60 .join{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 #q60 input,#q60 select,#q60-room input{min-height:44px;width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink)}
@@ -39,7 +38,7 @@ body.q60-native #landing>.qc-home-nav,body.q60-active main:has(#landing.hidden) 
 #q60 .filter{display:flex;gap:10px;flex-wrap:wrap}#q60 .filter input{flex:2 1 220px}#q60 .filter select{flex:1 1 150px}
 #q60 .pack{padding:0}#q60 .pack-art{width:100%;min-height:68px;background:linear-gradient(120deg,var(--q22-stage-a),var(--q22-stage-b));display:flex;align-items:center;justify-content:space-between;padding:12px 15px;color:white}#q60 .pack-art svg{width:30px;height:30px}#q60 .pack-art button{background:#ffffff28;color:white;border:1px solid #ffffff50;box-shadow:none;padding:7px}
 #q60 .pack-body{padding:15px;display:flex;flex-direction:column;gap:10px;flex:1;width:100%}#q60 .pack-body>button{background:none;color:var(--ink);box-shadow:none;border:0;padding:0;justify-content:flex-start;text-align:left;font-size:18px}
-#q60 .player{background:linear-gradient(120deg,var(--q22-stage-a),var(--q22-stage-b));color:white;border-radius:var(--r);padding:24px;display:grid;gap:15px;box-shadow:0 3px 0 #30224460}
+#q60 .player{border-radius:var(--r);padding:24px;display:grid}
 #q60 .identity{display:flex;gap:14px;align-items:center;min-width:0}#q60 .identity img{width:64px;height:64px;border-radius:14px;object-fit:cover}#q60 .identity .q52-shield{width:64px;height:74px;margin-left:auto}
 #q60 .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#q60 .metric{padding:13px;background:#ffffff18;border:1px solid #ffffff30;border-radius:12px;display:grid;gap:5px}#q60 .metric strong{font-size:22px;overflow-wrap:anywhere}
 #q60 .empty{padding:20px;background:var(--soft);border:1px dashed var(--line);border-radius:14px}#q60 .notice{font-size:12px;color:var(--muted)}
@@ -85,7 +84,7 @@ body.q60-native #landing>.qc-home-nav,body.q60-active main:has(#landing.hidden) 
 @media(min-width:1001px){
   #q60 .cards.featured{grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr))}
   #q60 .cards.featured>.card{min-height:200px}
-  #q60 .hero .launch{max-width:560px;justify-self:stretch}
+  #q60 .hero .launch{justify-self:stretch}
 }
 @media(max-width:680px){
   #q60{gap:18px;--q606-pad:16px;--q606-gap:12px;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
@@ -161,7 +160,6 @@ body.q60-native #landing>.qc-home-nav,body.q60-active main:has(#landing.hidden) 
 #q60 .player .metric[data-metric=rank]{background:linear-gradient(125deg,#292b32,color-mix(in srgb,var(--rank-tone,#8c929d) 32%,#202229));color:#fff;border-color:transparent;grid-template-columns:minmax(0,1fr)}
 #q60 .player .metric[data-metric=rank]:has(.q52-shield){grid-template-columns:44px minmax(0,1fr);column-gap:10px}
 #q60 .player .metric[data-metric=rank] .q52-shield{width:44px;height:52px;grid-column:1;grid-row:1/3;align-self:center}
-#q60 .player .metric[data-metric=rank] small{color:#eee6ff}
 #q60 .player .metric[data-metric=rank] strong{font-size:clamp(17px,2vw,24px)}
 #q60 .player .actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 #q60 .player .actions button{min-width:0}
@@ -196,7 +194,7 @@ body.q60-native #landing>.qc-home-nav,body.q60-active main:has(#landing.hidden) 
 #q60 .player .metric[data-metric=rank] strong{color:#fff}
 
 /* V60.22 — shared visual rhythm, stable header and theme-aware focus. */
-#q60{--shadow:0 2px 0 color-mix(in srgb,var(--ink) 9%,transparent);--q622-gap:clamp(12px,1.4vw,18px)}
+#q60{--shadow:0 2px 0 color-mix(in srgb,var(--ink) 9%,transparent)}
 #q60>.head{gap:12px 16px;align-items:center}
 #q60>.head>.logo{white-space:nowrap}
 #q60>.head>.account{justify-content:flex-end}
@@ -214,7 +212,6 @@ body.q60-native #landing>.qc-home-nav,body.q60-active main:has(#landing.hidden) 
 #q60 .player .actions>button{overflow-wrap:anywhere}
 #q60 .hero summary{min-height:44px}
 #q60 .hero .join input{letter-spacing:.06em}
-#q60 .hero .launch{max-width:none}
 #q60 .notice{padding-top:10px;border-top:1px solid var(--line)}
 #q60 :is(button,a,input,select,summary):focus-visible,#q60-room :is(button,input,select,summary):focus-visible{outline-color:var(--ink);outline-width:2px;outline-offset:3px}
 #q60 :is(.hero,.feature,.daily,.pack-art,.ws-hero) :is(button,a,input,select,summary):focus-visible{outline-color:#fff}
@@ -251,3 +248,6 @@ body.q60-native #landing>.qc-home-nav,body.q60-active main:has(#landing.hidden) 
  #q60 .player .metric strong{font-size:21px}
  #q60 .player .metric[data-metric=rank] strong{font-size:20px}
 }
+
+/* V60.23 — use selected local avatar without rebuilding profile controls. */
+#q60 .identity .q623-avatar{font-size:34px;line-height:1}

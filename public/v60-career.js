@@ -56,7 +56,6 @@ function enhance(){
  // Friends & requests already has its own Social card; avoid duplicating the action.
  if(q('#q60-nav [data-route=home][aria-current=page]')&&!q('.q603-home-tools',view)){const r=box('div','q603-home-tools',direct(T('Solo practice','Einzeltraining'),()=>q17Config(),'target'),direct(T('Public games','Öffentliche Spiele'),()=>QuizHexHub.open('play'),'users'),direct(T('What’s new','Was ist neu'),()=>q30Open(true),'star'));view.append(r)}
 }
-let scheduled=false;function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;enhance()})}
-new MutationObserver(schedule).observe(view,{childList:true,subtree:true});schedule();
+view.addEventListener('quizhex:v60-rendered',enhance);enhance();
 window.QuizHexV603=Object.freeze({openCareer:careerOpen,version:'60.3'});
 })();
