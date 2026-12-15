@@ -40,6 +40,7 @@ const palette=await page.evaluate(async()=>{
 assert.ok(new Set(Object.values(palette.styles)).size>=5,'preset themes must recolour the board');
 assert.notEqual(palette.first,palette.second,'custom accent changes must recolour the board');
 assert.ok(palette.same);
+const artGeometry=await page.evaluate(()=>[...document.querySelectorAll('.q61-art > .q61-illustration,.q61-art > .q61-map-preview')].map(n=>{const a=n.parentElement.getBoundingClientRect(),b=n.getBoundingClientRect();return b.top>=a.top-1&&b.left>=a.left-1&&b.bottom<=a.bottom+1&&b.right<=a.right+1&&b.width>0&&b.height>0}));assert.ok(artGeometry.length>=5&&artGeometry.every(Boolean),'illustrations and map thumbnails must fit within their art viewport');
 
 const nav=k=>page.locator('#q60-nav [data-route='+k+']');
 const overflow=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));
