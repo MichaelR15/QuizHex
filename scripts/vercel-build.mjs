@@ -21,6 +21,7 @@ if(preview){
  run('test-career-v603.mjs');
  run('test-social-v604.mjs');
  run('test-voting-v6017.mjs');
+ run('test-map-preview-v605.mjs');
  delete process.env.QUIZHEX_SMOKE;
  console.log('Fast preview checks passed; full regression suite is required for release.');
 }else run('scripts/test-all.mjs');

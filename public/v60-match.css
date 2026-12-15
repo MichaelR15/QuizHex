@@ -100,3 +100,16 @@ body.q60-active #q17Dialog:has(.q34-wrap[data-q605-phase=lobby]){width:min(1240p
 #qh36Hub .q617-room-count{font-variant-numeric:tabular-nums;color:var(--muted)}
 #qh36Hub .qh51-options button[aria-pressed=true]{background:color-mix(in srgb,var(--green) 18%,var(--white));color:var(--ink)}
 @media(max-width:680px){.q602-party-main{grid-column:1;grid-row:1}.q602-party-roster{grid-column:1;grid-row:2}body.q60-active #qh36Hub .qh36-tabs button{min-width:0;flex:1 1 40%}.q602-party-main .qh51-options button{min-height:60px}}
+
+/* V60.18 — map discovery and capture usability, existing hex renderer unchanged. */
+#q17Dialog.q602-conquest-config .q602-map-section{grid-column:1/-1;min-width:0;display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--white)}
+#q17Dialog .q618-map-filters{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}
+#q17Dialog .q618-map-filters :is(input,select){min-width:0;width:100%;min-height:44px;margin:0}
+#q17Dialog .q618-map-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#q17Dialog .q618-map-count,#q17Dialog .q618-map-empty{font-size:13px;color:var(--muted)}
+#q17Dialog .q618-map-empty[hidden],#q17Dialog .q618-capture-hint[hidden]{display:none!important}
+#q17Dialog .q618-capture-hint{margin:0;padding:9px 12px;background:var(--soft);border-radius:9px;color:var(--ink);font-size:13px}
+#q17Dialog .q35-map .q33-mapbar button{min-height:44px;min-width:44px}
+#q17Dialog .q35-map .q33-mapbar>div{flex-wrap:wrap}
+#q17Dialog .q35-map .q33-cell.is-legal:focus-visible .q33-land{stroke:#fff;stroke-width:3}
+@media(max-width:680px){#q17Dialog.q602-conquest-config .q602-map-section{padding:10px}#q17Dialog .q618-map-filters{grid-template-columns:minmax(0,1fr)}#q17Dialog .q35-map .q33-mapbar>div{gap:5px}#q17Dialog .q34-capture-screen{gap:8px}}
