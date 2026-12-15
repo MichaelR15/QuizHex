@@ -5,7 +5,7 @@ import chromium from '@sparticuz/chromium';
 import {chromium as pw} from 'playwright-core';
 import * as P from './lib/progression.js';
 const root=path.resolve('public'),exe=await chromium.executablePath();
-for(const width of [1440,390,320]){
+for(const width of [1440,1024,768,390,320]){
 const browser=await pw.launch({executablePath:exe,headless:true,args:chromium.args});
 try{const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}),errors=[],ledger=P.fresh('test',Date.now());ledger.coins=100;
 page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
@@ -17,8 +17,15 @@ await page.evaluate(()=>QuizHexV60Workspaces.openRewards('shop'));const fox=ws.l
 await page.locator('#q60-nav [data-route=library]').click();await page.locator('#q60-view button').filter({hasText:/^Create quiz$/}).click();await ws.getByText('Start from scratch',{exact:true}).waitFor();await ws.locator('.ws-panel').filter({hasText:'Start from scratch'}).getByRole('button',{name:'Open',exact:true}).click();
 await ws.getByRole('textbox',{name:'English title',exact:true}).fill('Sample quiz');await ws.getByRole('textbox',{name:'Deutscher Titel',exact:true}).fill('Beispiel');await ws.getByRole('textbox',{name:'Question',exact:true}).fill('What is 2 + 2?');for(const [name,v] of [['Correct answer','4'],['Incorrect answer 1','3'],['Incorrect answer 2','5'],['Incorrect answer 3','6']])await ws.getByRole('textbox',{name,exact:true}).fill(v);
 await ws.locator('[data-tab=de]').click();await ws.getByRole('textbox',{name:'Question',exact:true}).fill('Was ist 2 + 2?');for(const [name,v] of [['Correct answer','4'],['Incorrect answer 1','3'],['Incorrect answer 2','5'],['Incorrect answer 3','6']])await ws.getByRole('textbox',{name,exact:true}).fill(v);
-await ws.locator('.ws-preview').getByText('Was ist 2 + 2?',{exact:true}).waitFor();await over();await ws.locator('#q601-apply').click();await page.waitForFunction(()=>q26Draft?.title==='Sample quiz');await page.evaluate(()=>q17Close());
+await ws.locator('.ws-preview').getByText('Was ist 2 + 2?',{exact:true}).waitFor();await over();
+const editorCols=await ws.locator('.ws-editor').evaluate(e=>getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length);
+assert.equal(editorCols,width<=800?1:width<=1050?2:3,'editor columns must adapt to tablet and mobile widths');
+const questionActions=await ws.locator('.ws-question button:not(:first-child)').evaluateAll(buttons=>buttons.map(b=>({width:b.getBoundingClientRect().width,height:b.getBoundingClientRect().height})));
+assert.ok(questionActions.every(b=>b.width>=43&&b.height>=43),'question action targets must be at least 44px');
+await ws.locator('#q601-apply').click();await page.waitForFunction(()=>q26Draft?.title==='Sample quiz');await page.evaluate(()=>q17Close());
 await page.locator('#q60-nav [data-route=profile]').click();await page.locator('#q60-view .player').waitFor();await page.locator('#q60-view .player button').filter({hasText:/^Settings$/}).click();await ws.getByRole('heading',{name:'Settings',exact:true}).waitFor();await ws.locator('[data-theme=ocean]').click();assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'ocean');await ws.getByRole('combobox',{name:'Default question timer'}).selectOption('30');assert.equal(await page.evaluate(()=>profile.duration),30);await over();
+if(width<=680){assert.equal(await ws.locator('.ws-grid.two').evaluate(e=>getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length),1,'phone settings must be a single column')}
+
 assert.deepEqual(errors,[]);console.log(width+'px: real reward purchase/equip, locker, manual bilingual editor, draft handoff and persisted settings passed');
 }finally{await browser.close()}
 }
