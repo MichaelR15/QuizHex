@@ -83,7 +83,12 @@ await page.goBack();await page.locator('#q60-view .player').waitFor();
 assert.equal(await nav('profile').getAttribute('aria-current'),'page');
 await page.goForward();await page.locator('#q60-view .hero').waitFor();
 assert.equal(await nav('home').getAttribute('aria-current'),'page');
-if(width===390&&language==='de'){
+assert.deepEqual(errors,[]);console.log(width+'px '+language+' '+theme+': V62 tabletop artwork, shell routes, room options, favourites and library passed');
+}finally{await browser.close()}
+}
+
+{
+const browser=await pw.launch({executablePath:exe,headless:true,args:chromium.args}),width=390,errors=[];try{
  // A new visitor must never see the normal rewards shortcut during onboarding.
  const fresh=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});fresh.on('pageerror',e=>errors.push(e.message));await fresh.route('**/*',async r=>{const u=new URL(r.request().url());if(u.pathname.startsWith('/api/'))return r.fulfill({json:{rooms:[],profile:null,configured:true,quizzes:[],friends:[],entries:[],drafts:{},collections:{},ok:true}});const f=path.resolve(root,'.'+(u.pathname==='/'?'/index.html':u.pathname));if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f});return r.fulfill({status:404,body:''})});await fresh.goto('https://quizhex.vercel.app/v62.html');
  await fresh.locator('#profileDialog[open] [data-q610-lang=de]').waitFor();
@@ -95,8 +100,6 @@ if(width===390&&language==='de'){
  assert.equal(await fresh.locator('#profileDialog .q39-profile-link:visible').count(),0);
  assert.ok(await fresh.locator('#profileDialog .q610-step').isVisible());
  await fresh.locator('#profileForm button[type=submit]').click();await fresh.locator('#profileDialog').waitFor({state:'hidden'});
- assert.ok(await fresh.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));await fresh.close();
-}
-assert.deepEqual(errors,[]);console.log(width+'px '+language+' '+theme+': V62 tabletop artwork, shell routes, room options, favourites and library passed');
+ assert.ok(await fresh.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));assert.deepEqual(errors,[]);console.log('390px V62 fresh guest: all onboarding stages and reward shortcut isolation passed');
 }finally{await browser.close()}
 }
