@@ -14,7 +14,7 @@ await page.goto('https://quizhex.vercel.app/v60.html');
 await page.locator('#q60-view .hero').waitFor();
 const nav=k=>page.locator('#q60-nav [data-route='+k+']');
 const overflow=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));
-assert.equal(await page.locator('#q60-nav button').count(),5);await overflow();
+assert.equal(await page.locator('#q60-nav button').count(),5);await overflow();const header=await page.locator('#q60>.head').evaluate(h=>{const a=h.getBoundingClientRect(),controls=[...h.querySelectorAll('.account>button:not(.q602-party-chip)')].map(b=>b.getBoundingClientRect());return {count:controls.length,inside:controls.every(b=>b.left>=a.left-1&&b.right<=a.right+1&&b.height>=43),overlap:controls.some((x,i)=>controls.slice(i+1).some(y=>x.left<y.right-1&&x.right>y.left+1&&x.top<y.bottom-1&&x.bottom>y.top+1))}});assert.equal(header.count,3);assert.ok(header.inside&&!header.overlap,'account controls must stay in the header without overlap');
 await page.evaluate(()=>{window.__originalGamesNav=document.querySelector('#q60-nav [data-route=games]')});
 
 await page.locator('#q60-view .hero button').filter({hasText:/Create room|Raum erstellen/}).click();await page.locator('#q60-room[open]').waitFor();assert.equal(await page.locator('#q60-room input[name=kind]:checked').inputValue(),'vote');await page.locator('#q60-room input[value=classic]').check();assert.ok(await page.locator('#q60-room details').isVisible());await page.keyboard.press('Escape');
@@ -35,7 +35,7 @@ if(width<=520){const cols=await page.locator('#q60-library-grid').evaluate(e=>ge
 
 await nav('social').click();assert.equal(await page.locator('#q60-view article').count(),5);await overflow();
 await nav('profile').click();await page.locator('#q60-view .player').waitFor();await overflow();
-assert.equal(await page.locator('#q60-view .player .metric[data-metric=rank]').count(),1);
+assert.equal(await page.locator('#q60-view .player .metric[data-metric=rank]').count(),1);assert.ok(await page.locator('#q60-view .player').evaluate(p=>{const a=p.getBoundingClientRect();return [...p.querySelectorAll('.metric,.actions button')].every(b=>{const r=b.getBoundingClientRect();return r.left>=a.left-1&&r.right<=a.right+1})}),'profile metric and button containment');
 const optionsButton=page.locator('#q60 .q609-options');await optionsButton.click();
 await page.locator('#q601 .ws-theme-grid').waitFor();
 assert.ok(await page.locator('#q601 .ws-theme-grid button').count()>=6);

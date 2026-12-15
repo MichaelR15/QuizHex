@@ -194,3 +194,60 @@ body.q60-native #landing>.qc-home-nav,body.q60-active main:has(#landing.hidden) 
 #q60 .q614-xp-caption:empty,#q60 .q614-country:empty,#q60 .q603-profile-xp[hidden]{display:none!important}
 #q60 .q614-country{font-size:13px}
 #q60 .player .metric[data-metric=rank] strong{color:#fff}
+
+/* V60.22 — shared visual rhythm, stable header and theme-aware focus. */
+#q60{--shadow:0 2px 0 color-mix(in srgb,var(--ink) 9%,transparent);--q622-gap:clamp(12px,1.4vw,18px)}
+#q60>.head{gap:12px 16px;align-items:center}
+#q60>.head>.logo{white-space:nowrap}
+#q60>.head>.account{justify-content:flex-end}
+#q60>.head>.account>button{line-height:1.25;min-width:0;gap:6px}
+#q60>.head>.account>button[data-account-control=profile]{max-width:180px;overflow-wrap:anywhere}
+#q60 .card{box-shadow:var(--shadow)}
+#q60 .card:not(.feature):not(.daily):hover{border-color:color-mix(in srgb,var(--green) 48%,var(--line))}
+#q60 .card>.actions,#q60 .pack-body>.actions{padding-top:8px}
+#q60 .pack-body>button{line-height:1.2;min-height:44px;overflow-wrap:anywhere}
+#q60 .badge{flex:none}
+#q60 .heading{min-height:44px}
+#q60 .heading>button{text-align:right}
+#q60 .player .metric{min-width:0}
+#q60 .player .metric[data-metric=rank] small{color:#f1f2f6}
+#q60 .player .actions>button{overflow-wrap:anywhere}
+#q60 .hero summary{min-height:44px}
+#q60 .hero .join input{letter-spacing:.06em}
+#q60 .hero .launch{max-width:none}
+#q60 .notice{padding-top:10px;border-top:1px solid var(--line)}
+#q60 :is(button,a,input,select,summary):focus-visible,#q60-room :is(button,input,select,summary):focus-visible{outline-color:var(--ink);outline-width:2px;outline-offset:3px}
+#q60 :is(.hero,.feature,.daily,.pack-art,.ws-hero) :is(button,a,input,select,summary):focus-visible{outline-color:#fff}
+#q60-nav button[aria-current=page]{box-shadow:0 2px 0 color-mix(in srgb,var(--q22-edge) 35%,transparent)}
+#q60 .q603-profile-xp{margin:0;width:100%}
+@media(min-width:681px) and (max-width:1199px){
+ #q60>.head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo account" "nav nav"}
+ #q60>.head>.logo{grid-area:logo}
+ #q60>.head>.account{grid-area:account;margin-left:0}
+ #q60-nav{grid-area:nav;width:100%;justify-content:space-between}
+ #q60-nav button{flex:1 1 0}
+}
+@media(min-width:1200px){
+ #q60>.head{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,auto)}
+ #q60-nav{justify-self:stretch;min-width:0}
+ #q60-nav button{flex:1 1 0;min-width:0;padding-inline:8px}
+}
+@media(max-width:680px){
+ #q60{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))}
+ #q60>.head>.account{gap:6px}
+ #q60-nav{box-shadow:0 -3px 14px color-mix(in srgb,var(--ink) 14%,transparent)}
+ #q60-nav button{gap:5px;min-height:54px}
+ #q60 .hero .actions>button{min-height:48px}
+ #q60 .section{gap:12px}
+ #q60 .heading>h2{flex:1 1 160px}
+ #q60 .heading>button{min-width:0;flex:0 1 auto}
+}
+@media(max-width:520px){
+ #q60>.head>.account{width:100%;max-width:100%;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #q60>.head>.account>button{max-width:none!important;width:100%;padding:7px 5px;overflow-wrap:anywhere;font-size:12px}
+ #q60>.head>.account>button .qh-icon{width:17px;height:17px}
+ #q60>.head>.account>.q602-party-chip{grid-column:1/-1}
+ #q60 .card:not([data-mode])>.actions{align-items:stretch}
+ #q60 .player .metric strong{font-size:21px}
+ #q60 .player .metric[data-metric=rank] strong{font-size:20px}
+}

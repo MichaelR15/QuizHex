@@ -142,3 +142,26 @@
 #q601 .q620-avatars button{min-height:44px;font-size:24px;padding:5px;box-shadow:none}
 #q601 .q620-avatars button[aria-pressed=true]{outline:2px solid var(--green);outline-offset:-2px}
 @media(max-width:680px){#q601 .q620-local-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V60.22 — consistent workspace surfaces and accessible controls. */
+#q601 .ws-head{padding-bottom:12px;border-bottom:1px solid var(--line)}
+#q601 .ws-panel{box-shadow:var(--shadow);align-content:start;overflow-wrap:anywhere}
+#q601 .ws-panel>h3{padding-bottom:2px}
+#q601 .ws-setting-row{gap:12px}
+#q601 .ws-setting-row>span{line-height:1.35}
+#q601 .ws-setting-row input[type=checkbox]{min-width:24px;width:24px;height:24px;margin:10px 4px}
+#q601 .ws-tabs button{padding-inline:13px}
+#q601 .ws-actions>button{white-space:normal;overflow-wrap:anywhere}
+#q601 .ws-theme-grid{align-items:stretch}
+#q601 .ws-theme{align-content:start}
+#q601 .q614-appearance .ws-theme{min-height:96px}
+#q601 .ws-question-list{overscroll-behavior:contain;scrollbar-gutter:stable}
+#q601 .q601-item .q601-state{line-height:1.25}
+@media(max-width:520px){
+ #q601 .ws-head>div{flex:1 1 150px}
+ #q601 .ws-head h1{font-size:25px}
+ #q601 .ws-head p{font-size:13px}
+ #q601 .ws-panel{padding:16px}
+ #q601 .ws-tabs button{padding-inline:9px}
+ #q601 .q620-avatars{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

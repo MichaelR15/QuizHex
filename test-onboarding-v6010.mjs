@@ -4,9 +4,9 @@ import path from 'node:path';
 import chromium from '@sparticuz/chromium';
 import {chromium as pw} from 'playwright-core';
 const root=path.resolve('public'),exe=await chromium.executablePath();
-const browser=await pw.launch({executablePath:exe,headless:true,args:chromium.args});
-try{
- for(const [width,language,entry,oauth] of (process.env.QUIZHEX_SMOKE==='1'?[[320,'de','/v60.html',false],[390,'de','/v60.html',true]]:[[1440,'en','/v60.html',false],[390,'de','/',false],[320,'de','/v60.html',false],[390,'de','/v60.html',true]])){
+for(const [width,language,entry,oauth] of (process.env.QUIZHEX_SMOKE==='1'?[[320,'de','/v60.html',false],[390,'de','/v60.html',true]]:[[1440,'en','/v60.html',false],[390,'de','/',false],[320,'de','/v60.html',false],[390,'de','/v60.html',true]])){
+ const browser=await pw.launch({executablePath:exe,headless:true,args:chromium.args});
+ try{
   const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'}),errors=[],writes=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>{localStorage.setItem('qc:last-major-update','99')});
@@ -45,6 +45,5 @@ try{
   if(oauth){await page.waitForFunction(()=>!sessionStorage.getItem('qh:onboarding:discord'));assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('kiez-profile')).name),'Discord QA')}
   assert.deepEqual(errors,[]);
   console.log(width+'px '+language+' '+entry+': '+(oauth?'mocked Discord return':'guest onboarding')+' passed');
-  await page.close();
- }
-}finally{await browser.close()}
+ }finally{await browser.close()}
+}
