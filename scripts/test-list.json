@@ -67,5 +67,6 @@
   "test-wiring-v6013.mjs",
   "test-voting-v6017.mjs",
   "test-interactive-v6019.mjs",
-  "test-tabletop-v61.mjs"
+  "test-tabletop-v61.mjs",
+  "test-tabletop-v62.mjs"
 ]
