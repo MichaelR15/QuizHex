@@ -173,3 +173,13 @@ body.q61 #q60 .q61-art>.q61-map-preview{padding:8px}
 /* One release link on Home; keep feedback available without a stale build label. */
 body.q61:has(#q60[data-route=home]) #foot .q30-footer-link{display:none}
 body.q61 #qh35SupportBar>span{display:none}
+/* For cool/custom themes primary actions follow the chosen accent, not a fixed
+   gold CTA. Solar Flare retains its complementary warm yellow actions. */
+:root:not([data-theme=sunset]) body.q61 #q60 .gold,
+:root:not([data-theme=sunset]) body.q61 #q60-room .gold{background:var(--green);color:var(--button-text);border:1px solid color-mix(in srgb,var(--green) 80%,var(--line));box-shadow:none}
+body.q61 #q601 .q614-settings>.ws-panel:first-child{grid-column:1/-1}
+@media(min-width:851px){
+ body.q61 #q601 .q614-settings>.ws-panel:first-child{grid-template-columns:minmax(0,1.15fr) repeat(2,minmax(0,1fr));align-items:center;gap:12px}
+ body.q61 #q601 .q614-settings>.ws-panel:first-child>h3{grid-column:1/-1}
+ body.q61 #q601 .q614-settings>.ws-panel:first-child>button{min-width:0}
+}
