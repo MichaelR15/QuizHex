@@ -18,6 +18,17 @@ if(width>=1200){const hs=await page.locator('.q55-launch .qc-home-grid>.panel').
 assert.equal(await page.locator('.q57-multiplayer>.q47-live').count(),1);await page.locator('.q57-multiplayer>.q47-live>summary').click();assert.ok(await page.locator('.q57-multiplayer>.q47-live').evaluate(e=>e.open));await page.locator('.q57-multiplayer>.q47-live>summary').click();
 assert.equal(await page.locator('.q20-mode-card.daily .q573-streak').count(),1);assert.equal(await page.locator('#foot .q573-build').textContent(),'V57.3');
 for(const id of ['join','create','q51VotingRoom'])assert.equal(await page.locator('#'+id).count(),1);
+const options=page.locator('main>header .q41-more');
+await options.locator('summary').click();
+const menu=options.locator('.q41-more-list');
+assert.ok(await menu.evaluate(e=>{const r=e.getBoundingClientRect(),p=document.elementFromPoint(r.left+r.width/2,r.top+16);return r.width>0&&!!p&&e.contains(p)}),'open options must be on top immediately');
+await menu.locator('#theme').click();
+await menu.locator('#themeMenu:not([hidden]) .theme-item').first().waitFor();
+assert.ok(await menu.locator('#themeMenu').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.closest('.q41-more-list').getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.width>=b.width-30}),'theme list fits the options panel');
+await menu.locator('#themeMenu [data-theme-choice=light]').click();
+assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'light');
+if(await options.evaluate(e=>e.open))await options.locator('summary').click();
+
 await page.locator('.q30-footer-link').click();await page.locator('#q30Update[open]').waitFor();assert.ok(await page.locator('#q30Update .q30-feature').count()>=14);await page.locator('#q30Update .q30-close').click();
 assert.deepEqual(errors,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));console.log(width+'px '+language+' '+theme+': section order, card icon alignment, room panel geometry, public room browser, streak and release announcement passed');
 }finally{await browser.close()}
