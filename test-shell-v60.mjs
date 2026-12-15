@@ -4,7 +4,7 @@ import path from 'node:path';
 import chromium from '@sparticuz/chromium';
 import {chromium as pw} from 'playwright-core';
 const root=path.resolve('public'),exe=await chromium.executablePath();
-for(const [width,language,theme] of [[1440,'en','light'],[1024,'de','ocean'],[390,'en','light'],[320,'de','midnight']]){
+for(const [width,language,theme] of (process.env.QUIZHEX_SMOKE==='1'?[[320,'de','midnight']]:[[1440,'en','light'],[1024,'de','ocean'],[390,'en','light'],[320,'de','midnight']])){
 const browser=await pw.launch({executablePath:exe,headless:true,args:chromium.args});
 try{
 const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -43,6 +43,7 @@ assert.ok(await page.locator('#q601').evaluate(e=>!e.closest('dialog')),'options
 await page.locator('#q601 .ws-head button').click();
 await page.locator('#q601').waitFor({state:'hidden'});
 await overflow();
+await page.evaluate(()=>{location.hash='settings'});await page.locator('#q601 .ws-theme-grid').waitFor();assert.equal(await page.evaluate(()=>location.hash),'#profile');assert.equal(await page.locator('#landing').isVisible(),false);const languageSelect=page.locator('#q601 select[aria-label="'+(language==='de'?'Sprache':'Language')+'"]');await languageSelect.selectOption(language==='de'?'en':'de');const other=language==='de'?'en':'de';await page.waitForFunction(l=>document.documentElement.lang===l,other);assert.equal(await page.locator('#q601 .ws-head h1').textContent(),other==='de'?'Einstellungen':'Settings');await page.locator('#q601 select[aria-label="'+(other==='de'?'Sprache':'Language')+'"]').selectOption(language);await page.locator('#q601 .ws-head button').click();await page.locator('#q601').waitFor({state:'hidden'});await page.evaluate(()=>{location.hash='profile-details'});await page.locator('#q601 .q620-local-stats').waitFor();assert.equal(await page.evaluate(()=>location.hash),'#profile');await page.locator('#q601 .ws-head button').click();await page.locator('#q601').waitFor({state:'hidden'});
 
 await nav('home').click();await page.locator('#q60-view .hero').waitFor();
 await page.goBack();await page.locator('#q60-view .player').waitFor();
