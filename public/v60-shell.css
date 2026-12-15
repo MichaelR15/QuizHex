@@ -102,9 +102,37 @@ body.q60-native #landing>.qc-home-nav,body.q60-active main:has(#landing.hidden) 
   #q60 .card[data-mode]>.actions>button:first-child .qh-icon{width:16px;height:16px}
 }
 @media(max-width:520px){
-  #q60-library-grid{grid-template-columns:minmax(0,1fr)}
-  #q60-library-grid .pack-body>.actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #q60 #q60-library-grid{grid-template-columns:minmax(0,1fr)}
+  #q60 #q60-library-grid .pack-body>.actions{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:370px){
-  #q60-library-grid .pack-body>.actions{grid-template-columns:minmax(0,1fr)}
+  #q60 #q60-library-grid .pack-body>.actions{grid-template-columns:minmax(0,1fr)}
+}
+
+/* V60.7 — responsive shell, retaining the five destinations and theme tokens. */
+#q60 .pack-art .favorite{width:44px;min-width:44px;min-height:44px;flex:none;padding:0}
+#q60 .heading>h2{min-width:0;overflow-wrap:anywhere}
+#q60 .heading>button{flex:none}
+#q60 .card .actions>button{overflow-wrap:anywhere}
+@media (min-width:681px) and (max-width:1000px){
+  #q60 .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
+  #q60 .hero .actions>*{flex:1 1 145px}
+  #q60 #q60-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px){
+  #q60-nav button{min-height:54px;line-height:1.2;overflow-wrap:anywhere}
+  #q60-nav button .qh-icon{width:20px;height:20px}
+  #q60 .head .account{gap:6px}
+  #q60 .player .identity{flex-wrap:wrap}
+  #q60 .player .identity>div{flex:1 1 100px}
+  #q60 .metrics{gap:6px}
+  #q60 .metric{padding:10px 8px}
+  #q60 .metric small{overflow-wrap:anywhere}
+  #q60-room{max-height:calc(100dvh - 24px);padding:18px;overscroll-behavior:contain}
+}
+@media (max-width:370px){
+  #q60 .hero .join{grid-template-columns:minmax(0,1fr)}
+  #q60 .hero .join button{width:100%}
+  #q60 .player .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #q60 .player .metrics>.metric:last-child{grid-column:1/-1}
 }
