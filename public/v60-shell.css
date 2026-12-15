@@ -305,3 +305,11 @@ body.q60-active main:has(#landing.hidden) #q60,body.q60-active main.q54-page-ope
 @media(max-width:680px){#q60 .hero .launch{padding:12px}#q60 .card[data-mode],#q60 .daily{min-height:190px}#q60 :is(.card[data-mode],.daily) .badge{width:44px;height:44px}#q60 .pack-art{min-height:82px}}
 @media(max-width:460px){#q60 .cards.featured,#q60 .cards.two{grid-template-columns:minmax(0,1fr)}}
 :root[data-motion=reduced] #q60 :is(.card[data-mode],.daily,.pack):hover{transform:none}
+
+
+/* V60.26 — preserve theme stage contract while retaining independent game accents. */
+#q60 .feature,#q60 .daily,#q60 .daily.map{background-image:linear-gradient(135deg,var(--q22-stage-a),var(--q22-stage-b))}
+#q60 .pack-art{background-image:linear-gradient(125deg,var(--q22-stage-a),var(--q22-stage-b))}
+#q60 .pack-art{border-bottom:5px solid var(--pack-a)}
+#q60 .pack-art>svg{filter:drop-shadow(0 2px 3px #0004)}
+#q60 :is(.feature,.daily)::before{background:radial-gradient(circle at 90% 5%,var(--game-pop),transparent 65%);opacity:.16}
