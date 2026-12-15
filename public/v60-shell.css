@@ -48,3 +48,63 @@ body.q60-native #landing>.qc-home-nav,body.q60-active main:has(#landing.hidden) 
 @media(max-width:680px){#q60{gap:16px;padding-bottom:80px}#q60 .logo{font-size:20px}#q60 .logo img{width:34px;height:34px}#q60 .account button{padding:7px 9px}#q60-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;border-radius:15px 15px 0 0;padding:5px 4px max(8px,env(safe-area-inset-bottom));box-shadow:0 -3px 15px #20163d22}#q60-nav button{flex-direction:column;font-size:11px;padding:6px 2px;gap:4px;min-width:0}#q60 .hero{grid-template-columns:1fr;padding:17px;gap:15px}#q60 .cards,#q60 .cards.two,#q60 .cards.featured{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#q60 .card{padding:14px;gap:8px}#q60 .pack{padding:0}#q60 .pack-body{padding:12px}#q60 .card h3{font-size:16px}#q60 .card p{font-size:13px}#q60 .card .actions{flex-direction:column;align-items:stretch}#q60 .card .actions>button{flex:auto}#q60 .player{padding:16px}#q60 .metric{padding:9px}#q60 .metric strong{font-size:17px}}
 @media(max-width:370px){#q60 .cards,#q60 .cards.two,#q60 .cards.featured{grid-template-columns:1fr}#q60 .account button{font-size:11px}}
 @media(prefers-reduced-motion:reduce){#q60 *,#q60-room *{animation:none!important;transition:none!important}}
+
+/* V60.6 — shell rhythm and action hierarchy. Keep the original arcade theme. */
+#q60{--q606-pad:clamp(18px,2vw,25px);--q606-gap:clamp(12px,1.4vw,18px);gap:clamp(20px,2.6vw,34px)}
+#q60>.head{padding-block:16px;border-bottom:1px solid var(--line)}
+#q60>.head>.logo{flex:none}
+#q60>.head>.account{min-width:0;max-width:100%;margin-left:auto}
+#q60>.head>.account>button{max-width:100%;overflow-wrap:anywhere}
+#q60-view{gap:clamp(22px,2.5vw,32px)}
+#q60 .section{gap:14px}
+#q60 .title{gap:6px}
+#q60 .cards{gap:var(--q606-gap)}
+#q60 .card{padding:var(--q606-pad);gap:12px}
+#q60 .card>p{max-width:65ch}
+#q60 .card>.actions{padding-top:6px}
+#q60 .card[data-mode]>.actions{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+#q60 .card[data-mode]>.actions:has(>.favorite){grid-template-columns:minmax(0,1fr) 44px}
+#q60 .card[data-mode]>.actions>.favorite{width:44px;min-width:44px;padding:0;flex:none}
+#q60 .card[data-mode]>.actions>button{min-width:0}
+#q60 .pack{padding:0;gap:0}
+#q60 .pack-art{min-height:76px;padding:12px var(--q606-pad)}
+#q60 .pack-body{padding:var(--q606-pad);gap:12px;min-width:0}
+#q60 .pack-body>.actions{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;padding-top:6px}
+#q60 .pack-body>.actions>button{min-width:0}
+#q60 .identity>div{min-width:0;overflow-wrap:anywhere}
+#q60 .hero{padding:clamp(20px,3vw,36px);gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+#q60 .hero .intro{gap:12px}
+#q60 .hero .launch{gap:12px;min-width:0}
+#q60 .hero .join{min-width:0}
+#q60 .hero details{min-width:0}
+#q60 .hero summary{cursor:pointer}
+#q60 .hero details[open]>input{margin-top:8px}
+#q60-room :is(input[type=radio],input[type=checkbox]){width:18px;min-width:18px;height:18px;min-height:18px;padding:0;flex:none;accent-color:var(--green)}
+#q60-room summary{cursor:pointer}
+#q60 :is(button,a,input,select,summary):focus-visible,#q60-room :is(button,input,select,summary):focus-visible{outline:3px solid #fcbd50;outline-offset:3px}
+@media(min-width:1001px){
+  #q60 .cards.featured{grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr))}
+  #q60 .cards.featured>.card{min-height:200px}
+  #q60 .hero .launch{max-width:560px;justify-self:stretch}
+}
+@media(max-width:680px){
+  #q60{gap:18px;--q606-pad:16px;--q606-gap:12px;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  #q60>.head{padding-block:10px;gap:8px}
+  #q60>.head>.account{flex:0 1 auto}
+  #q60-view{gap:22px}
+  #q60 .hero{grid-template-columns:minmax(0,1fr);padding:20px;gap:18px}
+  #q60 .card{gap:10px}
+  #q60 .pack-art{min-height:64px}
+  #q60 .pack-body{gap:10px}
+  #q60 .card[data-mode]>.actions{align-items:stretch}
+  #q60 .card[data-mode]>.actions:has(>.favorite){grid-template-columns:minmax(0,1fr) 44px}
+  #q60 .card[data-mode]>.actions>button:first-child{padding-inline:6px}
+  #q60 .card[data-mode]>.actions>button:first-child .qh-icon{width:16px;height:16px}
+}
+@media(max-width:520px){
+  #q60-library-grid{grid-template-columns:minmax(0,1fr)}
+  #q60-library-grid .pack-body>.actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:370px){
+  #q60-library-grid .pack-body>.actions{grid-template-columns:minmax(0,1fr)}
+}
