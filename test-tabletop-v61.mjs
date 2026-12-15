@@ -17,6 +17,30 @@ await page.waitForFunction(()=>document.querySelector('.q61-board-art')?.natural
 assert.equal(await page.locator('.q61-featured .q61-illustration').count(),4);
 assert.ok(await page.locator('.q61-daily-map button').isVisible());
 const art=await page.locator('.q61-board-art').evaluate(el=>{const r=el.getBoundingClientRect();return {width:r.width,height:r.height}});assert.ok(art.width>100&&art.height>100);
+
+// Theme changes must recolour the same artwork without replacing its DOM.
+const palette=await page.evaluate(async()=>{
+ const root=document.documentElement,board=document.querySelector('.q61-board-art'),theme=root.dataset.theme;
+ const styles={};for(const key of ['sunset','light','dark','ocean','lavender','midnight']){
+  root.dataset.theme=key;styles[key]=getComputedStyle(board).filter;
+ }
+ root.dataset.theme='custom';let c=document.getElementById('customThemeStyle');
+ if(!c){c=document.createElement('style');c.id='customThemeStyle';document.head.append(c)}
+ const prior=c.textContent;
+ c.textContent=':root[data-theme=custom]{--green:#38cde0}';
+ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+ const first=getComputedStyle(board).filter;
+ c.textContent=':root[data-theme=custom]{--green:#bd39df}';
+ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+ const second=getComputedStyle(board).filter;
+ c.textContent=prior;root.dataset.theme=theme;
+ await new Promise(r=>requestAnimationFrame(r));
+ return {styles,first,second,same:board===document.querySelector('.q61-board-art')};
+});
+assert.ok(new Set(Object.values(palette.styles)).size>=5,'preset themes must recolour the board');
+assert.notEqual(palette.first,palette.second,'custom accent changes must recolour the board');
+assert.ok(palette.same);
+
 const nav=k=>page.locator('#q60-nav [data-route='+k+']');
 const overflow=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));
 assert.equal(await page.locator('#q60-nav button').count(),5);await page.locator('#q60 .q624-skip').focus();await page.keyboard.press('Enter');assert.ok(await page.locator('#q60-view h1').evaluate(h=>document.activeElement===h));await overflow();const header=await page.locator('#q60>.head').evaluate(h=>{const a=h.getBoundingClientRect(),controls=[...h.querySelectorAll('.account>button:not(.q602-party-chip)')].map(b=>b.getBoundingClientRect());return {count:controls.length,inside:controls.every(b=>b.left>=a.left-1&&b.right<=a.right+1&&b.height>=43),overlap:controls.some((x,i)=>controls.slice(i+1).some(y=>x.left<y.right-1&&x.right>y.left+1&&x.top<y.bottom-1&&x.bottom>y.top+1))}});assert.equal(header.count,3);assert.ok(header.inside&&!header.overlap,'account controls must stay in the header without overlap');
