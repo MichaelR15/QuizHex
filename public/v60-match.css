@@ -113,3 +113,14 @@ body.q60-active #q17Dialog:has(.q34-wrap[data-q605-phase=lobby]){width:min(1240p
 #q17Dialog .q35-map .q33-mapbar>div{flex-wrap:wrap}
 #q17Dialog .q35-map .q33-cell.is-legal:focus-visible .q33-land{stroke:#fff;stroke-width:3}
 @media(max-width:680px){#q17Dialog.q602-conquest-config .q602-map-section{padding:10px}#q17Dialog .q618-map-filters{grid-template-columns:minmax(0,1fr)}#q17Dialog .q35-map .q33-mapbar>div{gap:5px}#q17Dialog .q34-capture-screen{gap:8px}}
+
+/* V60.19 — shared results and clear interactive feedback. */
+.q602-result[data-outcome=draw]{background:linear-gradient(125deg,var(--q22-stage-a),var(--q22-stage-b))}
+.q602-result .q619-rating{font-weight:700;padding-top:6px}
+.q602-result-metrics strong{font-variant-numeric:tabular-nums}
+.q602-result-metrics small{line-height:1.25;overflow-wrap:anywhere}
+.q602-match-primary>.q605-winner-details>summary{min-height:44px;align-content:center}
+.q602-match-primary>.q605-winner-details[open]>:not(summary){margin-top:10px}
+#q38Arena .q619-answer-count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+#q38Arena .q38-answers button,#q38Arena .q38-actions button{min-height:44px}
+@media(max-width:400px){.q602-result-metrics>div{padding:8px 6px}.q602-result-metrics small{font-size:11px}}
