@@ -35,6 +35,15 @@ if(width<=520){const cols=await page.locator('#q60-library-grid').evaluate(e=>ge
 
 await nav('social').click();assert.equal(await page.locator('#q60-view article').count(),5);await overflow();
 await nav('profile').click();await page.locator('#q60-view .player').waitFor();await overflow();
+assert.equal(await page.locator('#q60-view .player .metric[data-metric=rank]').count(),1);
+const optionsButton=page.locator('#q60 .q609-options');await optionsButton.click();
+await page.locator('#q601 .ws-theme-grid').waitFor();
+assert.ok(await page.locator('#q601 .ws-theme-grid button').count()>=6);
+assert.ok(await page.locator('#q601').evaluate(e=>!e.closest('dialog')),'options is a full-page workspace');
+await page.locator('#q601 .ws-head button').click();
+await page.locator('#q601').waitFor({state:'hidden'});
+await overflow();
+
 await nav('home').click();await page.locator('#q60-view .hero').waitFor();
 await page.goBack();await page.locator('#q60-view .player').waitFor();
 assert.equal(await nav('profile').getAttribute('aria-current'),'page');
