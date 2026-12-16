@@ -10,3 +10,19 @@ for(const onboard of ['de-v60','en']){
 let invalid=response();await login({method:'GET',headers:{host:'preview.vercel.app'},query:{onboard:'https://evil.example/'}},invalid);assert.equal(invalid.location,'https://quizhex.vercel.app/api/auth/login');
 let allowed=response();await login({method:'GET',headers:{host:'preview.vercel.app'},query:{onboard:'de-v60'}},allowed);assert.equal(allowed.location,'https://quizhex.vercel.app/api/auth/login?onboard=de-v60');
 console.log('Onboarding language and fixed-path OAuth return, cancellation and redirect allowlist passed');
+
+const {sameOrigin}=await import('./lib/hex-auth.js');
+const envKeys=['VERCEL_ENV','VERCEL_URL','VERCEL_BRANCH_URL','QUIZHEX_ALLOWED_ORIGINS'],previous=Object.fromEntries(envKeys.map(k=>[k,process.env[k]]));
+try{
+ process.env.VERCEL_ENV='preview';process.env.VERCEL_URL='quizhex-preview-123.vercel.app';process.env.VERCEL_BRANCH_URL='quizhex-branch.vercel.app';delete process.env.QUIZHEX_ALLOWED_ORIGINS;
+ const request=(origin,host,extra={})=>({headers:{origin,host,...extra}});
+ assert.equal(sameOrigin(request('https://quizhex-preview-123.vercel.app','quizhex-preview-123.vercel.app')),true);
+ assert.equal(sameOrigin(request('https://quizhex-branch.vercel.app','quizhex-branch.vercel.app')),true);
+ assert.equal(sameOrigin(request('https://evil.vercel.app','evil.vercel.app')),false);
+ assert.equal(sameOrigin(request('https://quizhex-preview-123.vercel.app','evil.vercel.app',{'x-forwarded-host':'quizhex-preview-123.vercel.app'})),false);
+ assert.equal(sameOrigin(request('http://quizhex-preview-123.vercel.app','quizhex-preview-123.vercel.app')),false);
+ assert.equal(sameOrigin(request('https://quizhex-preview-123.vercel.app.evil.example','quizhex-preview-123.vercel.app')),false);
+ process.env.VERCEL_ENV='production';assert.equal(sameOrigin(request('https://quizhex-preview-123.vercel.app','quizhex-preview-123.vercel.app')),false);
+ assert.equal(sameOrigin(request('https://quizhex.vercel.app','quizhex.vercel.app')),true);
+ console.log('V61 exact preview same-origin and production/cross-origin isolation passed');
+}finally{for(const k of envKeys){if(previous[k]===undefined)delete process.env[k];else process.env[k]=previous[k]}}
