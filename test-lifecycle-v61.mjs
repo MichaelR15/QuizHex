@@ -29,7 +29,11 @@ try{
  await dlg.getByText('Connection interrupted').waitFor();assert.equal(await page.evaluate(()=>q33Resume.code),'ABC234');await dlg.getByRole('button',{name:'Retry',exact:true}).click();
  await dlg.getByText('Lifecycle?',{exact:true}).waitFor();await dlg.getByRole('button',{name:'Leave battle',exact:true}).click();
  await hub.getByRole('button',{name:'Find a casual match'}).waitFor();assert.equal(calls.filter(x=>x[0]==='conquest'&&x[1]==='leave').length,1);assert.equal(await page.evaluate(()=>q33Resume),null);assert.equal(await page.evaluate(()=>localStorage.getItem('qh:hub:resume-conquest')),null);
- await page.keyboard.press('Escape');await page.evaluate(()=>QuizHexInteractive.open());const ia=page.locator('#q38Arena');await ia.getByRole('button',{name:'Play solo'}).click();await ia.getByRole('button',{name:'Leave match',exact:true}).click();
- await ia.getByRole('button',{name:'Play solo'}).waitFor();assert.equal(calls.filter(x=>x[0]==='interactive'&&x[1]==='leave').length,1);assert.equal(await page.evaluate(()=>sessionStorage.getItem('qh:interactive:session')),null);assert.deepEqual(errors,[]);
+ await page.keyboard.press('Escape');await page.evaluate(()=>QuizHexInteractive.open());const ia=page.locator('#q38Arena');await ia.getByRole('button',{name:'Play solo'}).click();
+ await ia.getByRole('button',{name:'Close & resume later'}).click();assert.ok(await page.evaluate(()=>localStorage.getItem('qh:interactive:session:resume')));
+ // Simulate closing the original tab and reopening without its session storage.
+ await page.evaluate(()=>sessionStorage.removeItem('qh:interactive:session'));await page.reload();await page.waitForFunction(()=>!!window.QuizHexInteractive);await page.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());QuizHexInteractive.open()});
+ await ia.getByRole('button',{name:'Resume I-DEF234'}).click();await ia.getByRole('button',{name:'Leave match',exact:true}).click();
+ await ia.getByRole('button',{name:'Play solo'}).waitFor();assert.equal(calls.filter(x=>x[0]==='interactive'&&x[1]==='leave').length,1);assert.equal(await page.evaluate(()=>sessionStorage.getItem('qh:interactive:session')),null);assert.equal(await page.evaluate(()=>localStorage.getItem('qh:interactive:session:resume')),null);assert.deepEqual(errors,[]);
  console.log('V61 Chromium: Conquest suspension, transient resume failure, retry, authoritative leave and Interactive permanent departure passed');
 }finally{await browser.close()}

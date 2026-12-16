@@ -15,6 +15,7 @@ if(preview){
  console.log('Syntax checked '+files.length+' source files');
  run('test-direct-oauth.mjs');
  run('test.cjs');
+ run('test-account.mjs');
  run('test-career-v40.mjs');
  run('test-party-v351.mjs');
  run('test-arcade-v36.mjs');

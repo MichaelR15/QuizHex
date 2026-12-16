@@ -38,3 +38,10 @@ for(let i=0;i<60&&tour.phase!=='finished';i++){const time=tour.phase==='question
 assert.equal(tour.phase,'finished');assert.equal(tour.winner.length,1);assert.ok(![0,1].includes(tour.winner[0]));
 const choiceRoom=room('showdown');E.leave(choiceRoom,choiceRoom.players[0],1000500);assert.equal(choiceRoom.phase,'finished');assert.deepEqual(choiceRoom.winner,[1]);
 console.log('V61 Arcade voluntary departure, tournament viability, token revocation and idempotent ranked forfeit passed');
+// A public casual lobby can recover stale seats, but scheduled registrations are protected.
+const seats=E.newRoom('ABC234',{mode:'duel',pack:'f1'},pool,1000),sa1=E.addPlayer(seats,'Old host',1000),sa2=E.addPlayer(seats,'Guest',1000);
+assert.throws(()=>E.addPlayer(seats,'New guest',181000),e=>e.status===409);
+sa2.seen=901001;const sa3=E.addPlayer(seats,'Old host',901001);assert.notEqual(sa3.id,sa1.id);assert.equal(seats.host,sa2.id);assert.equal(seats.players.length,2);
+const scheduled=E.newRoom('ABC234',{mode:'duel',pack:'f1',scheduledAt:2000000},pool,1000);E.addPlayer(scheduled,'Scheduled host',1000);E.addPlayer(scheduled,'Scheduled guest',1000);
+assert.throws(()=>E.addPlayer(scheduled,'Third',1200000),e=>e.status===409);
+console.log('V61 Arcade stale lobby recovery and scheduled membership protection passed');
