@@ -293,7 +293,9 @@ body.q60-active main:has(#landing.hidden) #q60,body.q60-active main.q54-page-ope
 #q60 .pack{--pack-a:#315b8c;--pack-b:#203b62}
 #q60 .pack[data-category=geo]{--pack-a:#287765;--pack-b:#17483e}
 #q60 .pack[data-category=transport]{--pack-a:#80509b;--pack-b:#492b64}
-#q60 .pack[data-category=entertainment]{--pack-a:#a05b2b;--pack-b:#61381d}
+#q60 .pack[data-category=culture]{--pack-a:#a05b2b;--pack-b:#61381d}
+#q60 .pack[data-category=tech]{--pack-a:#367f97;--pack-b:#20586e}
+#q60 .pack[data-category=sport]{--pack-a:#a54959;--pack-b:#71303d}
 #q60 .pack-art{min-height:100px;background:radial-gradient(circle at 20% 0%,#ffffff35,transparent 60%),linear-gradient(125deg,var(--q22-stage-a),var(--q22-stage-b));color:#fff;border-bottom:4px solid var(--pack-a)}
 #q60 .pack-art>svg{width:40px;height:40px}
 #q60-nav button[aria-current=page]{box-shadow:none}
