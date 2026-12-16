@@ -14,6 +14,9 @@ if(preview){
  for(const file of files)run('--check',file);
  console.log('Syntax checked '+files.length+' source files');
  run('test-direct-oauth.mjs');
+ run('test-arcade-v36.mjs');
+ run('test-interactive-v38.mjs');
+ run('test-voting-v51.mjs');
  run('test-theme-v6011.mjs');
  run('test-wiring-v6013.mjs');
  process.env.QUIZHEX_SMOKE='1';
