@@ -29,3 +29,14 @@ const im=E.create('ABC234',{kind:'image',count:5,solo:true},1000),ip=E.add(im,'I
  assert.equal(E.validate({kind:'closest',min:3,max:13,step:2},5),5);
  assert.throws(()=>E.validate({kind:'closest',min:3,max:13,step:2},6));
  console.log('V61 delayed manual advance, duplicate retries and step-relative validation passed');
+
+// V61: host takeover, heartbeat, and voluntary departure while another player is answering.
+const ha=await call('create',{name:'Old host',kind:'closest',count:5}),hsa={code:ha.state.code,token:ha.token};
+const hb=await call('join',{name:'New host',code:hsa.code}),hsb={code:hsa.code,token:hb.token};
+now+=180001;let hostState=await call('state',hsb);assert.equal(hostState.state.me.host,true);assert.equal(hostState.state.players.find(p=>p.name==='Old host').connected,false);
+hostState=await call('state',hsa);assert.equal(hostState.state.me.host,false);assert.equal(hostState.state.players.find(p=>p.name==='Old host').connected,true);
+await call('start',hsb);now+=500;conflict=1;await call('leave',hsa);const survivor=await call('state',hsb);assert.equal(survivor.state.phase,'finished');assert.deepEqual(survivor.state.winner,[survivor.state.me.slot]);await call('state',hsa,403);
+const m1=await call('create',{name:'A',kind:'closest',count:5}),m2=await call('join',{name:'B',code:m1.state.code}),m3=await call('join',{name:'C',code:m1.state.code});
+const mt=[m1,m2,m3].map(x=>({code:x.state.code,token:x.token}));await call('start',mt[0]);now+=500;const q3=E.current(JSON.parse(db.get('qh:interactive:v38:'+mt[0].code)));
+await call('answer',{...mt[0],round:1,value:q3.target});await call('answer',{...mt[1],round:1,value:q3.target});await call('leave',mt[2]);const revealed=await call('state',mt[0]);assert.equal(revealed.state.phase,'reveal');assert.equal(revealed.state.last.length,2);assert.equal(revealed.state.answered,2);
+console.log('V61 Interactive heartbeat, host recovery, permanent departure, CAS retry and early reveal passed');

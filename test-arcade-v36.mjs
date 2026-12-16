@@ -21,3 +21,20 @@ console.log('V36 all six arcade modes, 4/8-player brackets, scheduling, token pr
  assert.notEqual(fresh.state.code,waiting.state.code);
  assert.equal(fresh.state.phase,'lobby');
  console.log('V61 ranked stale-room and Party Mix persistence regressions passed');
+
+// V61: voluntary departure, distinct from a transient disconnect.
+const quitA=await call('create',{mode:'duel',pack:'f1',name:'Quitter'}),qa={code:quitA.state.code,token:quitA.token};
+const quitB=await call('join',{code:qa.code,name:'Opponent'}),qb={code:qa.code,token:quitB.token};
+await call('start',qa);conflict=1;await call('leave',qa);
+const won=await call('state',qb);assert.equal(won.state.phase,'finished');assert.deepEqual(won.state.winner,[won.state.me.slot]);assert.ok(won.state.players.find(p=>p.name==='Quitter').withdrawn);
+await call('state',qa,403);
+const rankedQuitA=await call('ranked',{pack:'norfolk'},200,'666666666666666666'),rankedQuitB=await call('ranked',{pack:'norfolk'},200,'777777777777777777');
+const rqa={code:rankedQuitA.state.code,token:rankedQuitA.token},rqb={code:rankedQuitB.state.code,token:rankedQuitB.token},priorRanks=ranks;
+await call('leave',rqa,200,'666666666666666666');assert.equal(ranks,priorRanks+1);
+const rwin=await call('state',rqb);assert.deepEqual(rwin.state.winner,[rwin.state.me.slot]);assert.ok(rwin.state.rating);assert.equal(ranks,priorRanks+1);
+// Withdrawing in a tournament never leaves an odd-sized or malformed bracket.
+const tour=room('tournament',8);E.leave(tour,tour.players[0],1000500);E.leave(tour,tour.players[1],1000500);
+for(let i=0;i<60&&tour.phase!=='finished';i++){const time=tour.phase==='question'?tour.started+1000:tour.deadline+1;if(tour.phase==='question'){for(const p of E.active(tour).filter(p=>!p.withdrawn))E.answer(tour,p,tour.pool[tour.current].correct,tour.round,time)}else E.tick(tour,time,()=>0)}
+assert.equal(tour.phase,'finished');assert.equal(tour.winner.length,1);assert.ok(![0,1].includes(tour.winner[0]));
+const choiceRoom=room('showdown');E.leave(choiceRoom,choiceRoom.players[0],1000500);assert.equal(choiceRoom.phase,'finished');assert.deepEqual(choiceRoom.winner,[1]);
+console.log('V61 Arcade voluntary departure, tournament viability, token revocation and idempotent ranked forfeit passed');

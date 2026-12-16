@@ -14,6 +14,9 @@ if(preview){
  for(const file of files)run('--check',file);
  console.log('Syntax checked '+files.length+' source files');
  run('test-direct-oauth.mjs');
+ run('test.cjs');
+ run('test-career-v40.mjs');
+ run('test-party-v351.mjs');
  run('test-arcade-v36.mjs');
  run('test-interactive-v38.mjs');
  run('test-voting-v51.mjs');
@@ -32,3 +35,4 @@ if(preview){
  console.log('Fast preview checks passed; full regression suite is required for release.');
 }else{delete process.env.QUIZHEX_SMOKE;run('scripts/test-all.mjs')}
 console.log('QuizHex validation completed in '+Math.round((Date.now()-start)/1000)+'s');
+

@@ -37,3 +37,9 @@ console.log('Classic, Arcade and Interactive handoff and legacy party upgrade pa
  assert.equal(crowded.ballot.votes[expired.id],undefined);
  assert.throws(()=>E.member(crowded,expired.id),e=>e.status===403);
  console.log('V61 party membership grace, capacity recovery and stale vote cleanup passed');
+
+const [leavingRoom,leavingHost]=E.newParty('ABC234','Host','public',t,true),leavingGuest=E.addMember(leavingRoom,'Guest',t);
+E.partyAction(leavingRoom,{action:'partyVote',token:leavingHost.id,round:0,choice:'classic'},t);
+E.partyAction(leavingRoom,{action:'partyLeave',token:leavingHost.id},t);
+assert.equal(leavingRoom.host,leavingGuest.id);assert.equal(leavingRoom.ballot.votes[leavingHost.id],undefined);
+console.log('V61 explicit party departure clears ballot and transfers host');
