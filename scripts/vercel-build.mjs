@@ -30,6 +30,7 @@ if(preview){
  run('test-map-preview-v605.mjs');
  run('test-interactive-v6019.mjs');
  run('test-onboarding-v6010.mjs');
+ run('test-lifecycle-v61.mjs');
  run('test-shell-v60.mjs');
  delete process.env.QUIZHEX_SMOKE;
  console.log('Fast preview checks passed; full regression suite is required for release.');

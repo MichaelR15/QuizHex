@@ -40,3 +40,10 @@ const m1=await call('create',{name:'A',kind:'closest',count:5}),m2=await call('j
 const mt=[m1,m2,m3].map(x=>({code:x.state.code,token:x.token}));await call('start',mt[0]);now+=500;const q3=E.current(JSON.parse(db.get('qh:interactive:v38:'+mt[0].code)));
 await call('answer',{...mt[0],round:1,value:q3.target});await call('answer',{...mt[1],round:1,value:q3.target});await call('leave',mt[2]);const revealed=await call('state',mt[0]);assert.equal(revealed.state.phase,'reveal');assert.equal(revealed.state.last.length,2);assert.equal(revealed.state.answered,2);
 console.log('V61 Interactive heartbeat, host recovery, permanent departure, CAS retry and early reveal passed');
+// V61 Conquest: unlike Arcade, leaving delegates the faction to AI without losing the board.
+const cr=C.newRoom('ABC234',{map:'kingdom',tempo:'turn'},1000),ca=C.addPlayer(cr,'Captain','A',false,1000),cb=C.addPlayer(cr,'Crew','B',false,1000);
+cb.lastSeen=181001;assert.equal(C.electHost(cr,181001),true);assert.equal(cr.host,cb.id);
+ca.lastSeen=181002;assert.equal(C.electHost(cr,181002),false);
+C.start(cr,source,181002);const side=cb.side,tiles=cr.tiles.map(t=>t.owner);C.leavePlayer(cr,cb,181500);assert.equal(cb.bot,true);assert.equal(cb.withdrawn,true);assert.equal(cr.host,ca.id);assert.equal(cb.side,side);assert.deepEqual(cr.tiles.map(t=>t.owner),tiles);assert.equal(cr.phase,'answer');
+C.leavePlayer(cr,ca,181600);assert.equal(cr.phase,'finished');assert.equal(cr.host,null);
+console.log('V61 Conquest host election and deliberate AI takeover passed');

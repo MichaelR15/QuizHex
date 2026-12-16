@@ -66,5 +66,6 @@
   "test-theme-v6011.mjs",
   "test-wiring-v6013.mjs",
   "test-voting-v6017.mjs",
-  "test-interactive-v6019.mjs"
+  "test-interactive-v6019.mjs",
+  "test-lifecycle-v61.mjs"
 ]
