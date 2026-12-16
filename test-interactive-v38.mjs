@@ -12,3 +12,20 @@ const h=makeInteractive({store,clock:()=>now});async function call(action,b={},s
 const cat=await call('catalog');assert.ok(cat.counts.mixed.mixed>=250);const aa=await call('create',{name:'A',kind:'closest',count:5}),sa={code:aa.state.code,token:aa.token};const bb=await call('join',{name:'B',code:sa.code}),sb={code:sa.code,token:bb.token};assert.equal(bb.state.players.length,2);await call('start',sb,403);conflict=1;await call('start',sa);now+=500;const st=await call('state',sa);assert.equal(st.state.question.target,undefined);const privateRoom=JSON.parse(db.get('qh:interactive:v38:'+sa.code)),correct=E.current(privateRoom).target;await call('answer',{...sa,round:1,value:correct});await call('answer',{...sa,round:1,value:correct},409);const rev=await call('answer',{...sb,round:1,value:correct});assert.equal(rev.state.phase,'reveal');assert.ok(rev.state.last.every(x=>x.points===1000));await call('state',{...sa,token:'a'.repeat(64)},403);await call('catalog',{},403,'https://evil.invalid');console.log('V38 all nine formats, geographic distance, correct-answer privacy, ties, timed clues, full solo sessions, custom victory and mocked Redis CAS passed; question bank '+E.BANK.length);
 
 const im=E.create('ABC234',{kind:'image',count:5,solo:true},1000),ip=E.add(im,'Image',1000);E.start(im,ip,1000);const iv=E.view(im,ip,1000).question;assert.equal(iv.points,undefined);assert.equal(iv.correct,undefined);assert.ok(iv.paths.flat().every(([x])=>x<=48.00001));const full=E.view(im,ip,26000).question;assert.ok(full.paths.flat().some(([x])=>x>48));console.log('V38 staged image privacy and clip geometry passed');
+
+ // A delayed manual advance racing the automatic reveal deadline is idempotent.
+ const solo=await call('create',{name:'Solo',kind:'closest',count:5,solo:true}),ss={code:solo.state.code,token:solo.token};
+ now+=500;
+ const sq=E.current(JSON.parse(db.get('qh:interactive:v38:'+ss.code)));
+ const sr=await call('answer',{...ss,round:1,value:sq.target});
+ assert.equal(sr.state.phase,'reveal');
+ now=sr.state.deadline+1;
+ const advanced=await call('next',{...ss,round:1});
+ assert.equal(advanced.state.round,2);
+ assert.equal(advanced.state.phase,'question');
+ const retry=await call('next',{...ss,round:1});
+ assert.equal(retry.state.round,2);
+ await call('next',{...ss,round:2},409);
+ assert.equal(E.validate({kind:'closest',min:3,max:13,step:2},5),5);
+ assert.throws(()=>E.validate({kind:'closest',min:3,max:13,step:2},6));
+ console.log('V61 delayed manual advance, duplicate retries and step-relative validation passed');
