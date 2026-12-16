@@ -22,3 +22,18 @@ for(const [mode,kind,key,raw] of [
 ]){const a1=await call('partyCreate',{name:'Host',voting:true}),a2=await call('partyJoin',{code:a1.state.code,name:'Friend'}),one={code:a1.state.code,token:a1.token},two={code:a1.state.code,token:a2.token};await call('partyVote',{...one,round:0,choice:mode});await call('partyVote',{...two,round:0,choice:mode});assert.equal((await call('partyBallotLock',{...one,round:0})).state.ballot.stage,'ready');db.set(key+'GHI234',JSON.stringify(raw));const result=(await call('partyGame',{...one,round:1,game:{kind,mode,code:'GHI234'},gameToken:'h'})).state;assert.equal(result.game.mode,mode);assert.equal(result.ballot.stage,'launched');}
 const legacy=await call('partyCreate',{name:'Legacy host'});assert.equal(legacy.state.ballot,undefined);assert.equal((await call('partyEnableVoting',{code:legacy.state.code,token:legacy.token})).state.ballot.stage,'mode');
 console.log('Classic, Arcade and Interactive handoff and legacy party upgrade passed');
+
+ // A disconnected member is not evicted during the grace period, but an expired
+ // seat must not permanently block a public or private party from accepting players.
+ const [crowded,leader]=E.newParty('ABC234','Leader','private',t,true);
+ for(let i=0;i<11;i++)E.addMember(crowded,'Guest '+i,t);
+ const expired=crowded.players[1];crowded.ballot.votes[expired.id]='classic';
+ assert.throws(()=>E.addMember(crowded,'New guest',t+E.LEASE+1),e=>e.status===409);
+ const later=t+E.REJOIN_GRACE+1;leader.last=later;
+ const returning=E.partyAction(crowded,{action:'partyJoin',name:'Guest 0'},later).player;
+ assert.notEqual(returning.id,expired.id);
+ assert.equal(crowded.players.length,2);
+ assert.equal(crowded.host,leader.id);
+ assert.equal(crowded.ballot.votes[expired.id],undefined);
+ assert.throws(()=>E.member(crowded,expired.id),e=>e.status===403);
+ console.log('V61 party membership grace, capacity recovery and stale vote cleanup passed');
