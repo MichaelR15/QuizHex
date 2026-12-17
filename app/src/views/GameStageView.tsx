@@ -133,20 +133,38 @@ export const GameStageView: React.FC<GameStageViewProps> = ({
   // Interactive Arena state
   const [pinPos, setPinPos] = useState<{ x: number; y: number } | null>(null);
   const [estimateVal, setEstimateVal] = useState(300);
+  const [botLockedIds, setBotLockedIds] = useState<string[]>([]);
+  const [lastDelta, setLastDelta] = useState<string | null>(null);
+  const [botEstimates, setBotEstimates] = useState<{ name: string; avatar: string; val: number }[]>([]);
 
   const currentQ = questions[roundIdx % questions.length];
   const currentIQ = INTERACTIVE_QUESTIONS[roundIdx % INTERACTIVE_QUESTIONS.length];
   const activeMixRule = MIX_RULES[roundIdx % MIX_RULES.length];
   const effectiveMode: GameModeId = launch.mode === 'mix' ? activeMixRule.id : launch.mode;
 
-  // Reset interactive slider default when question changes
+  // Reset interactive slider default & bot lock-in badges when question changes
   useEffect(() => {
     if (launch.mode === 'interactive' && currentIQ.format === 'estimate') {
       const mid = Math.round(((currentIQ.min || 0) + (currentIQ.max || 100)) / 2);
       setEstimateVal(mid);
     }
     setPinPos(null);
+    setBotLockedIds([]);
+    setLastDelta(null);
+    setBotEstimates([]);
   }, [roundIdx, launch.mode, currentIQ]);
+
+  // Simulate bots locking in during the question so you feel live group energy!
+  useEffect(() => {
+    if (phase !== 'question' || summary) return;
+    const bots = roster.filter((p) => p.isBot);
+    const timers = bots.map((b, i) =>
+      setTimeout(() => {
+        setBotLockedIds((prev) => (prev.includes(b.id) ? prev : [...prev, b.id]));
+      }, 2200 + i * 1900)
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [phase, roundIdx, summary, roster]);
 
   // Auto-advance Party Mix splash card
   useEffect(() => {
@@ -212,6 +230,19 @@ export const GameStageView: React.FC<GameStageViewProps> = ({
     else sfx.wrong();
 
     const speedBonus = Math.round((timeLeft / timerLimit) * 80);
+    const myDelta =
+      effectiveMode === 'auction'
+        ? isCorrect
+          ? `+${bid + 20} pts!`
+          : `-${bid} pts`
+        : isCorrect
+          ? `+${(launch.mode === 'showdown' ? activePoints : 100 + speedBonus) * (launch.mode === 'mix' && roundIdx === 3 ? 2 : 1)} pts!`
+          : effectiveMode === 'royale'
+            ? '💔 -1 Life'
+            : effectiveMode === 'duel'
+              ? '💥 -20 HP'
+              : 'Missed!';
+    setLastDelta(myDelta);
     const updatedRoster = roster.map((p) => {
       if (p.isMe) {
         if (effectiveMode === 'auction') {
@@ -302,6 +333,18 @@ export const GameStageView: React.FC<GameStageViewProps> = ({
       const isYear = currentIQ.unit === 'year';
       chosenLabel = isYear ? `${estimateVal} (off by ${diff})` : `${estimateVal.toLocaleString()} ${currentIQ.unit || ''} (off by ${diff})`;
       answerLabel = isYear ? `${currentIQ.answerNumber}` : `${(currentIQ.answerNumber || 0).toLocaleString()} ${currentIQ.unit || ''}`;
+      const minV = currentIQ.min || 0;
+      const maxV = currentIQ.max || 100;
+      const ans = currentIQ.answerNumber || 50;
+      setBotEstimates(
+        roster
+          .filter((p) => p.isBot)
+          .map((b, i) => ({
+            name: b.name,
+            avatar: b.avatar,
+            val: Math.max(minV, Math.min(maxV, Math.round(ans + (i % 2 === 0 ? 1 : -1) * ((maxV - minV) * (0.06 + i * 0.05))))),
+          }))
+      );
     } else if (typeof choiceIdx === 'number' && currentIQ.options) {
       isCorrect = choiceIdx === currentIQ.correct;
       chosenLabel = currentIQ.options[choiceIdx];
@@ -464,6 +507,23 @@ export const GameStageView: React.FC<GameStageViewProps> = ({
                       <Shield size={13} style={{ verticalAlign: 'middle' }} /> {p.hp} HP
                     </div>
                   )}
+                  {phase === 'question' && p.isBot && botLockedIds.includes(p.id) && (
+                    <motion.span
+                      initial={{ scale: 0.5, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      style={{
+                        fontSize: '0.72rem',
+                        fontWeight: 800,
+                        padding: '3px 8px',
+                        borderRadius: 999,
+                        background: 'rgba(52,211,153,0.18)',
+                        color: 'var(--success)',
+                        border: '1px solid rgba(52,211,153,0.4)',
+                      }}
+                    >
+                      Locked ✓
+                    </motion.span>
+                  )}
                 </div>
               );
             })}
@@ -603,13 +663,39 @@ export const GameStageView: React.FC<GameStageViewProps> = ({
                 animate={{ opacity: 1, scale: 1 }}
                 style={{ display: 'grid', gap: 16 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
                   <div>
                     <div className="kicker">
                       <Compass size={14} /> {conquestMap.name.toUpperCase()}
                     </div>
                     <h2>Correct! Tap Any Open Hex to Capture It</h2>
                   </div>
+                  <div style={{ display: 'flex', gap: 10, fontSize: '0.82rem', fontWeight: 800 }}>
+                    <span style={{ color: '#c084fc' }}>
+                      You: {Object.values(tileOwners).filter((id) => id === mePlayer.id).length} hexes
+                    </span>
+                    <span style={{ color: '#fb7185' }}>
+                      Rivals: {Object.values(tileOwners).filter((id) => id !== mePlayer.id).length} hexes
+                    </span>
+                  </div>
+                </div>
+
+                {/* Live Territory Ownership Bar */}
+                <div className="timer-track" style={{ display: 'flex', height: 12 }}>
+                  <div
+                    style={{
+                      width: `${(Object.values(tileOwners).filter((id) => id === mePlayer.id).length / conquestMap.tiles.length) * 100}%`,
+                      background: 'linear-gradient(90deg, #a855f7, #c084fc)',
+                      transition: 'width 0.3s ease',
+                    }}
+                  />
+                  <div
+                    style={{
+                      width: `${(Object.values(tileOwners).filter((id) => id !== mePlayer.id).length / conquestMap.tiles.length) * 100}%`,
+                      background: 'linear-gradient(90deg, #fb7185, #f43f5e)',
+                      transition: 'width 0.3s ease',
+                    }}
+                  />
                 </div>
 
                 <svg viewBox="-6.5 -5 13 10" style={{ width: '100%', maxHeight: 360 }}>
@@ -818,6 +904,61 @@ export const GameStageView: React.FC<GameStageViewProps> = ({
                             Lock Estimate
                           </button>
                         )}
+                        {phase === 'reveal' && currentIQ.min !== undefined && currentIQ.max !== undefined && currentIQ.answerNumber !== undefined && (
+                          <div style={{ display: 'grid', gap: 8, paddingTop: 6 }}>
+                            <div style={{ position: 'relative', height: 34, borderRadius: 999, background: 'var(--bg-1)', border: '1px solid var(--border)' }}>
+                              {/* True Answer Marker */}
+                              <div
+                                title={`Answer: ${currentIQ.answerNumber}`}
+                                style={{
+                                  position: 'absolute',
+                                  left: `${((currentIQ.answerNumber - currentIQ.min) / (currentIQ.max - currentIQ.min)) * 100}%`,
+                                  top: '50%',
+                                  transform: 'translate(-50%, -50%)',
+                                  padding: '3px 8px',
+                                  borderRadius: 999,
+                                  background: 'var(--success)',
+                                  color: '#052e16',
+                                  fontWeight: 800,
+                                  fontSize: '0.74rem',
+                                  zIndex: 3,
+                                }}
+                              >
+                                ✓ {currentIQ.answerNumber}
+                              </div>
+                              {/* Player Guess Marker */}
+                              <div
+                                title={`Your guess: ${estimateVal}`}
+                                style={{
+                                  position: 'absolute',
+                                  left: `${((estimateVal - currentIQ.min) / (currentIQ.max - currentIQ.min)) * 100}%`,
+                                  top: '50%',
+                                  transform: 'translate(-50%, -50%)',
+                                  fontSize: '1.15rem',
+                                  zIndex: 2,
+                                }}
+                              >
+                                {mePlayer.avatar}
+                              </div>
+                              {botEstimates.map((be) => (
+                                <div
+                                  key={be.name}
+                                  title={`${be.name}: ${be.val}`}
+                                  style={{
+                                    position: 'absolute',
+                                    left: `${((be.val - (currentIQ.min || 0)) / ((currentIQ.max || 100) - (currentIQ.min || 0))) * 100}%`,
+                                    top: '50%',
+                                    transform: 'translate(-50%, -50%)',
+                                    fontSize: '1rem',
+                                    opacity: 0.85,
+                                  }}
+                                >
+                                  {be.avatar}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     )}
 
@@ -906,7 +1047,7 @@ export const GameStageView: React.FC<GameStageViewProps> = ({
                   </>
                 )}
 
-                {/* Instant Reveal Banner + Auction Bot Bids */}
+                {/* Instant Reveal Banner + Floating Score Delta + Auction Bot Bids */}
                 {phase === 'reveal' && (
                   <motion.div
                     initial={{ opacity: 0, y: 8 }}
@@ -920,6 +1061,22 @@ export const GameStageView: React.FC<GameStageViewProps> = ({
                       gap: 10,
                     }}
                   >
+                    {lastDelta && (
+                      <motion.div
+                        initial={{ scale: 0.7, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 8,
+                          fontSize: '1.25rem',
+                          fontWeight: 800,
+                          color: lastDelta.startsWith('+') ? 'var(--gold)' : 'var(--danger)',
+                        }}
+                      >
+                        <span>{lastDelta}</span>
+                      </motion.div>
+                    )}
                     <p style={{ fontWeight: 700 }}>
                       {launch.mode === 'interactive' ? currentIQ.detail : currentQ.explanation}
                     </p>

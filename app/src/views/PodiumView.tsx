@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Trophy, Coins, RotateCcw, Users, ChevronDown, ChevronUp, CheckCircle2, XCircle } from 'lucide-react';
 import type { MatchSummary } from '../types';
 import { CURATED_MODES, FRAMES } from '../data/catalog';
+import { ConfettiBurst } from '../components/ConfettiBurst';
 
 interface PodiumViewProps {
   summary: MatchSummary;
@@ -25,6 +26,7 @@ export const PodiumView: React.FC<PodiumViewProps> = ({
 
   return (
     <div style={{ maxWidth: 900, margin: '0 auto', display: 'grid', gap: 22 }}>
+      <ConfettiBurst active={summary.won} />
       <motion.section
         className="card"
         initial={{ opacity: 0, scale: 0.94 }}

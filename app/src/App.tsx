@@ -17,6 +17,7 @@ import { AppShell } from './components/AppShell';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { ToastStack } from './components/ToastStack';
 import { FloatingReactions } from './components/FloatingReactions';
+import { AmbientHexStage } from './components/AmbientHexStage';
 import { HomeView } from './views/HomeView';
 import { GamesView } from './views/GamesView';
 import { PartyLobbyView } from './views/PartyLobbyView';
@@ -450,6 +451,7 @@ export const App: React.FC = () => {
 
   return (
     <MotionConfig reducedMotion={profile.reducedMotion ? 'always' : 'user'}>
+      <AmbientHexStage />
       <FloatingReactions reactions={reactions} />
       <ToastStack
         toasts={toasts}
