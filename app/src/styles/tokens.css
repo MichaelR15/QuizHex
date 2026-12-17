@@ -1,0 +1,105 @@
+/* QuizHex V70 — Single Unified Theme & Design Token System (replaces 25 legacy CSS files) */
+:root,
+[data-theme="arcade"] {
+  --bg-0: #110b24;
+  --bg-1: #1b1238;
+  --bg-2: #26194d;
+  --surface: rgba(34, 23, 68, 0.86);
+  --surface-strong: #271a50;
+  --surface-soft: rgba(255, 255, 255, 0.06);
+  --border: rgba(196, 173, 255, 0.18);
+  --border-strong: rgba(255, 209, 102, 0.45);
+  --text: #faf8ff;
+  --text-muted: #b7aed4;
+  --accent: #a855f7;
+  --accent-2: #ec4899;
+  --gold: #fbbf24;
+  --gold-deep: #d97706;
+  --success: #34d399;
+  --danger: #fb7185;
+  --info: #38bdf8;
+  --hero-glow: radial-gradient(circle at 18% 12%, rgba(168, 85, 247, 0.34), transparent 46%),
+               radial-gradient(circle at 86% 22%, rgba(251, 191, 36, 0.2), transparent 42%),
+               radial-gradient(circle at 50% 95%, rgba(236, 72, 153, 0.18), transparent 45%);
+  --shadow-card: 0 18px 42px rgba(6, 3, 18, 0.42);
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+}
+
+[data-theme="midnight"] {
+  --bg-0: #090d1a;
+  --bg-1: #11182c;
+  --bg-2: #18233f;
+  --surface: rgba(20, 29, 54, 0.88);
+  --surface-strong: #192444;
+  --border: rgba(125, 211, 252, 0.2);
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --gold: #facc15;
+  --hero-glow: radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.28), transparent 45%),
+               radial-gradient(circle at 85% 25%, rgba(129, 140, 248, 0.24), transparent 45%);
+}
+
+[data-theme="sunset"] {
+  --bg-0: #1d0c18;
+  --bg-1: #2e1324;
+  --bg-2: #411b31;
+  --surface: rgba(54, 21, 41, 0.88);
+  --surface-strong: #3e192f;
+  --border: rgba(251, 146, 60, 0.24);
+  --accent: #f97316;
+  --accent-2: #f43f5e;
+  --gold: #fde047;
+  --hero-glow: radial-gradient(circle at 18% 12%, rgba(249, 115, 22, 0.34), transparent 45%),
+               radial-gradient(circle at 82% 22%, rgba(244, 63, 94, 0.28), transparent 45%);
+}
+
+[data-theme="deepsea"] {
+  --bg-0: #061822;
+  --bg-1: #0c2635;
+  --bg-2: #13374c;
+  --surface: rgba(14, 42, 58, 0.88);
+  --surface-strong: #11354a;
+  --border: rgba(45, 212, 191, 0.24);
+  --accent: #14b8a6;
+  --accent-2: #38bdf8;
+  --gold: #fcd34d;
+  --hero-glow: radial-gradient(circle at 20% 10%, rgba(20, 184, 166, 0.32), transparent 46%),
+               radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.24), transparent 45%);
+}
+
+[data-theme="candypop"] {
+  --bg-0: #1f0d2b;
+  --bg-1: #301442;
+  --bg-2: #421c5a;
+  --surface: rgba(57, 23, 78, 0.88);
+  --surface-strong: #411c59;
+  --border: rgba(244, 114, 182, 0.28);
+  --accent: #f472b6;
+  --accent-2: #c084fc;
+  --gold: #fde047;
+  --hero-glow: radial-gradient(circle at 20% 10%, rgba(244, 114, 182, 0.34), transparent 46%),
+               radial-gradient(circle at 85% 25%, rgba(192, 132, 252, 0.28), transparent 45%);
+}
+
+[data-theme="daybreak"] {
+  --bg-0: #f4f2fb;
+  --bg-1: #ffffff;
+  --bg-2: #ebe6fa;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-strong: #ffffff;
+  --surface-soft: rgba(34, 23, 68, 0.05);
+  --border: rgba(91, 58, 179, 0.16);
+  --border-strong: rgba(217, 119, 6, 0.4);
+  --text: #1a1134;
+  --text-muted: #5e547a;
+  --accent: #7c3aed;
+  --accent-2: #ec4899;
+  --gold: #f59e0b;
+  --gold-deep: #b45309;
+  --hero-glow: radial-gradient(circle at 18% 12%, rgba(124, 58, 237, 0.14), transparent 48%),
+               radial-gradient(circle at 85% 22%, rgba(245, 158, 11, 0.14), transparent 45%);
+  --shadow-card: 0 14px 32px rgba(48, 28, 108, 0.1);
+}
