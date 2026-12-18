@@ -1,21 +1,33 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Send, MessageCircle } from 'lucide-react';
 import type { ChatMessage } from '../types';
-import { FRAMES, REACTIONS } from '../data/catalog';
+import { BrandIcon, type BrandIconName } from './BrandIcon';
 import { sfx } from '../lib/sfx';
 
 interface RoomChatProps {
   messages: ChatMessage[];
   onSend: (text: string) => void;
-  onReact: (emoji: string) => void;
+  onReact?: (wireEmoji: string) => void;
   title?: string;
+  de?: boolean;
+  compact?: boolean;
 }
+
+export const REACTION_SPECS: { wire: string; label: string; icon: BrandIconName }[] = [
+  { wire: '🔥', label: 'Fire', icon: 'flame' },
+  { wire: '⚡', label: 'Clutch', icon: 'bolt' },
+  { wire: '🎉', label: 'Hype', icon: 'sparkle' },
+  { wire: '👑', label: 'Crown', icon: 'crown' },
+  { wire: '👏', label: 'GG', icon: 'star' },
+  { wire: '😱', label: 'Whoa', icon: 'target' },
+];
 
 export const RoomChat: React.FC<RoomChatProps> = ({
   messages,
   onSend,
   onReact,
-  title = 'Room Chat',
+  title,
+  de = false,
+  compact = false,
 }) => {
   const [text, setText] = useState('');
   const listRef = useRef<HTMLDivElement>(null);
@@ -36,79 +48,83 @@ export const RoomChat: React.FC<RoomChatProps> = ({
   };
 
   return (
-    <aside className="card chat-panel" aria-label={title}>
+    <aside
+      className="card chat-panel"
+      style={compact ? { height: 440 } : undefined}
+      aria-label={title || (de ? 'Raum-Chat' : 'Room Chat')}
+    >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <MessageCircle size={18} color="var(--gold)" />
-          <h3 style={{ fontSize: '1.08rem' }}>{title}</h3>
+          <BrandIcon name="chat" size={18} />
+          <h3 style={{ fontSize: '1.05rem' }}>{title || (de ? 'Live-Chat' : 'Room Chat')}</h3>
         </div>
-        <span className="muted" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-          Live
+        <span className="kicker" style={{ fontSize: '0.68rem' }}>
+          LIVE
         </span>
       </div>
 
       <div className="chat-messages" ref={listRef}>
         {messages.length === 0 && (
-          <p className="muted" style={{ fontSize: '0.88rem', textAlign: 'center', margin: 'auto 0' }}>
-            Say hello or fire off a reaction!
+          <p className="muted" style={{ fontSize: '0.86rem', textAlign: 'center', margin: 'auto 0' }}>
+            {de ? 'Schreib eine Nachricht oder sende einen Jubel!' : 'Say hello, talk strategy, or send a crowd reaction!'}
           </p>
         )}
-        {messages.map((m) => {
-          const frame = FRAMES.find((f) => f.id === m.frameId) || FRAMES[0];
-          return (
-            <div
-              key={m.id}
-              className={`chat-bubble ${m.system ? 'system' : m.isMe ? 'me' : ''}`}
-            >
+        {messages.map((m) => (
+          <div key={m.id} className={`chat-bubble ${m.system ? 'system' : m.isMe ? 'me' : ''}`}>
+            {!m.system && (
+              <span className="avatar-badge sm" title={m.name}>
+                {m.name.slice(0, 2).toUpperCase()}
+              </span>
+            )}
+            <div style={{ minWidth: 0, flex: 1 }}>
               {!m.system && (
-                <span
-                  className="avatar-badge sm"
-                  style={{ borderColor: frame.ring }}
+                <div
+                  style={{
+                    fontSize: '0.74rem',
+                    fontWeight: 800,
+                    color: m.isMe ? 'var(--green)' : 'var(--muted)',
+                  }}
                 >
-                  {m.avatar}
-                </span>
+                  {m.name}
+                </div>
               )}
-              <div style={{ minWidth: 0, flex: 1 }}>
-                {!m.system && (
-                  <div style={{ fontSize: '0.76rem', fontWeight: 800, color: m.isMe ? 'var(--gold)' : 'var(--text-muted)' }}>
-                    {m.name}
-                  </div>
-                )}
-                <div style={{ fontSize: '0.9rem', wordBreak: 'break-word' }}>{m.text}</div>
-              </div>
+              <div style={{ fontSize: '0.88rem', wordBreak: 'break-word' }}>{m.text}</div>
             </div>
-          );
-        })}
-      </div>
-
-      <div className="emote-bar" role="group" aria-label="Quick reactions">
-        {REACTIONS.map((em) => (
-          <button
-            key={em}
-            type="button"
-            className="emote-btn"
-            onClick={() => {
-              sfx.emote();
-              onReact(em);
-            }}
-            aria-label={`React with ${em}`}
-          >
-            {em}
-          </button>
+          </div>
         ))}
       </div>
+
+      {onReact && (
+        <div className="quips-bar" role="group" aria-label="Crowd reactions">
+          {REACTION_SPECS.map((rx) => (
+            <button
+              key={rx.wire}
+              type="button"
+              className="v62-chip"
+              style={{ minHeight: 32, padding: '4px 9px', fontSize: '0.76rem' }}
+              onClick={() => {
+                sfx.emote();
+                onReact(rx.wire);
+              }}
+            >
+              <BrandIcon name={rx.icon} size={14} />
+              <span>{rx.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', gap: 8 }}>
         <input
           className="field"
           value={text}
           maxLength={200}
-          placeholder="Message the room…"
+          placeholder={de ? 'Nachricht an den Raum…' : 'Message the room…'}
           aria-label="Room chat message"
           onChange={(e) => setText(e.target.value)}
         />
-        <button type="submit" className="btn btn-primary btn-sm" aria-label="Send message">
-          <Send size={15} />
+        <button type="submit" className="btn btn-accent btn-sm" aria-label="Send message">
+          <BrandIcon name="arrow" size={16} />
         </button>
       </form>
     </aside>

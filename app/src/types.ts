@@ -1,52 +1,114 @@
 export type ThemeId =
-  | 'arcade'
-  | 'midnight'
   | 'sunset'
+  | 'midnight'
+  | 'daybreak'
+  | 'forest'
   | 'deepsea'
   | 'candypop'
-  | 'daybreak'
   | 'custom';
 
-export type RouteId = 'home' | 'games' | 'party' | 'library' | 'profile';
-
-export type GamePillarId = 'classic' | 'conquest' | 'arcade' | 'interactive' | 'daily';
-
-export type ArcadeSubMode = 'royale' | 'duel' | 'showdown' | 'auction' | 'mix';
+export type RouteId = 'home' | 'games' | 'library' | 'party' | 'profile';
 
 export type GameModeId =
   | 'classic'
   | 'conquest'
   | 'royale'
   | 'duel'
+  | 'jackpot'
   | 'showdown'
   | 'auction'
   | 'mix'
+  | 'ghost'
+  | 'tournament'
   | 'interactive'
   | 'daily'
-  | 'solo';
+  | 'practice'
+  | 'challenge';
 
-export interface CosmeticFrame {
+export type ArcadeSubMode =
+  | 'royale'
+  | 'duel'
+  | 'jackpot'
+  | 'showdown'
+  | 'auction'
+  | 'mix'
+  | 'ghost'
+  | 'tournament';
+
+export type InteractiveFormatId =
+  | 'mixed'
+  | 'pin'
+  | 'location'
+  | 'circuit'
+  | 'image'
+  | 'clues'
+  | 'higher'
+  | 'odd'
+  | 'mistake'
+  | 'closest'
+  | 'route'
+  | 'diagram';
+
+export type InteractivePackId = 'mixed' | 'geography' | 'f1' | 'science' | 'logic' | 'transport';
+
+export interface CosmeticItem {
   id: string;
+  slot: 'avatar' | 'frame' | 'victory';
   name: string;
-  cost: number;
-  ring: string;
-  glow: string;
+  deName: string;
+  cost: number | null;
+  ring?: string;
+  badgeIcon?: string;
+}
+
+export interface OfficialPackMeta {
+  id: string;
+  code: string;
+  title: string;
+  deTitle: string;
+  description: string;
+  deDescription: string;
+  group: 'featured' | 'geography' | 'cities' | 'sports' | 'transport' | 'science' | 'culture';
+  sample?: { en: string; de: string; options: number }[];
+}
+
+export interface CustomQuizQuestionDraft {
+  text: string;
+  deText: string;
+  options: [string, string, string, string];
+  deOptions: [string, string, string, string];
+  explanation?: string;
+}
+
+export interface CustomQuizDraft {
+  id: string;
+  title: string;
+  description: string;
+  questions: CustomQuizQuestionDraft[];
+  updatedAt: number;
 }
 
 export interface PlayerProfile {
   name: string;
   avatar: string;
+  avatarCosmeticId: string;
   frameId: string;
+  victoryId: string;
   title: string;
+  country: string;
+  bio: string;
   coins: number;
   xp: number;
+  dailyStreak: number;
+  lastDailyClaimDate: string | null;
   gamesPlayed: number;
   wins: number;
   totalCorrect: number;
   totalAnswered: number;
   recentAccuracy: number[];
-  unlockedFrames: string[];
+  ownedCosmetics: string[];
   favouritePacks: string[];
+  customQuizzes: CustomQuizDraft[];
   lang: 'en' | 'de';
   theme: ThemeId;
   customBg: string;
@@ -54,6 +116,16 @@ export interface PlayerProfile {
   sfxEnabled: boolean;
   reducedMotion: boolean;
   defaultTimer: number;
+}
+
+export interface ServerAccountStatus {
+  configured: boolean;
+  signedIn: boolean;
+  displayName?: string;
+  discordAvatar?: string | null;
+  publicId?: string;
+  isPublic?: boolean;
+  level?: number;
 }
 
 export interface ToastItem {
@@ -66,7 +138,6 @@ export interface ChatMessage {
   id: string;
   name: string;
   avatar: string;
-  frameId?: string;
   text: string;
   at: number;
   isMe: boolean;
@@ -82,13 +153,11 @@ export interface ReactionBurst {
 }
 
 export interface PartyMember {
-  id: string;
   name: string;
   avatar: string;
-  frameId: string;
+  bot?: boolean;
   isMe: boolean;
   host: boolean;
-  isBot?: boolean;
   connected: boolean;
 }
 
@@ -101,7 +170,7 @@ export interface BallotOptionView {
 export interface PartyBallot {
   stage: 'mode' | 'map' | 'ready' | 'launched';
   round: number;
-  mode: GameModeId | null;
+  mode: string | null;
   map: string | null;
   lastTie: string[] | null;
   lastWinner: string | null;
@@ -112,69 +181,111 @@ export interface PartyBallot {
   canLock: boolean;
 }
 
-export interface PartyState {
+export interface PartyGameLink {
+  kind: 'classic' | 'conquest' | 'arcade' | 'interactive';
   code: string;
+  changed: number;
+  mode?: string | null;
+  map?: string | null;
+}
+
+export interface PartySession {
+  code: string;
+  token: string;
   visibility: 'private' | 'public';
+  revision: number;
   host: boolean;
   players: PartyMember[];
-  ballot: PartyBallot;
-  selectedPack: string;
+  ballot?: PartyBallot | null;
+  game?: PartyGameLink | null;
   chat: ChatMessage[];
   reactions: ReactionBurst[];
-  isLocalSim?: boolean;
-}
-
-export interface QuizQuestion {
-  id: string;
-  pack: string;
-  category: string;
-  text: string;
-  flagCode?: string;
-  options: string[];
-  correct: number;
-  explanation: string;
-}
-
-export interface InteractiveQuestion {
-  id: string;
-  format: 'pin' | 'estimate' | 'higher-lower' | 'odd-one-out' | 'flag-sprint';
-  prompt: string;
-  // pin
-  targetLat?: number;
-  targetLng?: number;
-  targetLabel?: string;
-  // estimate
-  unit?: string;
-  min?: number;
-  max?: number;
-  answerNumber?: number;
-  tolerance?: number;
-  // choice formats
-  flagCode?: string;
-  options?: string[];
-  correct?: number;
-  detail: string;
+  selectedPack: string;
 }
 
 export interface ActiveGameLaunch {
   instanceId: number;
   mode: GameModeId;
   packId: string;
-  mapId?: string;
-  players: PartyMember[];
+  // Server room handoff (when joining by PIN or created by Party)
+  joinCode?: string;
+  existingToken?: string;
+  roomPassword?: string;
+  asSpectator?: boolean;
+  solo?: boolean;
   fromParty?: boolean;
-  rounds?: number;
-  timerSeconds?: number;
+  partyBotCount?: number;
+  // Classic options
+  classicVisibility?: 'private' | 'public';
+  classicApproval?: boolean;
+  classicFormat?: 'classic' | 'blitz' | 'marathon' | 'endless';
+  classicDuration?: number;
+  classicPowers?: boolean;
+  classicWager?: boolean;
+  classicMystery?: boolean;
+  customQuiz?: CustomQuizDraft;
+  // Practice options
+  practiceCount?: 10 | 20 | 30 | 40;
+  practiceDifficulty?: 'mixed' | 'easy' | 'medium' | 'hard';
+  practiceBlitz?: boolean;
+  practiceEndless?: boolean;
+  // Conquest options
+  mapId?: string;
+  conquestScale?: 2 | 3 | 4 | 5;
+  conquestMode?: 'classic' | 'domination' | 'capital' | 'teams' | 'blitz' | 'survival';
+  conquestTempo?: 'round' | 'rush' | 'turn';
+  conquestBots?: number;
+  conquestBotSkill?: 'easy' | 'medium' | 'hard';
+  conquestRounds?: 5 | 10 | 15;
+  conquestWorldRules?: boolean;
+  conquestPowers?: boolean;
+  conquestCampaign?: string;
+  conquestCustomTiles?: [number, number][];
+  // Arcade options
+  arcadeRounds?: 5 | 8 | 10;
+  arcadeSize?: 2 | 4 | 8;
+  arcadeBots?: number;
+  arcadeGhostRace?: boolean;
+  // Interactive Arena options
+  interactivePack?: InteractivePackId;
+  interactiveKind?: InteractiveFormatId;
+  interactiveCount?: 5 | 10 | 15;
+  // Async Friend Challenge
+  challengeCode?: string;
+}
+
+export interface ConquestReplayPayload {
+  initial: { id: string; owner: number | null; capital: number | null; removed: boolean }[];
+  events: { type: 'capture' | 'remove'; tile: string; side?: number; previous?: number | null; at: number }[];
+  tiles: { id: string; q: number; r: number; bonus?: boolean; special?: string | null }[];
+  players: { name: string; side: number }[];
 }
 
 export interface MatchSummary {
   mode: GameModeId;
+  packId?: string;
+  roomCode?: string;
   won: boolean;
   score: number;
   correct: number;
   total: number;
   coinsEarned: number;
   xpEarned: number;
-  standings: { name: string; avatar: string; frameId: string; score: number; isMe?: boolean; badge?: string }[];
-  review: { prompt: string; chosen: string; answer: string; correct: boolean; note?: string }[];
+  canPublishGhost?: { code: string; token: string; pack: string };
+  conquestReplay?: ConquestReplayPayload;
+  standings: {
+    name: string;
+    avatar: string;
+    frameId?: string;
+    score: number;
+    isMe?: boolean;
+    badge?: string;
+  }[];
+  review: {
+    prompt: string;
+    chosen: string;
+    answer: string;
+    correct: boolean;
+    note?: string;
+  }[];
 }

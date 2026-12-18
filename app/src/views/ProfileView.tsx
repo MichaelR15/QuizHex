@@ -1,281 +1,515 @@
-import React from 'react';
-import { Coins, Trophy, Sparkles, Check, Lock } from 'lucide-react';
-import type { PlayerProfile } from '../types';
-import { AVATARS, FRAMES, TITLES } from '../data/catalog';
+import React, { useEffect, useState } from 'react';
+import type { PlayerProfile, ServerAccountStatus } from '../types';
+import { ThemedArt, type V62PaletteSpec } from '../lib/artRecolor';
+import { AVATAR_BADGE_MAP, COSMETIC_LOCKER_ITEMS } from '../data/catalog';
+import { experienceApi } from '../lib/apiClient';
+import { BrandIcon } from '../components/BrandIcon';
 import { sfx } from '../lib/sfx';
 
 interface ProfileViewProps {
   profile: PlayerProfile;
-  onUpdate: (patch: Partial<PlayerProfile>) => void;
-  onBuyOrEquipFrame: (frameId: string) => void;
+  accountStatus: ServerAccountStatus;
+  palette: V62PaletteSpec;
+  paletteKey: string;
+  onUpdateProfile: (patch: Partial<PlayerProfile>) => void;
+  onToast: (msg: string, tone?: 'info' | 'success' | 'error') => void;
 }
+
+const RANK_LADDER = [
+  { name: 'Recruit', minXp: 0 },
+  { name: 'Bronze Scout', minXp: 250 },
+  { name: 'Silver Tactician', minXp: 600 },
+  { name: 'Gold Champion', minXp: 1200 },
+  { name: 'Platinum Monarch', minXp: 2200 },
+  { name: 'Hex Legend', minXp: 4000 },
+];
 
 export const ProfileView: React.FC<ProfileViewProps> = ({
   profile,
-  onUpdate,
-  onBuyOrEquipFrame,
+  accountStatus,
+  palette,
+  paletteKey,
+  onUpdateProfile,
+  onToast,
 }) => {
-  const activeFrame = FRAMES.find((f) => f.id === profile.frameId) || FRAMES[0];
-  const level = Math.floor(profile.xp / 250) + 1;
-  const accuracy =
+  const de = profile.lang === 'de';
+  const [subTab, setSubTab] = useState<'locker' | 'leaderboard' | 'career'>('locker');
+  const [period, setPeriod] = useState<'all' | 'daily' | 'rated' | 'season'>('all');
+  const [leaders, setLeaders] = useState<any[]>([]);
+  const [loadingLeaders, setLoadingLeaders] = useState(false);
+
+  const today = new Date().toISOString().slice(0, 10);
+  const canClaimDaily = profile.lastDailyClaimDate !== today;
+
+  useEffect(() => {
+    if (subTab !== 'leaderboard') return;
+    setLoadingLeaders(true);
+    experienceApi
+      .leaderboard(period)
+      .then((res) => setLeaders(res.rows || []))
+      .catch(() => setLeaders([]))
+      .finally(() => setLoadingLeaders(false));
+  }, [subTab, period]);
+
+  const currentRank =
+    [...RANK_LADDER].reverse().find((r) => profile.xp >= r.minXp) || RANK_LADDER[0];
+  const level = Math.floor(profile.xp / 200) + 1;
+  const levelProgressPct = Math.round(((profile.xp % 200) / 200) * 100);
+  const overallAccuracy =
     profile.totalAnswered > 0
       ? Math.round((profile.totalCorrect / profile.totalAnswered) * 100)
       : 0;
 
-  const spark = profile.recentAccuracy.length ? profile.recentAccuracy : [65, 72, 80, 78, 90];
+  const badgeSpec = AVATAR_BADGE_MAP[profile.avatarCosmeticId] || AVATAR_BADGE_MAP['avatar-hex'];
+  const equippedFrame =
+    COSMETIC_LOCKER_ITEMS.find((i) => i.id === profile.frameId) || COSMETIC_LOCKER_ITEMS[5];
+
+  const handleClaimDailyCoins = () => {
+    if (!canClaimDaily) return;
+    sfx.coin();
+    onUpdateProfile({
+      coins: profile.coins + 25,
+      dailyStreak: profile.dailyStreak + 1,
+      lastDailyClaimDate: today,
+    });
+    onToast(de ? '+25 Hex Coins Tagesbonus eingesammelt!' : 'Claimed +25 Hex Coins daily chest!', 'success');
+  };
+
+  const handleBuyOrEquip = (itemId: string) => {
+    const item = COSMETIC_LOCKER_ITEMS.find((i) => i.id === itemId);
+    if (!item) return;
+    const owned = profile.ownedCosmetics.includes(item.id);
+    if (owned) {
+      sfx.click();
+      if (item.slot === 'avatar') {
+        const sp = AVATAR_BADGE_MAP[item.id] || AVATAR_BADGE_MAP['avatar-hex'];
+        onUpdateProfile({ avatarCosmeticId: item.id, avatar: sp.serverEmoji });
+      } else if (item.slot === 'frame') {
+        onUpdateProfile({ frameId: item.id });
+      } else {
+        onUpdateProfile({ victoryId: item.id });
+      }
+      onToast(`${de ? 'Ausgerüstet:' : 'Equipped'} ${de ? item.deName : item.name}!`, 'success');
+      return;
+    }
+
+    const cost = item.cost ?? 0;
+    if (profile.coins < cost) {
+      onToast(
+        de
+          ? `Noch ${cost - profile.coins} Hex Coins nötig — spiele eine Runde!`
+          : `Need ${cost - profile.coins} more Hex Coins — play a quick match!`,
+        'info'
+      );
+      return;
+    }
+
+    sfx.coin();
+    const patch: Partial<PlayerProfile> = {
+      coins: profile.coins - cost,
+      ownedCosmetics: [...profile.ownedCosmetics, item.id],
+    };
+    if (item.slot === 'avatar') {
+      const sp = AVATAR_BADGE_MAP[item.id] || AVATAR_BADGE_MAP['avatar-hex'];
+      patch.avatarCosmeticId = item.id;
+      patch.avatar = sp.serverEmoji;
+    } else if (item.slot === 'frame') {
+      patch.frameId = item.id;
+    } else {
+      patch.victoryId = item.id;
+    }
+    onUpdateProfile(patch);
+    onToast(`${de ? 'Freigeschaltet:' : 'Unlocked & equipped'} ${de ? item.deName : item.name}!`, 'success');
+  };
 
   return (
-    <div style={{ display: 'grid', gap: 24 }}>
-      {/* Identity & Real Stats */}
-      <section
-        className="card"
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr)',
-          gap: 24,
-          alignItems: 'center',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+    <div style={{ display: 'grid', gap: 22 }}>
+      {/* Top Player Identity & Daily Chest Hero */}
+      <section className="card" style={{ display: 'grid', gap: 18 }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'minmax(0, 1.3fr) minmax(240px, 0.7fr)',
+            gap: 20,
+            alignItems: 'center',
+          }}
+        >
+          <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div
+              className="avatar-badge lg"
+              style={{
+                border: equippedFrame.ring || '3px solid var(--green)',
+                background: 'var(--soft)',
+              }}
+            >
+              <BrandIcon name={badgeSpec.icon} size={30} />
+            </div>
+
+            <div style={{ flex: 1, minWidth: 200, display: 'grid', gap: 6 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <span className="kicker">
+                  LEVEL {level} · {currentRank.name.toUpperCase()}
+                </span>
+                <span className="voter-chip">
+                  <BrandIcon name="hex" size={13} />
+                  <span>{profile.coins.toLocaleString()} Hex Coins</span>
+                </span>
+              </div>
+
+              <h1 style={{ fontSize: '1.85rem' }}>{profile.name}</h1>
+
+              <div className="timer-track" style={{ maxWidth: 320, height: 9 }}>
+                <div
+                  className="timer-fill"
+                  style={{ width: `${levelProgressPct}%`, background: 'var(--green)' }}
+                />
+              </div>
+              <span className="muted" style={{ fontSize: '0.8rem', fontWeight: 700 }}>
+                {profile.xp} XP · {200 - (profile.xp % 200)} XP {de ? 'bis zum nächsten Level' : 'to next level'}
+              </span>
+            </div>
+          </div>
+
+          {/* Daily Hex Coin Chest + Discord Sync */}
           <div
-            className="avatar-badge lg"
+            className="card"
             style={{
-              borderColor: activeFrame.ring,
-              boxShadow: `0 0 24px ${activeFrame.glow}`,
+              background: 'var(--soft)',
+              padding: 15,
+              display: 'grid',
+              gap: 10,
             }}
           >
-            {profile.avatar}
-          </div>
-          <div style={{ display: 'grid', gap: 4 }}>
-            <div className="kicker" style={{ marginBottom: 0 }}>
-              {profile.title} · LEVEL {level}
-            </div>
-            <h1 style={{ fontSize: '2rem' }}>{profile.name}</h1>
-            <p className="muted" style={{ fontSize: '0.9rem' }}>
-              Your avatar, frame, and title appear live in Party Lobbies, Room Chat, and Podiums.
-            </p>
+            <button
+              type="button"
+              className={`btn ${canClaimDaily ? 'btn-gold' : 'btn-secondary'} btn-sweep`}
+              disabled={!canClaimDaily}
+              onClick={handleClaimDailyCoins}
+            >
+              <BrandIcon name="hex" size={16} />
+              <span>
+                {canClaimDaily
+                  ? de
+                    ? '+25 Tages-Münzen abholen!'
+                    : 'Claim +25 Daily Hex Coins!'
+                  : de
+                    ? 'Tagesbonus heute abgeholt ✓'
+                    : 'Daily Chest Claimed Today ✓'}
+              </span>
+            </button>
+
+            {accountStatus.signedIn ? (
+              <div className="muted" style={{ fontSize: '0.8rem', textAlign: 'center', fontWeight: 700 }}>
+                Discord synced as {accountStatus.displayName}
+              </div>
+            ) : accountStatus.configured ? (
+              <a
+                href="/api/auth/login"
+                className="btn btn-secondary btn-sm"
+                style={{ textDecoration: 'none' }}
+              >
+                <BrandIcon name="user" size={14} />
+                <span>{de ? 'Mit Discord synchronisieren' : 'Sync Cloud Profile with Discord'}</span>
+              </a>
+            ) : (
+              <div className="muted" style={{ fontSize: '0.78rem', textAlign: 'center', fontWeight: 650 }}>
+                {de
+                  ? 'Lokales Tischprofil aktiv (Münzen & Kosmetik werden automatisch gespeichert).'
+                  : 'Local Tabletop Profile active — coins, stats & cosmetics save automatically.'}
+              </div>
+            )}
           </div>
         </div>
 
-        <div className="grid-3" style={{ gap: 12 }}>
-          <div
-            style={{
-              padding: 14,
-              borderRadius: 16,
-              background: 'var(--surface-soft)',
-              border: '1px solid var(--border)',
-              textAlign: 'center',
-            }}
-          >
-            <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--gold)' }}>
-              {profile.coins.toLocaleString()}
-            </div>
-            <div className="muted" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-              Hex Coins
-            </div>
-          </div>
-          <div
-            style={{
-              padding: 14,
-              borderRadius: 16,
-              background: 'var(--surface-soft)',
-              border: '1px solid var(--border)',
-              textAlign: 'center',
-            }}
-          >
-            <div style={{ fontSize: '1.5rem', fontWeight: 800 }}>
-              {profile.wins}/{profile.gamesPlayed}
-            </div>
-            <div className="muted" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-              Wins / Games
-            </div>
-          </div>
-          <div
-            style={{
-              padding: 14,
-              borderRadius: 16,
-              background: 'var(--surface-soft)',
-              border: '1px solid var(--border)',
-              textAlign: 'center',
-            }}
-          >
-            <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--success)' }}>
-              {profile.totalAnswered > 0 ? `${accuracy}%` : '—'}
-            </div>
-            <div className="muted" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-              Accuracy
-            </div>
-          </div>
+        {/* Sub-navigation */}
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {(
+            [
+              ['locker', de ? 'Shop & Spind' : 'Cosmetic Shop & Locker', 'gem'],
+              ['career', de ? 'Karriere & Genauigkeit' : 'Career & Accuracy', 'medal'],
+              ['leaderboard', de ? 'Bestenlisten' : 'Global & Daily Leaderboards', 'trophy'],
+            ] as const
+          ).map(([id, label, icon]) => (
+            <button
+              key={id}
+              type="button"
+              className={`btn btn-sm ${subTab === id ? 'btn-accent' : 'btn-secondary'}`}
+              onClick={() => {
+                sfx.click();
+                setSubTab(id);
+              }}
+            >
+              <BrandIcon name={icon} size={15} />
+              <span>{label}</span>
+            </button>
+          ))}
         </div>
       </section>
 
-      {/* Cosmetics Locker (Shop + Equip Unified!) */}
-      <section className="card" style={{ display: 'grid', gap: 18 }}>
-        <div className="section-head" style={{ marginBottom: 0 }}>
-          <div>
-            <div className="kicker">
-              <Sparkles size={14} /> COSMETICS LOCKER &amp; HEX SHOP
+      {/* ── TAB 1: BLOOKET-STYLE COLLECTIBLE SHOP & LOCKER ── */}
+      {subTab === 'locker' && (
+        <div style={{ display: 'grid', gap: 18 }}>
+          <div className="grid-2">
+            <div className="card" style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+              <div className="v62-art-box" style={{ width: 92, height: 92, padding: 8 }}>
+                <ThemedArt kind="shop" palette={palette} paletteKey={paletteKey} alt="Hex Shop" />
+              </div>
+              <div>
+                <div className="kicker">EARNED IN-GAME · NEVER SOLD</div>
+                <h3 style={{ fontSize: '1.22rem' }}>{de ? 'Hex-Münzen-Shop' : 'Hex Coin Cosmetic Shop'}</h3>
+                <p className="muted" style={{ fontSize: '0.84rem' }}>
+                  {de
+                    ? 'Verdiene Münzen in jedem Spielmodus und schalte Embleme, Rahmen und Siegeseffekte frei.'
+                    : 'Earn Hex Coins from every match and daily chest to unlock emblems, frames, and podium effects.'}
+                </p>
+              </div>
             </div>
-            <h2>Avatar Frames</h2>
-          </div>
-          <span className="chip chip-gold">
-            <Coins size={15} /> {profile.coins.toLocaleString()} Coins
-          </span>
-        </div>
 
-        <div className="grid-3">
-          {FRAMES.map((f) => {
-            const owned = profile.unlockedFrames.includes(f.id);
-            const equipped = profile.frameId === f.id;
-            const canAfford = profile.coins >= f.cost;
-            return (
-              <div
-                key={f.id}
-                style={{
-                  padding: 16,
-                  borderRadius: 18,
-                  background: 'var(--bg-1)',
-                  border: equipped ? `2px solid ${f.ring}` : '1px solid var(--border)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: 12,
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <span
-                    className="avatar-badge"
-                    style={{ borderColor: f.ring, boxShadow: `0 0 14px ${f.glow}` }}
+            <div className="card" style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+              <div className="v62-art-box" style={{ width: 92, height: 92, padding: 8 }}>
+                <ThemedArt kind="locker" palette={palette} paletteKey={paletteKey} alt="Locker" />
+              </div>
+              <div>
+                <div className="kicker">{profile.ownedCosmetics.length} ITEMS UNLOCKED</div>
+                <h3 style={{ fontSize: '1.22rem' }}>{de ? 'Dein Spind' : 'Your Cosmetic Locker'}</h3>
+                <p className="muted" style={{ fontSize: '0.84rem' }}>
+                  {de
+                    ? 'Klicke auf freigeschaltete Gegenstände, um sie sofort am Spieltisch auszurüsten.'
+                    : 'Click any unlocked collectible below to equip it across lobbies, chat, and podiums.'}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid-4">
+            {COSMETIC_LOCKER_ITEMS.map((item) => {
+              const owned = profile.ownedCosmetics.includes(item.id);
+              const equipped =
+                profile.avatarCosmeticId === item.id ||
+                profile.frameId === item.id ||
+                profile.victoryId === item.id;
+              return (
+                <article
+                  key={item.id}
+                  className={`v62-game-card ${equipped ? 'featured' : ''}`}
+                  style={{ padding: 15 }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span className="kicker" style={{ fontSize: '0.68rem' }}>
+                      {item.slot.toUpperCase()}
+                    </span>
+                    <span className="voter-chip">
+                      {owned ? (equipped ? 'EQUIPPED' : 'OWNED') : `${item.cost} Coins`}
+                    </span>
+                  </div>
+
+                  <div
+                    style={{
+                      height: 76,
+                      borderRadius: 13,
+                      background: 'var(--soft)',
+                      display: 'grid',
+                      placeItems: 'center',
+                    }}
                   >
-                    {profile.avatar}
-                  </span>
-                  <div>
-                    <div style={{ fontWeight: 800 }}>{f.name}</div>
-                    <div className="muted" style={{ fontSize: '0.8rem' }}>
-                      {owned ? 'Owned' : `${f.cost} Coins`}
+                    <div
+                      className="avatar-badge"
+                      style={{
+                        border: item.ring || '2px solid var(--line)',
+                      }}
+                    >
+                      <BrandIcon
+                        name={
+                          (item.badgeIcon as any) ||
+                          (item.slot === 'frame' ? 'shield' : 'sparkle')
+                        }
+                        size={20}
+                      />
                     </div>
                   </div>
-                </div>
-                <button
-                  type="button"
-                  className={`btn btn-sm ${equipped ? 'btn-secondary' : owned ? 'btn-primary' : 'btn-gold'}`}
-                  disabled={!owned && !canAfford}
-                  onClick={() => onBuyOrEquipFrame(f.id)}
-                >
-                  {equipped ? (
-                    <>
-                      <Check size={14} /> Equipped
-                    </>
-                  ) : owned ? (
-                    'Equip'
-                  ) : (
-                    <>
-                      <Lock size={13} /> Unlock
-                    </>
-                  )}
-                </button>
-              </div>
-            );
-          })}
-        </div>
 
+                  <h3 style={{ fontSize: '1.05rem' }}>{de ? item.deName : item.name}</h3>
+
+                  <button
+                    type="button"
+                    disabled={equipped}
+                    className={`btn btn-sm ${owned ? 'btn-secondary' : 'btn-accent'} btn-sweep`}
+                    onClick={() => handleBuyOrEquip(item.id)}
+                  >
+                    {equipped
+                      ? de
+                        ? 'Aktiv ✓'
+                        : 'Equipped ✓'
+                      : owned
+                        ? de
+                          ? 'Ausrüsten'
+                          : 'Equip'
+                        : `${de ? 'Freischalten' : 'Unlock'} (${item.cost})`}
+                  </button>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* ── TAB 2: CAREER STATS & WORKING ACCURACY TREND CHART ── */}
+      {subTab === 'career' && (
         <div className="grid-2">
-          <div>
-            <div style={{ fontWeight: 800, marginBottom: 10 }}>Pick Avatar</div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              {AVATARS.map((av) => (
-                <button
-                  key={av}
-                  type="button"
-                  onClick={() => {
-                    sfx.click();
-                    onUpdate({ avatar: av });
-                  }}
+          <section className="card" style={{ display: 'grid', gap: 14 }}>
+            <div className="kicker">{de ? 'SPIELSTATISTIK' : 'CAREER PERFORMANCE'}</div>
+            <div className="grid-2">
+              {[
+                [de ? 'Gespielte Runden' : 'Matches Played', profile.gamesPlayed],
+                [de ? 'Siege' : 'Victories', profile.wins],
+                [de ? 'Richtige Antworten' : 'Correct Answers', profile.totalCorrect],
+                [de ? 'Trefferquote' : 'Accuracy Rate', `${overallAccuracy}%`],
+              ].map(([lbl, val]) => (
+                <div
+                  key={String(lbl)}
                   style={{
-                    width: 44,
-                    height: 44,
-                    fontSize: '1.35rem',
-                    borderRadius: 12,
-                    border: profile.avatar === av ? '2px solid var(--gold)' : '1px solid var(--border)',
-                    background: profile.avatar === av ? 'rgba(251,191,36,0.18)' : 'var(--bg-1)',
-                    cursor: 'pointer',
+                    padding: 14,
+                    borderRadius: 14,
+                    background: 'var(--soft)',
+                    border: '1px solid var(--line)',
                   }}
                 >
-                  {av}
-                </button>
+                  <div className="muted" style={{ fontSize: '0.8rem', fontWeight: 750 }}>
+                    {lbl}
+                  </div>
+                  <strong style={{ fontSize: '1.55rem', fontFamily: 'Fredoka, sans-serif' }}>
+                    {val}
+                  </strong>
+                </div>
               ))}
             </div>
-          </div>
+          </section>
 
-          <div>
-            <div style={{ fontWeight: 800, marginBottom: 10 }}>Player Title</div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              {TITLES.map((t) => (
+          <section className="card" style={{ display: 'grid', gap: 14 }}>
+            <div className="kicker">{de ? 'GENAUIGKEITS-VERLAUF' : 'RECENT MATCH ACCURACY TREND'}</div>
+            <div
+              style={{
+                height: 165,
+                borderRadius: 14,
+                background: 'var(--soft)',
+                border: '1px solid var(--line)',
+                padding: '16px 14px 10px',
+                display: 'flex',
+                alignItems: 'flex-end',
+                gap: 10,
+              }}
+            >
+              {(profile.recentAccuracy.length ? profile.recentAccuracy : [65, 72, 80, 78, 90]).map(
+                (pct, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      flex: 1,
+                      height: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'flex-end',
+                      alignItems: 'center',
+                      gap: 5,
+                    }}
+                  >
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800 }}>{pct}%</span>
+                    <div
+                      style={{
+                        width: '100%',
+                        maxWidth: 42,
+                        height: `${Math.max(12, pct)}%`,
+                        borderRadius: '8px 8px 4px 4px',
+                        background: 'var(--green)',
+                      }}
+                    />
+                  </div>
+                )
+              )}
+            </div>
+          </section>
+        </div>
+      )}
+
+      {/* ── TAB 3: GLOBAL & DAILY LEADERBOARDS ── */}
+      {subTab === 'leaderboard' && (
+        <section className="card" style={{ display: 'grid', gap: 14 }}>
+          <div className="section-head">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div className="v62-art-box" style={{ width: 62, height: 62, padding: 5 }}>
+                <ThemedArt kind="trophy" palette={palette} paletteKey={paletteKey} alt="Leaderboards" />
+              </div>
+              <div>
+                <div className="kicker">VERIFIED RANKINGS</div>
+                <h2 style={{ fontSize: '1.4rem' }}>{de ? 'Bestenliste' : 'QuizHex Leaderboards'}</h2>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {(
+                [
+                  ['all', de ? 'Gesamtpunkte' : 'All-Time Points'],
+                  ['daily', de ? 'Heute (Daily)' : 'Today’s Daily'],
+                  ['rated', de ? 'Elo-Wertung' : 'Rated Elo'],
+                  ['season', de ? 'Saison' : 'This Season'],
+                ] as const
+              ).map(([pId, pLbl]) => (
                 <button
-                  key={t}
+                  key={pId}
                   type="button"
-                  className={`btn btn-sm ${profile.title === t ? 'btn-primary' : 'btn-secondary'}`}
-                  onClick={() => {
-                    sfx.click();
-                    onUpdate({ title: t });
-                  }}
+                  className={`v62-chip ${period === pId ? 'party-live' : ''}`}
+                  onClick={() => setPeriod(pId)}
                 >
-                  {t}
+                  {pLbl}
                 </button>
               ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Working Recent Accuracy Sparkline Chart (Fixes the blank purple rectangle bug!) */}
-      <section className="card" style={{ display: 'grid', gap: 12 }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Trophy size={18} color="var(--gold)" />
-            <h3>Recent Match Accuracy</h3>
-          </div>
-          <span className="muted" style={{ fontSize: '0.84rem' }}>
-            {profile.recentAccuracy.length
-              ? `Last ${profile.recentAccuracy.length} matches`
-              : 'Sample trend — play a match to record yours'}
-          </span>
-        </div>
-        <svg viewBox="0 0 420 110" style={{ width: '100%', height: 110, overflow: 'visible' }}>
-          {[25, 50, 75, 100].map((v) => {
-            const y = 100 - v * 0.85;
-            return (
-              <g key={v}>
-                <line x1="28" y1={y} x2="410" y2={y} stroke="rgba(255,255,255,0.1)" strokeDasharray="4 4" />
-                <text x="0" y={y + 4} fill="var(--text-muted)" fontSize="10">
-                  {v}%
-                </text>
-              </g>
-            );
-          })}
-          <polyline
-            fill="none"
-            stroke="var(--gold)"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            points={spark
-              .map((v, i) => {
-                const x = 40 + (i * 355) / Math.max(1, spark.length - 1);
-                const y = 100 - v * 0.85;
-                return `${x},${y}`;
-              })
-              .join(' ')}
-          />
-          {spark.map((v, i) => {
-            const x = 40 + (i * 355) / Math.max(1, spark.length - 1);
-            const y = 100 - v * 0.85;
-            return (
-              <circle key={i} cx={x} cy={y} r="5" fill="var(--accent)" stroke="var(--gold)" strokeWidth="2" />
-            );
-          })}
-        </svg>
-      </section>
+          {loadingLeaders ? (
+            <p className="muted">{de ? 'Lade Rangliste…' : 'Loading standings…'}</p>
+          ) : leaders.length === 0 ? (
+            <p className="muted">
+              {de ? 'Noch keine öffentlichen Einträge für diesen Zeitraum.' : 'No public ranked entries for this period yet.'}
+            </p>
+          ) : (
+            <div style={{ display: 'grid', gap: 8 }}>
+              {leaders.map((row, idx) => (
+                <div
+                  key={row.id || idx}
+                  style={{
+                    padding: '11px 15px',
+                    borderRadius: 13,
+                    background: idx === 0 ? 'color-mix(in srgb, var(--spark) 22%, var(--white))' : 'var(--soft)',
+                    border: '1px solid var(--line)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 12,
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <strong style={{ width: 28, fontFamily: 'Fredoka, sans-serif', fontSize: '1.1rem' }}>
+                      #{idx + 1}
+                    </strong>
+                    <div>
+                      <div style={{ fontWeight: 800 }}>
+                        {row.name} {row.country ? `· ${row.country}` : ''}
+                      </div>
+                      <div className="muted" style={{ fontSize: '0.78rem' }}>
+                        {row.wins} {de ? 'Siege' : 'wins'} / {row.games} {de ? 'Spiele' : 'games'}
+                      </div>
+                    </div>
+                  </div>
+                  <strong style={{ fontSize: '1.12rem', color: 'var(--green)' }}>
+                    {Number(row.score).toLocaleString()} {period === 'daily' ? '/ 10' : 'pts'}
+                  </strong>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
     </div>
   );
 };

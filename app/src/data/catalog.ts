@@ -1,412 +1,345 @@
+import type { ArtKind } from '../lib/artRecolor';
+import type { BrandIconName } from '../components/BrandIcon';
 import type {
-  CosmeticFrame,
-  GameModeId,
-  GamePillarId,
-  InteractiveQuestion,
-  QuizQuestion,
-  ThemeId,
+  ArcadeSubMode,
+  CosmeticItem,
+  InteractiveFormatId,
+  OfficialPackMeta,
 } from '../types';
 
-export const REACTIONS = ['🔥', '😂', '😱', '👏', '🎉', '💀', '👑', '⚡'] as const;
-
-export const AVATARS = [
-  '🦊', '😎', '👾', '🐙', '🦄', '🦉', '🤖', '🦁', '🐼', '🐸', '⚡', '👑',
-];
-
-export const THEMES: { id: ThemeId; name: string; bg: string; accent: string; gold: string }[] = [
-  { id: 'arcade', name: 'Arcade', bg: '#110b24', accent: '#a855f7', gold: '#fbbf24' },
-  { id: 'midnight', name: 'Midnight', bg: '#090d1a', accent: '#38bdf8', gold: '#facc15' },
-  { id: 'sunset', name: 'Solar Flare', bg: '#1d0c18', accent: '#f97316', gold: '#fde047' },
-  { id: 'deepsea', name: 'Deep Sea', bg: '#061822', accent: '#14b8a6', gold: '#fcd34d' },
-  { id: 'candypop', name: 'Candy Pop', bg: '#1f0d2b', accent: '#f472b6', gold: '#fde047' },
-  { id: 'daybreak', name: 'Daybreak', bg: '#f4f2fb', accent: '#7c3aed', gold: '#f59e0b' },
-  { id: 'custom', name: 'Custom', bg: '#16112d', accent: '#ec4899', gold: '#fbbf24' },
-];
-
-export const FRAMES: CosmeticFrame[] = [
-  { id: 'arcade-violet', name: 'Arcade Violet', cost: 0, ring: '#a855f7', glow: 'rgba(168,85,247,0.45)' },
-  { id: 'gold-crown', name: 'Champion Gold', cost: 150, ring: '#fbbf24', glow: 'rgba(251,191,36,0.5)' },
-  { id: 'cyber-cyan', name: 'Cyber Cyan', cost: 200, ring: '#38bdf8', glow: 'rgba(56,189,248,0.5)' },
-  { id: 'crimson-blaze', name: 'Crimson Blaze', cost: 250, ring: '#fb7185', glow: 'rgba(251,113,133,0.5)' },
-  { id: 'emerald-hex', name: 'Emerald Hex', cost: 300, ring: '#34d399', glow: 'rgba(52,211,153,0.5)' },
-  { id: 'prism-legend', name: 'Prism Legend', cost: 500, ring: '#f472b6', glow: 'rgba(244,114,182,0.55)' },
-];
-
-export const TITLES = [
-  'Quiz Rookie',
-  'Fastest Buzzer',
-  'Hex Strategist',
-  'Party Legend',
-  'Trivia Grandmaster',
-];
-
-export interface ModeMeta {
-  id: GameModeId;
-  pillar: GamePillarId;
-  name: string;
-  tagline: string;
-  players: string;
-  gradient: string;
-  accent: string;
-  icon: string;
-  votable: boolean;
-}
-
-export const CURATED_MODES: ModeMeta[] = [
-  {
-    id: 'classic',
-    pillar: 'classic',
-    name: 'Classic Quiz',
-    tagline: 'Fast-paced timed trivia with streaks, suspense reveals, and live reactions.',
-    players: '1–20 players',
-    gradient: 'linear-gradient(135deg, rgba(168,85,247,0.28), rgba(236,72,153,0.16))',
-    accent: '#a855f7',
-    icon: '⚡',
-    votable: true,
-  },
-  {
-    id: 'conquest',
-    pillar: 'conquest',
-    name: 'Hex Conquest',
-    tagline: 'Answer fast to capture territory across real and fictional hex battlefields.',
-    players: '1–4 players',
-    gradient: 'linear-gradient(135deg, rgba(251,191,36,0.28), rgba(249,115,22,0.16))',
-    accent: '#fbbf24',
-    icon: '⬡',
-    votable: true,
-  },
-  {
-    id: 'interactive',
-    pillar: 'interactive',
-    name: 'Interactive Arena',
-    tagline: 'Pin the map, closest-answer sliders, flag sprints, and visual puzzles.',
-    players: '1–8 players',
-    gradient: 'linear-gradient(135deg, rgba(56,189,248,0.28), rgba(20,184,166,0.16))',
-    accent: '#38bdf8',
-    icon: '🎯',
-    votable: true,
-  },
-  {
-    id: 'royale',
-    pillar: 'arcade',
-    name: 'Hex Royale',
-    tagline: 'Three lives. Miss a question, lose a heart. Last player standing wins.',
-    players: '2–8 players',
-    gradient: 'linear-gradient(135deg, rgba(251,113,133,0.28), rgba(168,85,247,0.16))',
-    accent: '#fb7185',
-    icon: '❤️',
-    votable: true,
-  },
-  {
-    id: 'showdown',
-    pillar: 'arcade',
-    name: 'Hex Showdown',
-    tagline: 'Pick categories and point tiles on a live multi-row trivia board.',
-    players: '2–4 players',
-    gradient: 'linear-gradient(135deg, rgba(99,102,241,0.3), rgba(56,189,248,0.16))',
-    accent: '#818cf8',
-    icon: '🎲',
-    votable: true,
-  },
-  {
-    id: 'auction',
-    pillar: 'arcade',
-    name: 'Hex Auction',
-    tagline: 'Wager your match points with the bid slider before the question drops.',
-    players: '2–4 players',
-    gradient: 'linear-gradient(135deg, rgba(245,158,11,0.28), rgba(234,179,8,0.14))',
-    accent: '#f59e0b',
-    icon: '👑',
-    votable: true,
-  },
-  {
-    id: 'mix',
-    pillar: 'arcade',
-    name: 'Party Mix',
-    tagline: 'Every round switches rules with a live splash card — Royale, Duel, Auction & more!',
-    players: '2–6 players',
-    gradient: 'linear-gradient(135deg, rgba(236,72,153,0.28), rgba(251,191,36,0.16))',
-    accent: '#ec4899',
-    icon: '🎪',
-    votable: true,
-  },
-  {
-    id: 'duel',
-    pillar: 'arcade',
-    name: 'Hex Duel',
-    tagline: 'Head-to-head 100 HP showdown — deal damage with every right answer.',
-    players: '1v1',
-    gradient: 'linear-gradient(135deg, rgba(244,63,94,0.28), rgba(249,115,22,0.16))',
-    accent: '#f43f5e',
-    icon: '⚔️',
-    votable: true,
-  },
-  {
-    id: 'daily',
-    pillar: 'daily',
-    name: 'Daily Challenge',
-    tagline: 'Ten fresh questions every day with timers, flags, and full answer review.',
-    players: 'Solo',
-    gradient: 'linear-gradient(135deg, rgba(52,211,153,0.28), rgba(56,189,248,0.16))',
-    accent: '#34d399',
-    icon: '🌟',
-    votable: false,
-  },
-];
-
-export interface PackMeta {
+export interface ConquestMapSpec {
   id: string;
-  title: string;
-  category: 'geo' | 'culture' | 'tech' | 'sport' | 'general';
-  desc: string;
-  icon: string;
-  accent: string;
+  name: string;
+  deName: string;
+  region: 'fictional' | 'europe' | 'world';
+  recommendedPack: string;
 }
 
-export const PACKS: PackMeta[] = [
-  { id: 'mixed', title: 'Mixed Party Mix', category: 'general', desc: 'A crowd-pleasing mix of trivia, flags, pop culture, and science.', icon: '🎉', accent: '#a855f7' },
-  { id: 'world-flags', title: 'World Flags', category: 'geo', desc: 'Identify national flags rendered crisp and clear every round.', icon: '🚩', accent: '#38bdf8' },
-  { id: 'world-capitals', title: 'World Capitals', category: 'geo', desc: 'From Reykjavik to Wellington — test your global capital speed.', icon: '🌍', accent: '#14b8a6' },
-  { id: 'berlin', title: 'Berlin & Neukölln', category: 'geo', desc: 'U-Bahn lines, Spätis, landmarks, and local Berlin legends.', icon: '🐻', accent: '#f59e0b' },
-  { id: 'uk', title: 'United Kingdom', category: 'geo', desc: 'Cities, counties, railways, and British trivia classics.', icon: '🇬🇧', accent: '#6366f1' },
-  { id: 'science-technology', title: 'Science & Tech', category: 'tech', desc: 'Space, physics, computing, and wild discoveries.', icon: '🔬', accent: '#22d3ee' },
-  { id: 'films-television', title: 'Films & TV', category: 'culture', desc: 'Iconic quotes, directors, soundtracks, and cult classics.', icon: '🎬', accent: '#ec4899' },
-  { id: 'music', title: 'Music & Anthems', category: 'culture', desc: 'Chart-toppers, albums, festivals, and legendary bands.', icon: '🎵', accent: '#f472b6' },
-  { id: 'f1', title: 'Formula 1 & Motorsport', category: 'sport', desc: 'Circuits, champions, team history, and race strategy.', icon: '🏎️', accent: '#ef4444' },
-  { id: 'football', title: 'World Football', category: 'sport', desc: 'World Cups, iconic clubs, derbies, and records.', icon: '⚽', accent: '#10b981' },
-  { id: 'video-games', title: 'Video Games', category: 'sport', desc: 'Retro classics, indie hits, and modern gaming worlds.', icon: '🎮', accent: '#8b5cf6' },
-  { id: 'food-drink', title: 'Food & Drink', category: 'culture', desc: 'Street food, cuisines, spices, and culinary origins.', icon: '🍜', accent: '#fb923c' },
+export const CONQUEST_MAPS: ConquestMapSpec[] = [
+  { id: 'kingdom', name: 'Hex Kingdom', deName: 'Hex-Königreich', region: 'fictional', recommendedPack: 'mixed' },
+  { id: 'archipelago', name: 'Shattered Archipelago', deName: 'Inselarchipel', region: 'fictional', recommendedPack: 'maritime' },
+  { id: 'world', name: 'World Continents', deName: 'Weltkontinente', region: 'world', recommendedPack: 'world' },
+  { id: 'europe', name: 'Europe', deName: 'Europa', region: 'europe', recommendedPack: 'europe' },
+  { id: 'uk', name: 'United Kingdom', deName: 'Vereinigtes Königreich', region: 'europe', recommendedPack: 'uk' },
+  { id: 'germany', name: 'Germany', deName: 'Deutschland', region: 'europe', recommendedPack: 'german' },
+  { id: 'norfolk', name: 'Norfolk & Broads', deName: 'Norfolk & Broads', region: 'europe', recommendedPack: 'norfolk' },
+  { id: 'france', name: 'France', deName: 'Frankreich', region: 'europe', recommendedPack: 'culture' },
+  { id: 'spain', name: 'Spain', deName: 'Spanien', region: 'europe', recommendedPack: 'europe' },
+  { id: 'italy', name: 'Italy', deName: 'Italien', region: 'europe', recommendedPack: 'food-drink' },
+  { id: 'ireland', name: 'Ireland', deName: 'Irland', region: 'europe', recommendedPack: 'music' },
+  { id: 'netherlands', name: 'Netherlands', deName: 'Niederlande', region: 'europe', recommendedPack: 'transport' },
+  { id: 'poland', name: 'Poland', deName: 'Polen', region: 'europe', recommendedPack: 'british-railways' },
+  { id: 'japan', name: 'Japan', deName: 'Japan', region: 'world', recommendedPack: 'video-games' },
+  { id: 'australia', name: 'Australia', deName: 'Australien', region: 'world', recommendedPack: 'animals-nature' },
+  { id: 'brazil', name: 'Brazil', deName: 'Brasilien', region: 'world', recommendedPack: 'football' },
+  { id: 'usa', name: 'United States', deName: 'USA', region: 'world', recommendedPack: 'films-television' },
+  { id: 'canada', name: 'Canada', deName: 'Kanada', region: 'world', recommendedPack: 'animals-nature' },
+  { id: 'africa', name: 'Africa', deName: 'Afrika', region: 'world', recommendedPack: 'world-capitals' },
+  { id: 'southamerica', name: 'South America', deName: 'Südamerika', region: 'world', recommendedPack: 'guess-country' },
+  { id: 'northamerica', name: 'North America', deName: 'Nordamerika', region: 'world', recommendedPack: 'aviation' },
+  { id: 'oceania', name: 'Oceania', deName: 'Ozeanien', region: 'world', recommendedPack: 'maritime' },
 ];
 
-export const CONQUEST_MAPS: { id: string; name: string; region: string; tiles: [number, number][] }[] = [
+export const CONQUEST_CAMPAIGNS = [
   {
-    id: 'kingdom',
-    name: 'The Green Kingdom',
-    region: 'Fictional',
-    tiles: [
-      [0, -2], [1, -2], [2, -2],
-      [-1, -1], [0, -1], [1, -1], [2, -1],
-      [-2, 0], [-1, 0], [0, 0], [1, 0], [2, 0],
-      [-2, 1], [-1, 1], [0, 1], [1, 1],
-      [-2, 2], [-1, 2], [0, 2],
-    ],
+    id: 'frontier',
+    name: '1. Frontier Outpost',
+    deName: '1. Grenzaußenposten',
+    map: 'kingdom',
+    desc: '5-round Warmup vs 1 Easy Bot on Hex Kingdom with Tactical Powers.',
+    deDesc: '5 Runden gegen 1 leichten Bot im Hex-Königreich mit Taktik-Kräften.',
   },
   {
-    id: 'archipelago',
-    name: 'Starlight Archipelago',
-    region: 'Fictional',
-    tiles: [
-      [-1, -2], [0, -2], [2, -2],
-      [-2, -1], [-1, -1], [1, -1], [2, -1],
-      [-1, 0], [0, 0], [1, 0],
-      [-2, 1], [-1, 1], [1, 1], [2, 1],
-      [-2, 2], [0, 2], [1, 2],
-    ],
+    id: 'islands',
+    name: '2. Island Domination',
+    deName: '2. Inselherrschaft',
+    map: 'archipelago',
+    desc: 'Capture >50% of the Archipelago against a Medium Bot.',
+    deDesc: 'Erobere über 50 % des Archipels gegen einen mittleren Bot.',
   },
   {
     id: 'europe',
-    name: 'Europe',
-    region: 'Continent',
-    tiles: [
-      [0, -2], [1, -2],
-      [-2, -1], [-1, -1], [0, -1], [1, -1], [2, -1],
-      [-2, 0], [-1, 0], [0, 0], [1, 0], [2, 0],
-      [-1, 1], [0, 1], [1, 1],
-      [-1, 2], [1, 2],
-    ],
+    name: '3. European Capitals',
+    deName: '3. Europäische Hauptstädte',
+    map: 'europe',
+    desc: 'Turn-by-turn Capital Siege across Europe vs 2 Rivals.',
+    deDesc: 'Rundenbasierte Hauptstadt-Belagerung in Europa gegen 2 Rivalen.',
   },
   {
     id: 'world',
-    name: 'World Map',
-    region: 'Global',
-    tiles: [
-      [-2, -1], [-1, -1], [1, -1], [2, -1],
-      [-2, 0], [-1, 0], [0, 0], [1, 0], [2, 0],
-      [-1, 1], [0, 1], [1, 1], [2, 1],
-      [-1, 2], [2, 2],
-    ],
+    name: '4. World Blitz Finale',
+    deName: '4. Welt-Blitz-Finale',
+    map: 'world',
+    desc: 'Real-time 5-minute Rush across all continents vs 3 Hard Bots!',
+    deDesc: '5-Minuten-Echtzeit-Rush über alle Kontinente gegen 3 schwere Bots!',
   },
 ];
 
-// High-craft bilingual-ready question bank with guaranteed crisp flag visuals (fixing the Daily Quiz missing-flag bug!)
-export const QUESTION_BANK: QuizQuestion[] = [
-  {
-    id: 'q1', pack: 'world-capitals', category: 'Geography',
-    text: 'Which city is the capital of Australia?',
-    options: ['Sydney', 'Canberra', 'Melbourne', 'Brisbane'],
-    correct: 1,
-    explanation: 'Canberra was chosen in 1908 as a compromise between rivals Sydney and Melbourne.',
-  },
-  {
-    id: 'q2', pack: 'world-flags', category: 'Flags',
-    text: 'Which country uses this flag?',
-    flagCode: 'jp',
-    options: ['South Korea', 'Japan', 'Palau', 'Bangladesh'],
-    correct: 1,
-    explanation: 'Japan’s Nisshōki features a crimson sun disc on a white field.',
-  },
-  {
-    id: 'q3', pack: 'science-technology', category: 'Science',
-    text: 'Which planet in our solar system rotates on its side at roughly 98 degrees?',
-    options: ['Neptune', 'Venus', 'Uranus', 'Saturn'],
-    correct: 2,
-    explanation: 'Uranus has an extreme axial tilt of 97.77°, making it roll around the Sun.',
-  },
-  {
-    id: 'q4', pack: 'films-television', category: 'Cinema',
-    text: 'Which 2019 South Korean thriller became the first non-English film to win Best Picture at the Oscars?',
-    options: ['Oldboy', 'Parasite', 'Train to Busan', 'Memories of Murder'],
-    correct: 1,
-    explanation: 'Bong Joon-ho’s Parasite won four Academy Awards including Best Picture.',
-  },
-  {
-    id: 'q5', pack: 'world-flags', category: 'Flags',
-    text: 'Which country uses this flag?',
-    flagCode: 'br',
-    options: ['Argentina', 'Colombia', 'Brazil', 'Portugal'],
-    correct: 2,
-    explanation: 'Brazil’s flag shows a yellow diamond and starry blue globe on a green field.',
-  },
-  {
-    id: 'q6', pack: 'f1', category: 'Motorsport',
-    text: 'Which historic circuit hosts the Formula 1 Italian Grand Prix?',
-    options: ['Imola', 'Monza', 'Mugello', 'Spa-Francorchamps'],
-    correct: 1,
-    explanation: 'Autodromo Nazionale Monza, the "Temple of Speed", has hosted almost every Italian GP.',
-  },
-  {
-    id: 'q7', pack: 'berlin', category: 'Berlin',
-    text: 'Which Berlin U-Bahn line is famous for running through Neukölln from Wittenau to Hermannstraße?',
-    options: ['U1', 'U6', 'U8', 'U9'],
-    correct: 2,
-    explanation: 'The U8 runs north-south right through Alexanderplatz, Kottbusser Tor, and Neukölln.',
-  },
-  {
-    id: 'q8', pack: 'music', category: 'Music',
-    text: 'Which band released the landmark 1973 album "The Dark Side of the Moon"?',
-    options: ['Led Zeppelin', 'Pink Floyd', 'Queen', 'Fleetwood Mac'],
-    correct: 1,
-    explanation: 'Pink Floyd’s eighth studio album spent over 900 weeks on the Billboard 200.',
-  },
-  {
-    id: 'q9', pack: 'world-flags', category: 'Flags',
-    text: 'Which country uses this flag?',
-    flagCode: 'ch',
-    options: ['Denmark', 'Austria', 'Switzerland', 'Norway'],
-    correct: 2,
-    explanation: 'Switzerland’s flag is one of only two square sovereign-state flags in the world.',
-  },
-  {
-    id: 'q10', pack: 'video-games', category: 'Gaming',
-    text: 'In The Legend of Zelda series, what is the name of the kingdom most games take place in?',
-    options: ['Tamriel', 'Hyrule', 'Kanto', 'Azeroth'],
-    correct: 1,
-    explanation: 'Hyrule is the recurring fantasy kingdom protected by Link and Princess Zelda.',
-  },
-  {
-    id: 'q11', pack: 'food-drink', category: 'Food',
-    text: 'Which spice gives traditional Spanish paella its vibrant golden-yellow colour?',
-    options: ['Cardamom', 'Saffron', 'Star anise', 'Sumac'],
-    correct: 1,
-    explanation: 'Saffron threads infuse Valencian paella with both aroma and golden colour.',
-  },
-  {
-    id: 'q12', pack: 'football', category: 'Football',
-    text: 'Which country won the first-ever FIFA World Cup in 1930?',
-    options: ['Brazil', 'Italy', 'Uruguay', 'Argentina'],
-    correct: 2,
-    explanation: 'Host nation Uruguay defeated Argentina 4–2 in the 1930 final in Montevideo.',
-  },
-  {
-    id: 'q13', pack: 'world-capitals', category: 'Geography',
-    text: 'What is the capital city of Iceland?',
-    options: ['Oslo', 'Reykjavík', 'Helsinki', 'Tórshavn'],
-    correct: 1,
-    explanation: 'Reykjavík is the world’s northernmost capital of a sovereign state.',
-  },
-  {
-    id: 'q14', pack: 'science-technology', category: 'Science',
-    text: 'What does HTTP status code 418 humorously stand for?',
-    options: ['Too Many Pings', 'I’m a teapot', 'Server Asleep', 'Coffee Required'],
-    correct: 1,
-    explanation: 'RFC 2324 defined 418 "I’m a teapot" as an April Fools’ joke in 1998.',
-  },
-  {
-    id: 'q15', pack: 'uk', category: 'UK',
-    text: 'Which London Underground line is shown in bright yellow on the Tube map?',
-    options: ['Victoria', 'Circle', 'Central', 'Piccadilly'],
-    correct: 1,
-    explanation: 'The Circle line is the signature yellow loop around central London.',
-  },
-];
-
-export const INTERACTIVE_QUESTIONS: InteractiveQuestion[] = [
-  {
-    id: 'iq1',
-    format: 'pin',
-    prompt: 'Pin the map: Where is Tokyo?',
-    targetLat: 35.68,
-    targetLng: 139.69,
-    targetLabel: 'Tokyo, Japan',
-    detail: 'Tokyo sits on the eastern coast of Honshu, Japan (35.7°N, 139.7°E).',
-  },
-  {
-    id: 'iq2',
-    format: 'estimate',
-    prompt: 'Closest answer wins: How tall is the Eiffel Tower (including antenna)?',
-    unit: 'metres',
-    min: 100,
-    max: 600,
-    answerNumber: 330,
-    tolerance: 45,
-    detail: 'With its modern broadcast antenna, the Eiffel Tower stands 330 metres tall.',
-  },
-  {
-    id: 'iq3',
-    format: 'flag-sprint',
-    prompt: 'Flag Sprint: Which nation flies this banner?',
-    flagCode: 'ca',
-    options: ['Canada', 'Peru', 'Austria', 'Lebanon'],
-    correct: 0,
-    detail: 'Canada adopted the iconic 11-pointed red maple leaf flag in 1965.',
-  },
-  {
-    id: 'iq4',
-    format: 'higher-lower',
-    prompt: 'Higher or Lower: Does Mount Kilimanjaro stand higher than 5,500 metres?',
-    options: ['Higher (> 5,500 m)', 'Lower (< 5,500 m)'],
-    correct: 0,
-    detail: 'Uhuru Peak on Mount Kilimanjaro reaches 5,895 metres — Africa’s highest point.',
-  },
-  {
-    id: 'iq5',
-    format: 'odd-one-out',
-    prompt: 'Odd One Out: Which of these cities is NOT on the Danube River?',
-    options: ['Vienna', 'Budapest', 'Belgrade', 'Prague'],
-    correct: 3,
-    detail: 'Prague sits on the Vltava River, whereas Vienna, Budapest, and Belgrade are on the Danube.',
-  },
-  {
-    id: 'iq6',
-    format: 'estimate',
-    prompt: 'Closest answer wins: In what year did humans first land on the Moon?',
-    unit: 'year',
-    min: 1950,
-    max: 1990,
-    answerNumber: 1969,
-    tolerance: 4,
-    detail: 'Apollo 11 landed on the Sea of Tranquility on 20 July 1969.',
-  },
-];
-
-export function getFlagSvgUrl(code: string): string {
-  // Crisp inline-safe flagcdn SVG with fallback emoji
-  return `https://flagcdn.com/${code.toLowerCase()}.svg`;
+export interface PartyVoteModeSpec {
+  id: string;
+  title: string;
+  deTitle: string;
+  tagline: string;
+  deTagline: string;
+  art: ArtKind;
+  icon: BrandIconName;
+  seats: string;
 }
 
-export function getQuestionsForPack(packId: string, count = 6): QuizQuestion[] {
-  const exact = packId === 'mixed' ? QUESTION_BANK : QUESTION_BANK.filter((q) => q.pack === packId);
-  const pool = exact.length >= count ? exact : [...exact, ...QUESTION_BANK.filter((q) => !exact.includes(q))];
-  const shuffled = [...pool].sort(() => Math.random() - 0.5);
-  return shuffled.slice(0, count);
+export const PARTY_MODE_CARDS: Record<string, PartyVoteModeSpec> = {
+  conquest: {
+    id: 'conquest',
+    title: 'Hex Conquest',
+    deTitle: 'Hex-Eroberung',
+    tagline: 'Capture territory across 22 geographic & kingdom hex maps!',
+    deTagline: 'Erobere Gebiete auf 22 Länder- und Königreichskarten!',
+    art: 'conquest',
+    icon: 'conquest',
+    seats: '2–4 Players',
+  },
+  classic: {
+    id: 'classic',
+    title: 'Classic Trivia',
+    deTitle: 'Klassisches Quiz',
+    tagline: 'Fast Kahoot-style rounds, speed bonuses, streaks & double points.',
+    deTagline: 'Schnelle Quizrunden, Geschwindigkeitsbonus, Serien & doppelte Punkte.',
+    art: 'classic',
+    icon: 'play',
+    seats: '2–20 Players',
+  },
+  royale: {
+    id: 'royale',
+    title: 'Survival Royale',
+    deTitle: 'Survival Royale',
+    tagline: 'Start with 3 Hearts. Miss a question, lose a heart — last standing wins!',
+    deTagline: 'Starte mit 3 Herzen. Fehler kosten ein Herz — wer überlebt, gewinnt!',
+    art: 'trophy',
+    icon: 'shield',
+    seats: '2–4 Players',
+  },
+  duel: {
+    id: 'duel',
+    title: 'Head-to-Head Duel',
+    deTitle: '1-gegen-1-Duell',
+    tagline: '100 HP health bars! Fast streaks deal bonus combo damage.',
+    deTagline: '100-LP-Balken! Schnelle Serien verursachen Kombo-Schaden.',
+    art: 'trophy',
+    icon: 'swords',
+    seats: '2 Players',
+  },
+  jackpot: {
+    id: 'jackpot',
+    title: 'Jackpot Wheel',
+    deTitle: 'Jackpot-Rad',
+    tagline: 'Every right answer spins for 2x, 3x Triple Jackpot, or a Shield!',
+    deTagline: 'Jede richtige Antwort dreht um 2x, 3x Jackpot oder ein Schutzschild!',
+    art: 'shop',
+    icon: 'gem',
+    seats: '2–4 Players',
+  },
+  showdown: {
+    id: 'showdown',
+    title: 'Category Showdown',
+    deTitle: 'Kategorie-Showdown',
+    tagline: 'Players take turns drafting 100 / 200 / 300-point board tiles!',
+    deTagline: 'Wählt abwechselnd 100-, 200- oder 300-Punkte-Kategorien!',
+    art: 'classic',
+    icon: 'layers',
+    seats: '2–4 Players',
+  },
+  auction: {
+    id: 'auction',
+    title: 'Hex Auction',
+    deTitle: 'Hex-Auktion',
+    tagline: 'Slide your secret point wager BEFORE seeing the question!',
+    deTagline: 'Setze dein geheimes Punktegebot VOR der Frage!',
+    art: 'shop',
+    icon: 'flame',
+    seats: '2–4 Players',
+  },
+  mix: {
+    id: 'mix',
+    title: 'Party Mix Chaos',
+    deTitle: 'Party-Mix-Chaos',
+    tagline: 'Rules switch every single round — Royale, Duel, Jackpot, Showdown & Auction!',
+    deTagline: 'Jede Runde neue Regeln — Royale, Duell, Jackpot, Showdown & Auktion!',
+    art: 'social',
+    icon: 'bolt',
+    seats: '2–4 Players',
+  },
+  interactive: {
+    id: 'interactive',
+    title: 'Interactive Arena',
+    deTitle: 'Interaktive Arena',
+    tagline: 'Drop world map pins, trace F1 circuits, dial sliders & connect routes!',
+    deTagline: 'Weltkarten-Pins, F1-Strecken, Schätzregler & Routen-Puzzles!',
+    art: 'interactive',
+    icon: 'target',
+    seats: '2–8 Players',
+  },
+  tournament: {
+    id: 'tournament',
+    title: 'Knockout Bracket',
+    deTitle: 'K.-o.-Turnierbaum',
+    tagline: '3-question knockout duels advancing through a live tournament tree!',
+    deTagline: '3-Fragen-K.-o.-Duelle durch einen Live-Turnierbaum!',
+    art: 'trophy',
+    icon: 'trophy',
+    seats: '4 or 8 Players',
+  },
+};
+
+export const ARCADE_MODES: {
+  id: ArcadeSubMode;
+  title: string;
+  deTitle: string;
+  desc: string;
+  deDesc: string;
+  icon: BrandIconName;
+  badge: string;
+}[] = [
+  {
+    id: 'mix',
+    title: 'Party Mix',
+    deTitle: 'Party-Mix',
+    desc: 'Rule-switch banner every round cycling Royale, Duel, Jackpot, Showdown & Auction.',
+    deDesc: 'Jede Runde neue Spielregel: Royale, Duell, Jackpot, Showdown & Auktion.',
+    icon: 'bolt',
+    badge: 'Crowd Favourite',
+  },
+  {
+    id: 'auction',
+    title: 'Hex Auction',
+    deTitle: 'Hex-Auktion',
+    desc: 'Start with 100 pts and slide your secret wager before the question drops.',
+    deDesc: 'Starte mit 100 Pkt. und wähle deinen Einsatz am Regler vor der Frage.',
+    icon: 'gem',
+    badge: 'Bid Slider',
+  },
+  {
+    id: 'royale',
+    title: 'Survival Royale',
+    deTitle: 'Survival Royale',
+    desc: '3 lives per player — wrong answers shatter a heart until one survivor remains.',
+    deDesc: '3 Leben pro Spieler — Fehler kosten ein Herz bis zum letzten Überlebenden.',
+    icon: 'shield',
+    badge: '3 Lives',
+  },
+  {
+    id: 'duel',
+    title: '1v1 Health Duel',
+    deTitle: '1v1-Duell',
+    desc: '100 HP combat bars where streak combos amplify your strike damage.',
+    deDesc: '100-LP-Balken, bei denen Serien deinen Schaden erhöhen.',
+    icon: 'swords',
+    badge: '100 HP',
+  },
+  {
+    id: 'showdown',
+    title: 'Category Showdown',
+    deTitle: 'Kategorie-Showdown',
+    desc: 'Draft 100, 200, or 300-point topics when the spotlight lands on you.',
+    deDesc: 'Wähle 100-, 200- oder 300-Punkte-Themen im Rampenlicht.',
+    icon: 'layers',
+    badge: '100–300 Pts',
+  },
+  {
+    id: 'jackpot',
+    title: 'Jackpot Multiplier',
+    deTitle: 'Jackpot-Multiplikator',
+    desc: 'Correct answers roll for Double (200), Triple (300), or a Block Shield!',
+    deDesc: 'Richtige Antworten würfeln um 200, 300 Punkte oder Schutzschild!',
+    icon: 'star',
+    badge: 'Up to 3x',
+  },
+  {
+    id: 'tournament',
+    title: 'Tournament Bracket',
+    deTitle: 'Turnierbaum',
+    desc: '4 or 8-player knockout bracket — now playable solo against AI rivals!',
+    deDesc: '4er- oder 8er-Turnierbaum — jetzt auch solo gegen KI-Rivalen spielbar!',
+    icon: 'trophy',
+    badge: '4 or 8 Bracket',
+  },
+  {
+    id: 'ghost',
+    title: 'Ghost Time Trial',
+    deTitle: 'Geister-Zeitrennen',
+    desc: 'Record a 10-question benchmark ghost or race the pack record live!',
+    deDesc: 'Nimm einen 10-Fragen-Geist auf oder fahre gegen den Paketrekord!',
+    icon: 'clock',
+    badge: 'Record & Race',
+  },
+];
+
+export const INTERACTIVE_FORMATS: {
+  id: InteractiveFormatId;
+  title: string;
+  deTitle: string;
+  desc: string;
+  icon: BrandIconName;
+}[] = [
+  { id: 'mixed', title: 'All 11 Formats Mix', deTitle: 'Alle 11 Formate', desc: 'Balanced variety across maps, circuits, sliders & schematics.', icon: 'sparkle' },
+  { id: 'pin', title: 'Drop the Map Pin', deTitle: 'Karten-Pin setzen', desc: 'Click the world map within tolerance km of the target city.', icon: 'map' },
+  { id: 'location', title: 'Marked City', deTitle: 'Markierte Stadt', desc: 'Identify which world city is pulsing on the map.', icon: 'globe' },
+  { id: 'circuit', title: 'F1 Circuit Trace', deTitle: 'F1-Streckenlayout', desc: 'Recognize the Grand Prix track from its vector geometry.', icon: 'flag' },
+  { id: 'image', title: 'Progressive Reveal', deTitle: 'Stufen-Aufdeckung', desc: 'Answer early as 5 vector segments draw in for bonus points!', icon: 'bolt' },
+  { id: 'clues', title: '3-Stage Clues', deTitle: '3-Stufen-Hinweise', desc: 'New clue unlocks every 10s — earlier guesses score up to 1000.', icon: 'search' },
+  { id: 'closest', title: 'Precision Slider', deTitle: 'Präzisions-Regler', desc: 'Dial in exact lengths, protons, or metrics on a live number scale.', icon: 'target' },
+  { id: 'route', title: 'Transit Route Graph', deTitle: 'Routen-Netzwerk', desc: 'Click connected station/hub nodes from origin to destination.', icon: 'compass' },
+  { id: 'diagram', title: 'Visual Schematic', deTitle: 'Schemazeichnung', desc: 'Read orbits, layers, logic gates, and scientific diagrams.', icon: 'layers' },
+  { id: 'higher', title: 'Higher or Lower', deTitle: 'Höher oder niedriger', desc: 'Compare atomic numbers and benchmarks against a reference card.', icon: 'flame' },
+  { id: 'odd', title: 'Odd One Out', deTitle: 'Was passt nicht?', desc: 'Spot the single intruder among four candidates.', icon: 'shield' },
+  { id: 'mistake', title: 'Spot the Mistake', deTitle: 'Finde den Fehler', desc: 'Catch the false equation or statement under time pressure.', icon: 'check' },
+];
+
+export const COSMETIC_LOCKER_ITEMS: CosmeticItem[] = [
+  { id: 'avatar-hex', slot: 'avatar', name: 'Hex Scout', deName: 'Hex-Späher', cost: 0, badgeIcon: 'hex' },
+  { id: 'avatar-fox', slot: 'avatar', name: 'Copper Fox', deName: 'Kupferfuchs', cost: 45, badgeIcon: 'flame' },
+  { id: 'avatar-owl', slot: 'avatar', name: 'Night Owl', deName: 'Nachteule', cost: 75, badgeIcon: 'book' },
+  { id: 'avatar-rocket', slot: 'avatar', name: 'Orbit Pilot', deName: 'Orbitpilot', cost: 100, badgeIcon: 'bolt' },
+  { id: 'avatar-crown', slot: 'avatar', name: 'Hex Monarch', deName: 'Hexmonarch', cost: 150, badgeIcon: 'crown' },
+  { id: 'frame-none', slot: 'frame', name: 'Tabletop Classic', deName: 'Klassisch', cost: 0, ring: '2px solid var(--line)' },
+  { id: 'frame-aurora', slot: 'frame', name: 'Aurora Mint', deName: 'Aurora', cost: 60, ring: '3px solid #26a67e' },
+  { id: 'frame-solar', slot: 'frame', name: 'Solar Gold', deName: 'Sonnengold', cost: 100, ring: '3px solid #e3a018' },
+  { id: 'frame-ice', slot: 'frame', name: ' Sapphire Frost', deName: 'Saphirfrost', cost: 120, ring: '3px solid #2980df' },
+  { id: 'victory-none', slot: 'victory', name: 'Standard Podium', deName: 'Standard-Podium', cost: 0 },
+  { id: 'victory-stars', slot: 'victory', name: 'Starburst Confetti', deName: 'Sternenregen', cost: 70 },
+  { id: 'victory-orbit', slot: 'victory', name: 'Golden Hex Orbit', deName: 'Goldener Hex-Orbit', cost: 120 },
+];
+
+export const AVATAR_BADGE_MAP: Record<string, { code: string; icon: BrandIconName; serverEmoji: string }> = {
+  'avatar-hex': { code: 'HX', icon: 'hex', serverEmoji: '😎' },
+  'avatar-fox': { code: 'FX', icon: 'flame', serverEmoji: '🦊' },
+  'avatar-owl': { code: 'OW', icon: 'book', serverEmoji: '🦉' },
+  'avatar-rocket': { code: 'RK', icon: 'bolt', serverEmoji: '🚀' },
+  'avatar-crown': { code: 'CR', icon: 'crown', serverEmoji: '⭐' },
+};
+
+export const FALLBACK_PACKS: OfficialPackMeta[] = [
+  { id: 'mixed', code: 'MIX', title: 'All-Topics Mix', deTitle: 'Alle Themen gemischt', description: 'Balanced questions across every official QuizHex pack.', deDescription: 'Ausgewogene Fragen aus allen offiziellen QuizHex-Paketen.', group: 'featured' },
+  { id: 'general', code: 'GEN', title: 'General Knowledge', deTitle: 'Allgemeinwissen', description: 'Broad everyday trivia across history, culture, and science.', deDescription: 'Breites Quizwissen aus Geschichte, Kultur und Wissenschaft.', group: 'featured' },
+  { id: 'world-flags', code: 'FLAG', title: 'Flags of the world', deTitle: 'Flaggen der Welt', description: 'Identify national flags from their appearance.', deDescription: 'Nationalflaggen anhand ihres Aussehens erkennen.', group: 'geography' },
+  { id: 'world', code: 'WRLD', title: 'World Geography', deTitle: 'Weltgeografie', description: 'Continents, landmarks, rivers, borders, and nations.', deDescription: 'Kontinente, Wahrzeichen, Flüsse, Grenzen und Staaten.', group: 'geography' },
+  { id: 'europe', code: 'EUR', title: 'Europe', deTitle: 'Europa', description: 'European countries, cities, languages, and culture.', deDescription: 'Europäische Länder, Städte, Sprachen und Kultur.', group: 'geography' },
+  { id: 'british-railways', code: 'RAIL', title: 'British railways', deTitle: 'Britische Eisenbahnen', description: 'Railway history, engineering and stations.', deDescription: 'Bahngeschichte, Technik und Bahnhöfe.', group: 'transport' },
+  { id: 'f1', code: 'F1', title: 'Formula 1', deTitle: 'Formel 1', description: 'Grand Prix circuits, champions, teams, and racing rules.', deDescription: 'Grand-Prix-Strecken, Weltmeister, Teams und Rennregeln.', group: 'sports' },
+];
+
+export function getDailyConquestPick(packs: OfficialPackMeta[]): {
+  date: string;
+  map: ConquestMapSpec;
+  pack: OfficialPackMeta;
+} {
+  const date = new Date().toISOString().slice(0, 10);
+  let h = 2166136261;
+  for (let i = 0; i < date.length; i++) {
+    h ^= date.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  const geoMaps = CONQUEST_MAPS.filter((m) => m.region !== 'fictional');
+  const map = geoMaps[(h >>> 0) % geoMaps.length] || CONQUEST_MAPS[12];
+  const pool = packs.filter((p) => p.id !== 'mixed');
+  const pack = pool[((h >>> 4) >>> 0) % Math.max(1, pool.length)] || FALLBACK_PACKS[5];
+  return { date, map, pack };
 }

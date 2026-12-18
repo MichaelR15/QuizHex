@@ -80,6 +80,25 @@ class SoundEngine {
     this.tone(494, 0.11, 'triangle', 0.13, 0.06);
     this.tone(659, 0.18, 'triangle', 0.15, 0.12);
   }
+
+  launch() {
+    this.tone(440, 0.09, 'triangle', 0.12, 0);
+    this.tone(587.33, 0.11, 'triangle', 0.13, 0.06);
+    this.tone(783.99, 0.16, 'triangle', 0.14, 0.12);
+  }
+
+  fanfare() {
+    this.winnerFanfare();
+  }
+
+  tick(step = 0) {
+    this.rouletteTick(step);
+  }
+
+  coin() {
+    this.tone(987.77, 0.08, 'sine', 0.12, 0);
+    this.tone(1318.51, 0.18, 'sine', 0.14, 0.07);
+  }
 }
 
 export const sfx = new SoundEngine();

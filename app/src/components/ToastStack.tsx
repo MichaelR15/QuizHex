@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X } from 'lucide-react';
 import type { ToastItem } from '../types';
 
 export const ToastStack: React.FC<{
@@ -14,16 +13,16 @@ export const ToastStack: React.FC<{
           <motion.div
             key={t.id}
             className="toast-item"
-            initial={{ opacity: 0, y: 24, scale: 0.92 }}
+            initial={{ opacity: 0, y: 20, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 14, scale: 0.92 }}
+            exit={{ opacity: 0, y: 12, scale: 0.94 }}
             style={{
               borderColor:
                 t.tone === 'error'
-                  ? 'var(--danger)'
+                  ? '#e21b3c'
                   : t.tone === 'success'
-                    ? 'var(--success)'
-                    : 'var(--border-strong)',
+                    ? '#26890c'
+                    : 'var(--green)',
             }}
           >
             <span>{t.message}</span>
@@ -32,15 +31,17 @@ export const ToastStack: React.FC<{
               onClick={() => onDismiss(t.id)}
               aria-label="Dismiss notification"
               style={{
-                background: 'none',
-                border: 'none',
+                background: 'var(--soft)',
+                border: '1px solid var(--line)',
+                borderRadius: 8,
+                padding: '2px 7px',
                 cursor: 'pointer',
-                display: 'grid',
-                placeItems: 'center',
-                color: 'var(--text-muted)',
+                fontWeight: 800,
+                fontSize: '0.78rem',
+                color: 'var(--muted)',
               }}
             >
-              <X size={15} />
+              ×
             </button>
           </motion.div>
         ))}

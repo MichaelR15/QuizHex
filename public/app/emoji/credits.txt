@@ -1,0 +1,1 @@
+Emoji graphics by Twitter, Inc. and Twemoji contributors. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/ — source https://github.com/jdecked/twemoji — SVG assets packaged by @twemoji/svg 15.0.0. No changes to artwork.
