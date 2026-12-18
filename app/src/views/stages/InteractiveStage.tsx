@@ -274,21 +274,110 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
           )}
 
           {state.phase === 'lobby' && (
-            <section className="card" style={{ display: 'grid', gap: 12 }}>
-              <div className="kicker">INTERACTIVE ARENA LOBBY · I-{state.code}</div>
-              <h2>{state.players.length} {de ? 'Spieler verbunden' : 'Players Connected'}</h2>
-              {state.me?.host && (
-                <button
-                  type="button"
-                  className="btn btn-accent btn-sweep"
-                  disabled={state.players.length < (state.solo ? 1 : 2)}
-                  onClick={async () => {
-                    const res = await interactiveApi.call({ action: 'start', code: state.code, token });
-                    setState(res.state);
-                  }}
-                >
-                  {de ? 'Arena starten' : 'Start Arena'}
-                </button>
+            <section className="card" style={{ display: 'grid', gap: 16 }}>
+              <div className="section-head">
+                <div>
+                  <div className="kicker">INTERACTIVE ARENA LOBBY · PIN I-{state.code}</div>
+                  <h2 style={{ fontSize: '1.45rem' }}>
+                    {state.players.length}/8{' '}
+                    {state.players.length === 1
+                      ? de
+                        ? 'Spieler im Raum'
+                        : 'Player Seated'
+                      : de
+                        ? 'Spieler im Raum'
+                        : 'Players Seated'}
+                  </h2>
+                </div>
+
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="btn btn-gold btn-sm btn-sweep"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(`I-${state.code}`).catch(() => {});
+                      sfx.click();
+                      onToast(
+                        de ? `Code I-${state.code} kopiert!` : `Copied I-${state.code} to clipboard!`,
+                        'success'
+                      );
+                    }}
+                  >
+                    <span>{de ? 'Code kopieren' : 'Copy PIN'}</span>
+                  </button>
+
+                  {state.me?.host && !state.solo && state.players.length < 8 && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={async () => {
+                        sfx.click();
+                        try {
+                          const res = await interactiveApi.call({ action: 'bot', code: state.code, token });
+                          setState(res.state);
+                          onToast(
+                            de ? 'KI-Rivale zur Arena hinzugefügt!' : 'AI Rival added to Arena table!',
+                            'success'
+                          );
+                        } catch (e: any) {
+                          onToast(e.message || 'Could not add bot', 'error');
+                        }
+                      }}
+                    >
+                      <BrandIcon name="bot" size={15} />
+                      <span>{de ? '+ KI-Rivale' : '+ Add Bot'}</span>
+                    </button>
+                  )}
+
+                  {state.me?.host && (
+                    <button
+                      type="button"
+                      className="btn btn-accent btn-sweep"
+                      disabled={state.players.length < (state.solo ? 1 : 2)}
+                      onClick={async () => {
+                        sfx.launch();
+                        try {
+                          const res = await interactiveApi.call({ action: 'start', code: state.code, token });
+                          setState(res.state);
+                        } catch (e: any) {
+                          onToast(e.message || 'Could not start Arena', 'error');
+                        }
+                      }}
+                    >
+                      <BrandIcon name="play" size={15} />
+                      <span>{de ? 'Arena starten!' : 'Start Arena!'}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                {(state.players || []).map((pl: any) => (
+                  <span
+                    key={pl.slot}
+                    className="voter-chip"
+                    style={{
+                      padding: '6px 12px',
+                      borderColor: pl.isMe ? 'var(--green)' : 'var(--line)',
+                    }}
+                  >
+                    <BrandIcon name={pl.bot ? 'bot' : pl.host ? 'crown' : 'user'} size={14} />
+                    <span>{pl.name}</span>
+                    {pl.bot && (
+                      <span className="muted" style={{ fontSize: '0.7rem' }}>
+                        ({de ? 'KI' : 'AI'})
+                      </span>
+                    )}
+                  </span>
+                ))}
+              </div>
+
+              {state.players.length < 2 && !state.solo && (
+                <p className="muted" style={{ fontSize: '0.86rem' }}>
+                  {de
+                    ? `Teile den Code I-${state.code} mit Freunden oder füge KI-Rivalen hinzu, um Plätze aufzufüllen!`
+                    : `Share PIN I-${state.code} with friends or click "+ Add Bot" to fill open Arena seats with AI rivals!`}
+                </p>
               )}
             </section>
           )}
@@ -851,7 +940,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                       </span>
                     )}
                   </div>
-                  {state.solo && state.me?.host && (
+                  {state.me?.host && (
                     <button
                       type="button"
                       className="btn btn-accent btn-sm btn-sweep"

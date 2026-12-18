@@ -73,6 +73,7 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
   const [loading, setLoading] = useState(true);
   const [chosenChoice, setChosenChoice] = useState<number | null>(null);
   const [bidValue, setBidValue] = useState<number>(20);
+  const [simulating, setSimulating] = useState<boolean>(false);
   const [nowMs, setNowMs] = useState<number>(Date.now());
   const reviewRef = useRef<{ prompt: string; chosen: string; answer: string; correct: boolean }[]>([]);
   const recordedRoundsRef = useRef<Set<number>>(new Set());
@@ -106,6 +107,7 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
             solo: launch.solo !== false,
             bots: launch.arcadeBots || (launch.mode === 'duel' ? 1 : 3),
             race: launch.arcadeGhostRace === true,
+            freshSeed: launch.arcadeGhostFreshSeed === true,
           });
           if (alive) {
             setToken(res.token);
@@ -208,11 +210,11 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
 
     if (state.mode === 'ghost' && state.ghost) {
       standings.push({
-        name: 'Pack Ghost Record',
+        name: state.ghost.fresh ? 'Ghost Average Pace' : 'Pack Ghost Record',
         avatar: 'GH',
         score: state.ghost.score,
         isMe: false,
-        badge: 'Benchmark',
+        badge: state.ghost.fresh ? 'Fresh-Q Pace' : 'Fixed 10-Q Seed',
       });
       standings.sort((a, b) => b.score - a.score);
     }
@@ -261,9 +263,17 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
           ? de
             ? '10 Sprint-Fragen — stelle einen neuen Geister-Rekord auf!'
             : '10 sprint questions — set a fast benchmark ghost to publish!'
-          : de
-            ? ruleSpec.deDesc
-            : ruleSpec.desc;
+          : state.mode === 'ghost' && state.ghost?.fresh
+            ? de
+              ? '10 frische Fragen — schlage das Durchschnittstempo des Paket-Geistes!'
+              : 'Fresh 10-Q Seed — beat the Recorded Ghost’s average per-round pace!'
+            : state.mode === 'ghost' && state.ghost
+              ? de
+                ? 'Fester 10-Fragen-Speedrun — 1:1-Zwischenzeiten gegen den Paket-Geist!'
+                : 'Fixed 10-Q Speedrun Seed — 1:1 split race on the recorded benchmark!'
+              : de
+                ? ruleSpec.deDesc
+                : ruleSpec.desc;
   const mePlayer = (state.players || []).find((p: any) => p.isMe);
   const meFullScore = Math.max(0, mePlayer?.score ?? 0);
   const meMaxBid = Math.floor(meFullScore / 5) * 5;
@@ -353,12 +363,12 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
             </motion.div>
           )}
 
-          {/* Eliminated / Spectating Banner */}
+          {/* Eliminated / Spectating Banner + Instant Simulate to Final Podium */}
           {state.phase !== 'lobby' && state.me?.eliminated && (
             <div
               className="card"
               style={{
-                padding: '11px 16px',
+                padding: '12px 16px',
                 background: 'color-mix(in srgb, #e21b3c 11%, var(--white))',
                 borderColor: '#e21b3c',
                 display: 'flex',
@@ -370,12 +380,47 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
             >
               <strong style={{ fontSize: '0.9rem' }}>
                 {de
-                  ? 'Ausgeschieden — du schaust den verbleibenden Rivalen bis zum Podium zu…'
-                  : 'Eliminated — Spectating remaining rivals to the Final Podium…'}
+                  ? 'Ausgeschieden — schau den Bots zu oder simuliere direkt bis zum Podium!'
+                  : 'Eliminated — watch rivals finish or fast-forward straight to the Final Podium!'}
               </strong>
-              <button type="button" className="btn btn-secondary btn-sm" onClick={onExit}>
-                {de ? 'Zum Tisch zurück' : 'Leave Early'}
-              </button>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                {state.me?.canFastForward && (
+                  <button
+                    type="button"
+                    disabled={simulating}
+                    className="btn btn-accent btn-sm btn-sweep"
+                    onClick={async () => {
+                      setSimulating(true);
+                      sfx.launch();
+                      try {
+                        const res = await arcadeApi.call({
+                          action: 'fastForward',
+                          code: state.code,
+                          token,
+                        });
+                        setState(res.state);
+                      } catch (e: any) {
+                        onToast(e.message || 'Could not simulate remaining rounds', 'error');
+                        setSimulating(false);
+                      }
+                    }}
+                  >
+                    <BrandIcon name="bolt" size={14} />
+                    <span>
+                      {simulating
+                        ? de
+                          ? 'Simuliere…'
+                          : 'Simulating…'
+                        : de
+                          ? 'Bot-Runden simulieren → Zum Podium'
+                          : 'Simulate Remaining Bot Rounds → Final Podium'}
+                    </span>
+                  </button>
+                )}
+                <button type="button" className="btn btn-secondary btn-sm" onClick={onExit}>
+                  {de ? 'Verlassen' : 'Leave Early'}
+                </button>
+              </div>
             </div>
           )}
 
@@ -678,7 +723,15 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontWeight: 750 }}>{de ? 'Paket-Geist' : 'Recorded Ghost'}</span>
+                    <span style={{ fontWeight: 750 }}>
+                      {state.ghost.fresh
+                        ? de
+                          ? 'Geister-Schnitt (Neue Fragen)'
+                          : 'Avg Ghost Pace (Fresh Qs)'
+                        : de
+                          ? 'Paket-Geist (Fester Seed)'
+                          : 'Recorded Ghost (Fixed Seed)'}
+                    </span>
                     <strong>{ghostScore} pts</strong>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', fontWeight: 800 }}>

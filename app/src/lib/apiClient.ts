@@ -58,6 +58,13 @@ export const experienceApi = {
       ranked: boolean;
       public: boolean;
     }>('/api/experience?mode=daily'),
+  checkDaily: (date: string, index: number, choice: number) =>
+    postJson<{
+      index: number;
+      correct: number;
+      ok: boolean;
+      explanation: string | null;
+    }>('/api/experience', { action: 'dailyCheck', date, index, choice }),
   submitDaily: (date: string, answers: (number | null)[]) =>
     postJson<{
       result: {

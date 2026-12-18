@@ -88,12 +88,37 @@ const DailyRunner: React.FC<{
   onFinish: (s: MatchSummary) => void;
   onToast: (m: string, t?: 'info' | 'success' | 'error') => void;
 }> = ({ profile, de, onExit, onFinish, onToast }) => {
+  const DAILY_MODE_KEY = 'quizhex-v70-daily-reveal';
+  const [revealStyle, setRevealStyle] = useState<'suspense' | 'instant'>(() => {
+    try {
+      return localStorage.getItem(DAILY_MODE_KEY) === 'instant' ? 'instant' : 'suspense';
+    } catch {
+      return 'suspense';
+    }
+  });
   const [date, setDate] = useState('');
   const [questions, setQuestions] = useState<any[]>([]);
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>([]);
+  const [pipGrades, setPipGrades] = useState<('hit' | 'miss' | 'locked' | null)[]>([]);
+  const [instantReveal, setInstantReveal] = useState<{
+    chosen: number;
+    correct: number;
+    ok: boolean;
+    explanation: string | null;
+  } | null>(null);
+  const [suspenseSummary, setSuspenseSummary] = useState<MatchSummary | null>(null);
+  const [suspenseFlipCount, setSuspenseFlipCount] = useState<number>(0);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+
+  const toggleRevealStyle = (mode: 'suspense' | 'instant') => {
+    sfx.click();
+    setRevealStyle(mode);
+    try {
+      localStorage.setItem(DAILY_MODE_KEY, mode);
+    } catch {}
+  };
 
   useEffect(() => {
     let alive = true;
@@ -101,8 +126,10 @@ const DailyRunner: React.FC<{
       .daily()
       .then((res) => {
         if (!alive) return;
+        const qs = res.questions || [];
         setDate(res.date);
-        setQuestions(res.questions || []);
+        setQuestions(qs);
+        setPipGrades(Array.from({ length: qs.length }, () => null));
       })
       .catch((e) => {
         if (alive) {
@@ -118,6 +145,29 @@ const DailyRunner: React.FC<{
     };
   }, []);
 
+  // Animate sequential 10-pip green/red reveal in Suspense Finale mode
+  useEffect(() => {
+    if (!suspenseSummary) return;
+    const total = suspenseSummary.review.length;
+    if (suspenseFlipCount >= total) {
+      const doneTimer = setTimeout(() => {
+        sfx.fanfare();
+        onFinish(suspenseSummary);
+      }, 950);
+      return () => clearTimeout(doneTimer);
+    }
+    const stepTimer = setTimeout(() => {
+      const item = suspenseSummary.review[suspenseFlipCount];
+      if (item?.correct) sfx.correct();
+      else sfx.tick();
+      setPipGrades((prev) =>
+        prev.map((g, i) => (i === suspenseFlipCount ? (item?.correct ? 'hit' : 'miss') : g))
+      );
+      setSuspenseFlipCount((c) => c + 1);
+    }, 125);
+    return () => clearTimeout(stepTimer);
+  }, [suspenseSummary, suspenseFlipCount]);
+
   if (loading || !questions.length) {
     return (
       <div className="stage-shell" style={{ display: 'grid', placeItems: 'center' }}>
@@ -132,21 +182,12 @@ const DailyRunner: React.FC<{
   const qText = de ? q.de?.text || q.text : q.text;
   const qOpts = de ? q.de?.options || q.options : q.options;
 
-  const handlePick = async (choice: number) => {
-    if (submitting) return;
-    sfx.click();
-    const next = [...answers, choice];
-    setAnswers(next);
-    if (idx + 1 < questions.length) {
-      setIdx(idx + 1);
-      return;
-    }
+  const finalizeDaily = async (finalAnswers: (number | null)[], runSuspenseShow: boolean) => {
     setSubmitting(true);
     try {
-      const res = await experienceApi.submitDaily(date, next);
+      const res = await experienceApi.submitDaily(date, finalAnswers);
       const r = res.result;
-      sfx.fanfare();
-      onFinish({
+      const summary: MatchSummary = {
         mode: 'daily',
         won: r.correct >= 7,
         score: r.correct * 100,
@@ -170,17 +211,68 @@ const DailyRunner: React.FC<{
           correct: item.correct,
           note: item.explanation || undefined,
         })),
-      });
+      };
+      if (runSuspenseShow && !profile.reducedMotion) {
+        setSuspenseFlipCount(0);
+        setSuspenseSummary(summary);
+      } else {
+        sfx.fanfare();
+        onFinish(summary);
+      }
     } catch (e: any) {
       setSubmitting(false);
       onToast(e.message || 'Could not submit Daily Quiz', 'error');
     }
   };
 
+  const handlePick = async (choice: number) => {
+    if (submitting || instantReveal !== null || suspenseSummary !== null) return;
+    const next = [...answers];
+    next[idx] = choice;
+    setAnswers(next);
+
+    if (revealStyle === 'instant') {
+      try {
+        const chk = await experienceApi.checkDaily(date, idx, choice);
+        if (chk.ok) sfx.correct();
+        else sfx.wrong();
+        setPipGrades((prev) => prev.map((g, i) => (i === idx ? (chk.ok ? 'hit' : 'miss') : g)));
+        setInstantReveal({
+          chosen: choice,
+          correct: chk.correct,
+          ok: chk.ok,
+          explanation: chk.explanation,
+        });
+        return;
+      } catch {
+        // Fallback to direct advance if single-check unavailable
+      }
+    }
+
+    sfx.click();
+    setPipGrades((prev) => prev.map((g, i) => (i === idx ? 'locked' : g)));
+    if (idx + 1 < questions.length) {
+      setIdx(idx + 1);
+      return;
+    }
+    await finalizeDaily(next, true);
+  };
+
+  const handleAdvanceFromInstant = async () => {
+    setInstantReveal(null);
+    if (idx + 1 < questions.length) {
+      sfx.click();
+      setIdx(idx + 1);
+      return;
+    }
+    const hasLockedPips = pipGrades.some((g) => g === 'locked');
+    await finalizeDaily(answers, hasLockedPips);
+  };
+
   return (
     <div className="stage-shell">
       <header className="stage-topbar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <span className="v62-chip" style={{ cursor: 'default' }}>
             <BrandIcon name="trophy" size={15} />
             <span>DAILY · {date}</span>
@@ -189,27 +281,175 @@ const DailyRunner: React.FC<{
             {idx + 1} / {questions.length}
           </strong>
         </div>
-        <button type="button" className="btn btn-secondary btn-sm" onClick={onExit}>
-          {de ? 'Abbrechen' : 'Exit'}
-        </button>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <div
+            role="group"
+            aria-label={de ? 'Auflösungsmodus' : 'Daily reveal mode'}
+            style={{
+              display: 'inline-flex',
+              padding: 3,
+              borderRadius: 11,
+              background: 'var(--soft)',
+              border: '1px solid var(--line)',
+              gap: 3,
+            }}
+          >
+            <button
+              type="button"
+              disabled={submitting || suspenseSummary !== null}
+              className={`v62-chip ${revealStyle === 'suspense' ? 'party-live' : ''}`}
+              style={{ minHeight: 28, padding: '3px 9px', fontSize: '0.75rem', border: revealStyle === 'suspense' ? undefined : '0' }}
+              onClick={() => toggleRevealStyle('suspense')}
+            >
+              {de ? 'Spannungs-Finale' : 'Suspense Reveal'}
+            </button>
+            <button
+              type="button"
+              disabled={submitting || suspenseSummary !== null}
+              className={`v62-chip ${revealStyle === 'instant' ? 'party-live' : ''}`}
+              style={{ minHeight: 28, padding: '3px 9px', fontSize: '0.75rem', border: revealStyle === 'instant' ? undefined : '0' }}
+              onClick={() => toggleRevealStyle('instant')}
+            >
+              {de ? 'Sofort-Feedback' : 'Instant Reveal'}
+            </button>
+          </div>
+
+          <button type="button" className="btn btn-secondary btn-sm" onClick={onExit}>
+            {de ? 'Abbrechen' : 'Exit'}
+          </button>
+        </div>
       </header>
 
       <div className="stage-body no-rail">
         <div style={{ display: 'grid', gap: 16 }}>
-          <div className="timer-track">
-            <div
-              className="timer-fill"
-              style={{ width: `${((idx + 1) / questions.length) * 100}%`, background: 'var(--green)' }}
-            />
+          {/* 10-Pip Tactile Progress & Finale Reveal Tracker */}
+          <div className="daily-pip-row" role="list" aria-label={de ? '10 Tagesfragen-Fortschritt' : '10-question progress pips'}>
+            {questions.map((_, pIdx) => {
+              const grade = pipGrades[pIdx];
+              const isCurrent = pIdx === idx && suspenseSummary === null;
+              const cls =
+                grade === 'hit'
+                  ? 'hit'
+                  : grade === 'miss'
+                    ? 'miss'
+                    : grade === 'locked'
+                      ? 'locked'
+                      : isCurrent
+                        ? 'current'
+                        : '';
+              return (
+                <div
+                  key={pIdx}
+                  role="listitem"
+                  className={`daily-pip ${cls}`}
+                  title={`Question ${pIdx + 1}`}
+                >
+                  <span>{pIdx + 1}</span>
+                  {grade === 'hit' && <span aria-hidden="true">✓</span>}
+                  {grade === 'miss' && <span aria-hidden="true">×</span>}
+                </div>
+              );
+            })}
           </div>
 
-          <section className="card" style={{ display: 'grid', gap: 18 }}>
-            <div className="kicker">{q.category || 'DAILY CHALLENGE'}</div>
-            <h2 style={{ fontSize: 'clamp(1.28rem, 2.3vw, 1.7rem)' }}>
-              <RichQuizText text={qText} flagSize={38} />
-            </h2>
-            <KahootChoiceGrid options={qOpts} disabled={submitting} onSelect={handlePick} />
-          </section>
+          {suspenseSummary ? (
+            <section className="card" style={{ textAlign: 'center', padding: '28px 22px', display: 'grid', gap: 14 }}>
+              <div className="kicker" style={{ justifyContent: 'center' }}>
+                {de ? 'TAGESQUIZ-AUSWERTUNG' : 'TALLYING TODAY’S 10 ANSWERS'}
+              </div>
+              <h2 style={{ fontSize: '1.85rem' }}>
+                {pipGrades.filter((g) => g === 'hit').length} / {questions.length}{' '}
+                {de ? 'Richtig!' : 'Correct!'}
+              </h2>
+              <p className="muted" style={{ fontSize: '0.9rem' }}>
+                {de ? 'Öffne das Siegerpodium…' : 'Revealing your daily pips and opening the Final Podium…'}
+              </p>
+              <div>
+                <button
+                  type="button"
+                  className="btn btn-accent btn-sweep"
+                  onClick={() => {
+                    sfx.fanfare();
+                    onFinish(suspenseSummary);
+                  }}
+                >
+                  <span>{de ? 'Direkt zum Podium →' : 'Open Final Podium →'}</span>
+                </button>
+              </div>
+            </section>
+          ) : (
+            <section className="card" style={{ display: 'grid', gap: 18 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <div className="kicker">{q.category || 'DAILY CHALLENGE'}</div>
+                <span className="muted" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
+                  {revealStyle === 'instant'
+                    ? de
+                      ? 'Sofort-Auflösung nach jeder Frage'
+                      : 'Instant feedback after each pick'
+                    : de
+                      ? 'Alle 10 Pips enthüllen sich im Finale'
+                      : 'All 10 pips flip at the end'}
+                </span>
+              </div>
+
+              <h2 style={{ fontSize: 'clamp(1.28rem, 2.3vw, 1.7rem)' }}>
+                <RichQuizText text={qText} flagSize={38} />
+              </h2>
+
+              <KahootChoiceGrid
+                options={qOpts}
+                chosenIndex={instantReveal ? instantReveal.chosen : null}
+                correctIndex={instantReveal ? instantReveal.correct : null}
+                disabled={submitting || instantReveal !== null}
+                onSelect={handlePick}
+              />
+
+              {instantReveal && (
+                <div
+                  style={{
+                    padding: '12px 15px',
+                    borderRadius: 13,
+                    background: 'var(--soft)',
+                    border: `1.5px solid ${instantReveal.ok ? '#26890c' : '#e21b3c'}`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 12,
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <div style={{ display: 'grid', gap: 2 }}>
+                    <strong style={{ color: instantReveal.ok ? '#26890c' : '#e21b3c' }}>
+                      {instantReveal.ok
+                        ? de
+                          ? 'Volltreffer! (+100 Pkt.)'
+                          : 'Correct! (+100 pts)'
+                        : `${de ? 'Richtige Antwort:' : 'Correct answer:'} ${qOpts[instantReveal.correct] || ''}`}
+                    </strong>
+                    {instantReveal.explanation &&
+                      instantReveal.explanation.trim().toLowerCase() !==
+                        String(qOpts[instantReveal.correct] || '').trim().toLowerCase() && (
+                        <span className="muted" style={{ fontSize: '0.84rem' }}>
+                          {instantReveal.explanation}
+                        </span>
+                      )}
+                  </div>
+                  <button type="button" className="btn btn-accent btn-sm btn-sweep" onClick={handleAdvanceFromInstant}>
+                    <span>
+                      {idx + 1 < questions.length
+                        ? de
+                          ? 'Nächste Frage →'
+                          : 'Next Question →'
+                        : de
+                          ? 'Tagesquiz abschließen →'
+                          : 'Finish Daily 10 →'}
+                    </span>
+                  </button>
+                </div>
+              )}
+            </section>
+          )}
         </div>
       </div>
     </div>

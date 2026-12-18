@@ -95,7 +95,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
   const [arcadeMode, setArcadeMode] = useState<ArcadeSubMode>('mix');
   const [arcadeRounds, setArcadeRounds] = useState<5 | 8 | 10>(5);
   const [tournamentSize, setTournamentSize] = useState<4 | 8>(4);
-  const [ghostRaceMode, setGhostRaceMode] = useState<boolean>(false);
+  const [ghostVariant, setGhostVariant] = useState<'record' | 'fixed' | 'fresh'>('record');
 
   // ── World 3: Interactive Arena Setup State ───────────────────────────
   const [arenaPlaylist, setArenaPlaylist] = useState<'surprise' | 'geo' | 'f1' | 'brain' | 'custom'>('surprise');
@@ -264,7 +264,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
     }
 
     if (world === 'arcade') {
-      if (arcadeMode === 'ghost' && ghostRaceMode) {
+      if (arcadeMode === 'ghost' && ghostVariant !== 'record') {
         try {
           const info = await arcadeApi.call({ action: 'ghostInfo', pack: selectedPack });
           if (!info.available) {
@@ -289,7 +289,8 @@ export const GamesView: React.FC<GamesViewProps> = ({
         arcadeRounds,
         arcadeSize: arcadeMode === 'tournament' ? tournamentSize : arcadeMode === 'duel' ? 2 : 4,
         arcadeBots: arcadeMode === 'tournament' ? tournamentSize - 1 : arcadeMode === 'duel' ? 1 : 3,
-        arcadeGhostRace: arcadeMode === 'ghost' ? ghostRaceMode : false,
+        arcadeGhostRace: arcadeMode === 'ghost' ? ghostVariant !== 'record' : false,
+        arcadeGhostFreshSeed: arcadeMode === 'ghost' && ghostVariant === 'fresh',
       });
       return;
     }
@@ -380,9 +381,17 @@ export const GamesView: React.FC<GamesViewProps> = ({
         arcadeMode === 'tournament'
           ? `${tournamentSize}-${de ? 'Spieler-Baum' : 'Player Bracket'}`
           : arcadeMode === 'ghost'
-            ? de
-              ? '10 Sprint-Fragen'
-              : '10 Sprint Qs'
+            ? ghostVariant === 'record'
+              ? de
+                ? '10 Fragen · Geist aufnehmen'
+                : '10 Qs · Record Benchmark'
+              : ghostVariant === 'fresh'
+                ? de
+                  ? 'Neue Fragen gg. Geister-Tempo'
+                  : 'Fresh Qs vs. Ghost Pace'
+                : de
+                  ? 'Fester 10-Fragen-Seed'
+                  : 'Fixed 10-Q Speedrun Seed'
             : `${arcadeRounds} ${de ? 'Runden' : 'Rounds'}`;
       return `${m ? (de ? m.deTitle : m.title) : arcadeMode} · ${lenStr} · ${
         de ? currentPackMeta?.deTitle : currentPackMeta?.title
@@ -403,6 +412,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
     arcadeMode,
     tournamentSize,
     arcadeRounds,
+    ghostVariant,
     arenaPlaylist,
     arenaCount,
     classicVariant,
@@ -1303,25 +1313,41 @@ export const GamesView: React.FC<GamesViewProps> = ({
                         ))}
                       </div>
                     ) : arcadeMode === 'ghost' ? (
-                      <div className="grid-2">
+                      <div className="grid-3">
                         <button
                           type="button"
-                          className={`option-tile ${!ghostRaceMode ? 'selected' : ''}`}
-                          onClick={() => setGhostRaceMode(false)}
+                          className={`option-tile ${ghostVariant === 'record' ? 'selected' : ''}`}
+                          onClick={() => setGhostVariant('record')}
                         >
                           <strong>{de ? 'Neuen Geist aufnehmen' : 'Record New Benchmark Ghost'}</strong>
                           <span className="muted" style={{ fontSize: '0.78rem' }}>
-                            {de ? '10 Fragen sprinten & Rekord speichern.' : 'Run 10 sprint questions & publish the pace to beat.'}
+                            {de
+                              ? '10 Fragen sprinten & Rekord-Seed speichern.'
+                              : 'Run 10 sprint questions & publish the pace to beat.'}
                           </span>
                         </button>
                         <button
                           type="button"
-                          className={`option-tile ${ghostRaceMode ? 'selected' : ''}`}
-                          onClick={() => setGhostRaceMode(true)}
+                          className={`option-tile ${ghostVariant === 'fixed' ? 'selected' : ''}`}
+                          onClick={() => setGhostVariant('fixed')}
                         >
-                          <strong>{de ? 'Gegen Paket-Geist fahren' : 'Race Recorded Pack Ghost'}</strong>
+                          <strong>{de ? 'Fester 10-Fragen-Speedrun' : 'Fixed 10-Q Speedrun Seed'}</strong>
                           <span className="muted" style={{ fontSize: '0.78rem' }}>
-                            {de ? 'Schlage die Live-Zwischenzeiten!' : 'Chase the live split bar round by round!'}
+                            {de
+                              ? 'Exakt dieselben 10 Rekord-Fragen im 1:1-Vergleich.'
+                              : '1:1 split comparison on the exact 10 recorded questions.'}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          className={`option-tile ${ghostVariant === 'fresh' ? 'selected' : ''}`}
+                          onClick={() => setGhostVariant('fresh')}
+                        >
+                          <strong>{de ? 'Neue Fragen gg. Geister-Tempo' : 'Beat Ghost Pace on Fresh Qs'}</strong>
+                          <span className="muted" style={{ fontSize: '0.78rem' }}>
+                            {de
+                              ? 'Schlage das Durchschnittstempo des Geistes mit 10 frischen Fragen!'
+                              : '10 brand-new shuffled questions racing the Ghost’s average pace!'}
                           </span>
                         </button>
                       </div>

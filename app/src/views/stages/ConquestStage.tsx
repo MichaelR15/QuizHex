@@ -31,6 +31,13 @@ export const ConquestStage: React.FC<ConquestStageProps> = ({
   const [loading, setLoading] = useState(true);
   const [chosenChoice, setChosenChoice] = useState<number | null>(null);
   const [nowMs, setNowMs] = useState<number>(Date.now());
+  const [recentCapture, setRecentCapture] = useState<{
+    tileId: string;
+    stolen: boolean;
+    side: number;
+    at: number;
+  } | null>(null);
+  const lastCaptureAtRef = useRef<number>(0);
   const finishedRef = useRef(false);
 
   // Initialize room (create or join or fetch existing)
@@ -184,6 +191,46 @@ export const ConquestStage: React.FC<ConquestStageProps> = ({
   const tiles: any[] = state?.tiles || [];
   const viewBox = useMemo(() => computeHexViewBox(tiles, 13, 18), [tiles]);
   const legalSet = useMemo(() => new Set<string>(state?.legal || []), [state?.legal]);
+
+  // Friendly adjacency bridges (+1 bonus point per 2 connected friendly hexes)
+  const friendlyBridges = useMemo(() => {
+    const owned = tiles.filter((t: any) => !t.removed && t.owner !== null && t.owner !== undefined);
+    const bridges: { key: string; x1: number; y1: number; x2: number; y2: number; side: number }[] = [];
+    for (let i = 0; i < owned.length; i++) {
+      const a = owned[i];
+      for (let j = i + 1; j < owned.length; j++) {
+        const b = owned[j];
+        if (a.owner !== b.owner) continue;
+        const dq = a.q - b.q;
+        const dr = a.r - b.r;
+        const dist = (Math.abs(dq) + Math.abs(dq + dr) + Math.abs(dr)) / 2;
+        if (dist === 1) {
+          const [x1, y1] = axialToPixel(a.q, a.r, 13);
+          const [x2, y2] = axialToPixel(b.q, b.r, 13);
+          bridges.push({ key: `${a.id}-${b.id}`, x1, y1, x2, y2, side: a.owner });
+        }
+      }
+    }
+    return bridges;
+  }, [tiles]);
+
+  // Trigger 1.6s tile-capture pulse whenever a capture occurs
+  useEffect(() => {
+    const last = state?.last;
+    if (!last || last.type !== 'capture' || !last.tile || !last.at) return;
+    if (last.at === lastCaptureAtRef.current) return;
+    lastCaptureAtRef.current = last.at;
+    setRecentCapture({
+      tileId: last.tile,
+      stolen: typeof last.previous === 'number' && last.previous !== last.side,
+      side: typeof last.side === 'number' ? last.side : 0,
+      at: last.at,
+    });
+    const timer = setTimeout(() => {
+      setRecentCapture((prev) => (prev?.at === last.at ? null : prev));
+    }, 1600);
+    return () => clearTimeout(timer);
+  }, [state?.last?.at, state?.last?.tile, state?.last?.type]);
 
   if (loading || !state) {
     return (
@@ -492,6 +539,73 @@ export const ConquestStage: React.FC<ConquestStageProps> = ({
                         stroke={isLegal ? '#ffd67e' : 'var(--white)'}
                         strokeWidth={isLegal ? 2.4 : 1.1}
                       />
+                    </g>
+                  );
+                })}
+
+                {/* Glowing Adjacency Link Bridges (+1 pt per 2 connected friendly hexes) */}
+                <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
+                  {friendlyBridges.map((br) => {
+                    const col = SIDE_COLORS[br.side % SIDE_COLORS.length];
+                    return (
+                      <g key={br.key}>
+                        <line
+                          x1={br.x1}
+                          y1={br.y1}
+                          x2={br.x2}
+                          y2={br.y2}
+                          stroke={col}
+                          strokeWidth={4.2}
+                          strokeOpacity={0.75}
+                          strokeLinecap="round"
+                        />
+                        <line
+                          x1={br.x1}
+                          y1={br.y1}
+                          x2={br.x2}
+                          y2={br.y2}
+                          stroke="#fffaf0"
+                          strokeWidth={1.7}
+                          strokeOpacity={0.88}
+                          strokeLinecap="round"
+                        />
+                      </g>
+                    );
+                  })}
+                </g>
+
+                {/* Tile Overlays (Legal indicators, Capitals, +2/+3 Badges, & Capture Shockwave Pulse) */}
+                {tiles.map((t: any) => {
+                  if (t.removed) return null;
+                  const [cx, cy] = axialToPixel(t.q, t.r, 13);
+                  const isLegal = legalSet.has(t.id);
+                  const owned = t.owner !== null && t.owner !== undefined;
+                  const isPulsing = recentCapture?.tileId === t.id && !profile.reducedMotion;
+                  return (
+                    <g key={`ov-${t.id}`} style={{ pointerEvents: 'none' }}>
+                      {isPulsing && (
+                        <g key={`pulse-${recentCapture!.at}`}>
+                          <polygon
+                            className="hex-capture-pulse"
+                            points={hexPolygonPoints(cx, cy, 12.4)}
+                            fill="none"
+                            stroke={recentCapture!.stolen ? '#ffd67e' : '#ffffff'}
+                          />
+                          <circle
+                            className="hex-capture-ring"
+                            cx={cx}
+                            cy={cy}
+                            r={10}
+                            fill="none"
+                            stroke={
+                              recentCapture!.stolen
+                                ? '#ffd67e'
+                                : SIDE_COLORS[recentCapture!.side % SIDE_COLORS.length]
+                            }
+                            strokeWidth={2.2}
+                          />
+                        </g>
+                      )}
                       {isLegal && (
                         <circle
                           cx={cx}
@@ -536,6 +650,30 @@ export const ConquestStage: React.FC<ConquestStageProps> = ({
                   );
                 })}
               </svg>
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                fontSize: '0.76rem',
+                color: 'var(--muted)',
+                fontWeight: 700,
+                padding: '0 4px',
+                flexWrap: 'wrap',
+                gap: 8,
+              }}
+            >
+              <span>
+                {de
+                  ? 'Leuchtende Brücken = verbundene Gebiete (+1 Bonuspunkt je 2 Verbindungen)'
+                  : 'Glowing bridges = linked friendly hexes (+1 bonus pt per 2 links)'}
+              </span>
+              {friendlyBridges.length > 0 && (
+                <span>
+                  {friendlyBridges.length} {friendlyBridges.length === 1 ? (de ? 'Verbindung' : 'active link') : de ? 'Verbindungen' : 'active links'}
+                </span>
+              )}
             </div>
           </section>
 
@@ -625,7 +763,10 @@ export const ConquestStage: React.FC<ConquestStageProps> = ({
                             : 'hex'
                           : de
                             ? 'Felder'
-                            : 'hexes'}{' '}
+                            : 'hexes'}
+                        {Math.floor((sc?.links ?? 0) / 2) > 0
+                          ? ` · +${Math.floor((sc?.links ?? 0) / 2)} ${de ? 'Brücken' : 'link'}`
+                          : ''}{' '}
                         ·{' '}
                         {pl.status === 'question'
                           ? de

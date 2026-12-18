@@ -246,6 +246,7 @@ export interface ActiveGameLaunch {
   arcadeSize?: 2 | 4 | 8;
   arcadeBots?: number;
   arcadeGhostRace?: boolean;
+  arcadeGhostFreshSeed?: boolean;
   // Interactive Arena options
   interactivePack?: InteractivePackId;
   interactiveKind?: InteractiveFormatId;

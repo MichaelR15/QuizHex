@@ -79,6 +79,31 @@ export const PodiumView: React.FC<PodiumViewProps> = ({
     }));
   }, [replay, replayStep]);
 
+  const replayBridges = useMemo(() => {
+    const owned = replayTiles.filter((t) => !t.removed && t.owner !== null && t.owner !== undefined);
+    const out: { key: string; x1: number; y1: number; x2: number; y2: number; side: number }[] = [];
+    for (let i = 0; i < owned.length; i++) {
+      const a = owned[i];
+      for (let j = i + 1; j < owned.length; j++) {
+        const b = owned[j];
+        if (a.owner !== b.owner) continue;
+        const dq = a.q - b.q;
+        const dr = a.r - b.r;
+        if ((Math.abs(dq) + Math.abs(dq + dr) + Math.abs(dr)) / 2 === 1) {
+          const [x1, y1] = axialToPixel(a.q, a.r, 12);
+          const [x2, y2] = axialToPixel(b.q, b.r, 12);
+          out.push({ key: `${a.id}-${b.id}`, x1, y1, x2, y2, side: a.owner! });
+        }
+      }
+    }
+    return out;
+  }, [replayTiles]);
+
+  const replayActiveTileId =
+    replay && replayStep > 0 && replay.events[replayStep - 1]?.type === 'capture'
+      ? replay.events[replayStep - 1].tile
+      : null;
+
   const replayViewBox = useMemo(
     () => (replay ? computeHexViewBox(replay.tiles, 12, 16) : '-60 -60 120 120'),
     [replay]
@@ -394,16 +419,41 @@ export const PodiumView: React.FC<PodiumViewProps> = ({
                     t.owner !== null && t.owner !== undefined
                       ? SIDE_COLORS[t.owner % SIDE_COLORS.length]
                       : 'var(--map-c)';
+                  const isJustCaptured = replayActiveTileId === t.id;
                   return (
                     <polygon
                       key={t.id}
                       points={hexPolygonPoints(cx, cy, 11.1)}
                       fill={fill}
-                      stroke="var(--white)"
-                      strokeWidth={1}
+                      stroke={isJustCaptured ? '#ffd67e' : 'var(--white)'}
+                      strokeWidth={isJustCaptured ? 2.4 : 1}
                     />
                   );
                 })}
+                {replayBridges.map((br) => (
+                  <g key={br.key} aria-hidden="true">
+                    <line
+                      x1={br.x1}
+                      y1={br.y1}
+                      x2={br.x2}
+                      y2={br.y2}
+                      stroke={SIDE_COLORS[br.side % SIDE_COLORS.length]}
+                      strokeWidth={3.6}
+                      strokeOpacity={0.78}
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1={br.x1}
+                      y1={br.y1}
+                      x2={br.x2}
+                      y2={br.y2}
+                      stroke="#fffaf0"
+                      strokeWidth={1.5}
+                      strokeOpacity={0.9}
+                      strokeLinecap="round"
+                    />
+                  </g>
+                ))}
               </svg>
             </div>
           </section>
