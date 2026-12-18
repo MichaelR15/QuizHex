@@ -4,3 +4,6 @@ app/tsconfig.tsbuildinfo
 lib/*.generated.js
 public/pdfjs/
 public/three/
+
+.vercel
+.env*
