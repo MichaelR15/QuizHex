@@ -9,11 +9,12 @@
     "fra1"
   ],
   "outputDirectory": "public",
-  "buildCommand": "node scripts/vercel-build.mjs",
+  "installCommand": "npm install && npm ci --prefix app",
+  "buildCommand": "node scripts/vercel-build.mjs && npm run build --prefix app",
   "redirects": [
     {
       "source": "/",
-      "destination": "/v60.html",
+      "destination": "/app/",
       "permanent": false
     }
   ]
