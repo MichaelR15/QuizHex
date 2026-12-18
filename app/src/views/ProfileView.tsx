@@ -16,12 +16,12 @@ interface ProfileViewProps {
 }
 
 const RANK_LADDER = [
-  { name: 'Recruit', minXp: 0 },
-  { name: 'Bronze Scout', minXp: 250 },
-  { name: 'Silver Tactician', minXp: 600 },
-  { name: 'Gold Champion', minXp: 1200 },
-  { name: 'Platinum Monarch', minXp: 2200 },
-  { name: 'Hex Legend', minXp: 4000 },
+  { name: 'Recruit', deName: 'Rekrut', minXp: 0 },
+  { name: 'Bronze Scout', deName: 'Bronze-Späher', minXp: 250 },
+  { name: 'Silver Tactician', deName: 'Silber-Taktiker', minXp: 600 },
+  { name: 'Gold Champion', deName: 'Gold-Champion', minXp: 1200 },
+  { name: 'Platinum Monarch', deName: 'Platin-Monarch', minXp: 2200 },
+  { name: 'Hex Legend', deName: 'Hex-Legende', minXp: 4000 },
 ];
 
 export const ProfileView: React.FC<ProfileViewProps> = ({
@@ -148,11 +148,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             <div style={{ flex: 1, minWidth: 200, display: 'grid', gap: 6 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <span className="kicker">
-                  LEVEL {level} · {currentRank.name.toUpperCase()}
+                  {de ? 'STUFE' : 'LEVEL'} {level} · {(de ? currentRank.deName : currentRank.name).toUpperCase()}
                 </span>
                 <span className="voter-chip">
                   <BrandIcon name="hex" size={13} />
-                  <span>{profile.coins.toLocaleString()} Hex Coins</span>
+                  <span>
+                    {profile.coins.toLocaleString()} {de ? 'Hex-Münzen' : 'Hex Coins'}
+                  </span>
                 </span>
               </div>
 
@@ -255,7 +257,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 <ThemedArt kind="shop" palette={palette} paletteKey={paletteKey} alt="Hex Shop" />
               </div>
               <div>
-                <div className="kicker">EARNED IN-GAME · NEVER SOLD</div>
+                <div className="kicker">{de ? 'IM SPIEL VERDIENT · NIE VERKAUFT' : 'EARNED IN-GAME · NEVER SOLD'}</div>
                 <h3 style={{ fontSize: '1.22rem' }}>{de ? 'Hex-Münzen-Shop' : 'Hex Coin Cosmetic Shop'}</h3>
                 <p className="muted" style={{ fontSize: '0.84rem' }}>
                   {de
@@ -270,7 +272,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 <ThemedArt kind="locker" palette={palette} paletteKey={paletteKey} alt="Locker" />
               </div>
               <div>
-                <div className="kicker">{profile.ownedCosmetics.length} ITEMS UNLOCKED</div>
+                <div className="kicker">
+                  {profile.ownedCosmetics.length}{' '}
+                  {de ? 'GEGENSTÄNDE FREIGESCHALTET' : 'ITEMS UNLOCKED'}
+                </div>
                 <h3 style={{ fontSize: '1.22rem' }}>{de ? 'Dein Spind' : 'Your Cosmetic Locker'}</h3>
                 <p className="muted" style={{ fontSize: '0.84rem' }}>
                   {de
@@ -296,10 +301,24 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span className="kicker" style={{ fontSize: '0.68rem' }}>
-                      {item.slot.toUpperCase()}
+                      {de
+                        ? item.slot === 'avatar'
+                          ? 'EMBLEM'
+                          : item.slot === 'frame'
+                            ? 'RAHMEN'
+                            : 'SIEGESEFFEKT'
+                        : item.slot.toUpperCase()}
                     </span>
                     <span className="voter-chip">
-                      {owned ? (equipped ? 'EQUIPPED' : 'OWNED') : `${item.cost} Coins`}
+                      {owned
+                        ? equipped
+                          ? de
+                            ? 'AKTIV'
+                            : 'EQUIPPED'
+                          : de
+                            ? 'BESITZ'
+                            : 'OWNED'
+                        : `${item.cost} ${de ? 'Münzen' : 'Coins'}`}
                     </span>
                   </div>
 
@@ -440,7 +459,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 <ThemedArt kind="trophy" palette={palette} paletteKey={paletteKey} alt="Leaderboards" />
               </div>
               <div>
-                <div className="kicker">VERIFIED RANKINGS</div>
+                <div className="kicker">{de ? 'GEPRÜFTE RANGLISTEN' : 'VERIFIED RANKINGS'}</div>
                 <h2 style={{ fontSize: '1.4rem' }}>{de ? 'Bestenliste' : 'QuizHex Leaderboards'}</h2>
               </div>
             </div>
@@ -502,7 +521,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     </div>
                   </div>
                   <strong style={{ fontSize: '1.12rem', color: 'var(--green)' }}>
-                    {Number(row.score).toLocaleString()} {period === 'daily' ? '/ 10' : 'pts'}
+                    {Number(row.score).toLocaleString()}{' '}
+                    {period === 'daily' ? '/ 10' : period === 'rated' || period === 'season' ? 'Elo' : 'pts'}
                   </strong>
                 </div>
               ))}

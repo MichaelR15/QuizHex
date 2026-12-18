@@ -76,7 +76,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             <span>QuizHex</span>
           </button>
 
-          <nav className="v62-nav" aria-label="Primary navigation">
+          <nav className="v62-nav" aria-label={de ? 'Hauptnavigation' : 'Primary navigation'}>
             {navItems.map((item) => (
               <button
                 key={item.id}
@@ -118,10 +118,14 @@ export const AppShell: React.FC<AppShellProps> = ({
                 sfx.click();
                 onNavigate('profile');
               }}
-              title="Hex Coins & Cosmetic Locker"
+              title={de ? 'Hex-Münzen & Spind' : 'Hex Coins & Cosmetic Locker'}
             >
               <BrandIcon name="hex" size={16} />
-              <span>{partyCode ? profile.coins.toLocaleString() : `${profile.coins.toLocaleString()} Hex Coins`}</span>
+              <span>
+                {partyCode
+                  ? profile.coins.toLocaleString()
+                  : `${profile.coins.toLocaleString()} ${de ? 'Münzen' : 'Hex Coins'}`}
+              </span>
             </button>
 
             <button

@@ -20,7 +20,7 @@ export const FloatingReactions: React.FC<{ reactions: ReactionBurst[] }> = ({ re
       <AnimatePresence>
         {reactions.map((r, idx) => {
           const spec = WIRE_TO_ICON[r.emoji] || { icon: 'sparkle', label: 'HYPE!', bg: 'var(--green)' };
-          const left = r.x ?? 20 + ((idx * 19 + r.name.length * 13) % 60);
+          const left = r.x ?? 68 + ((idx * 11 + r.name.length * 7) % 24);
           return (
             <motion.div
               key={r.id}

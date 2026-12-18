@@ -250,6 +250,7 @@ export interface ActiveGameLaunch {
   interactivePack?: InteractivePackId;
   interactiveKind?: InteractiveFormatId;
   interactiveCount?: 5 | 10 | 15;
+  interactiveBots?: number;
   // Async Friend Challenge
   challengeCode?: string;
 }

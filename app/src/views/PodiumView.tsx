@@ -125,13 +125,25 @@ export const PodiumView: React.FC<PodiumViewProps> = ({
               {summary.mode.toUpperCase()} {de ? 'ENDERGEBNIS' : 'FINAL PODIUM'}
             </div>
             <h1 style={{ fontSize: 'clamp(1.9rem, 3vw, 2.5rem)' }}>
-              {summary.won
-                ? de
-                  ? 'Sieg am Spieltisch!'
-                  : 'Victory on the Table!'
-                : de
-                  ? 'Starke Runde gespielt!'
-                  : 'Well Played Match!'}
+              {summary.mode === 'challenge'
+                ? summary.standings.length <= 1
+                  ? de
+                    ? 'Richtwert gesetzt — fordere Freunde heraus!'
+                    : 'Attempt Recorded — Challenge Your Friends!'
+                  : summary.won
+                    ? de
+                      ? 'Spitzenplatz im Freundes-Duell!'
+                      : 'Leading the Friend Challenge!'
+                    : de
+                      ? 'Versuch eingetragen!'
+                      : 'Challenge Attempt Recorded!'
+                : summary.won
+                  ? de
+                    ? 'Sieg am Spieltisch!'
+                    : 'Victory on the Table!'
+                  : de
+                    ? 'Starke Runde gespielt!'
+                    : 'Well Played Match!'}
             </h1>
           </div>
 
@@ -142,33 +154,37 @@ export const PodiumView: React.FC<PodiumViewProps> = ({
               alignItems: 'flex-end',
               justifyContent: 'center',
               gap: 14,
-              minHeight: 210,
+              minHeight: 224,
               paddingTop: 12,
             }}
           >
             {podiumOrder.map(({ entry, rank, height, bg }) => (
               <div
                 key={`${entry.name}-${rank}`}
-                style={{ width: 150, display: 'grid', gap: 8, justifyItems: 'center' }}
+                style={{ width: 154, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}
               >
-                <strong style={{ fontSize: '0.95rem' }}>{entry.name}</strong>
+                <strong style={{ fontSize: '0.95rem', lineHeight: 1.2 }}>{entry.name}</strong>
                 <span className="muted" style={{ fontSize: '0.8rem', fontWeight: 750 }}>
-                  {entry.score.toLocaleString()} pts
+                  {entry.score.toLocaleString()} {entry.score === 1 ? 'pt' : 'pts'}
                 </span>
                 <motion.div
-                  initial={{ height: 18, opacity: 0.5 }}
+                  initial={{ height: Math.max(68, Math.round(height * 0.52)), opacity: 0.85 }}
                   animate={{ height, opacity: 1 }}
-                  transition={{ type: 'spring', stiffness: 210, damping: 20, delay: rank * 0.08 }}
+                  transition={{ type: 'spring', stiffness: 210, damping: 20, delay: rank * 0.06 }}
                   style={{
                     width: '100%',
+                    minHeight: 68,
                     borderRadius: '16px 16px 8px 8px',
                     background: bg,
                     color: '#fff',
-                    display: 'grid',
-                    placeItems: 'center',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    overflow: 'hidden',
                     fontFamily: 'Fredoka, sans-serif',
                     fontSize: '1.8rem',
                     fontWeight: 700,
+                    lineHeight: 1,
                     boxShadow: 'inset 0 4px 0 rgba(255,255,255,0.28)',
                   }}
                 >
@@ -198,10 +214,12 @@ export const PodiumView: React.FC<PodiumViewProps> = ({
 
           {/* Primary Actions */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap', paddingTop: 4 }}>
-            <button type="button" className="btn btn-accent btn-lg btn-sweep" onClick={onPlayAgain}>
-              <BrandIcon name="play" size={16} />
-              <span>{de ? 'Nochmal spielen' : 'Play Again'}</span>
-            </button>
+            {summary.mode !== 'daily' && (
+              <button type="button" className="btn btn-accent btn-lg btn-sweep" onClick={onPlayAgain}>
+                <BrandIcon name="play" size={16} />
+                <span>{de ? 'Nochmal spielen' : 'Play Again'}</span>
+              </button>
+            )}
 
             {fromParty && onReturnToParty && (
               <button type="button" className="btn btn-gold btn-lg btn-sweep" onClick={onReturnToParty}>
@@ -234,11 +252,80 @@ export const PodiumView: React.FC<PodiumViewProps> = ({
               </button>
             )}
 
+            {summary.canPublishGhost && ghostPublished && (
+              <span
+                className="v62-chip"
+                style={{
+                  cursor: 'default',
+                  minHeight: 50,
+                  padding: '10px 18px',
+                  borderColor: '#26890c',
+                  color: '#26890c',
+                  fontWeight: 800,
+                }}
+              >
+                <BrandIcon name="check" size={16} />
+                <span>{de ? 'Geist-Rekord veröffentlicht ✓' : 'Ghost Record Published ✓'}</span>
+              </span>
+            )}
+
             <button type="button" className="btn btn-secondary btn-lg" onClick={onHome}>
               <span>{de ? 'Zur Startseite' : 'Back to Tabletop'}</span>
             </button>
           </div>
         </section>
+
+        {/* ── Shareable Async Friend Challenge Code & Standings Card ── */}
+        {summary.mode === 'challenge' && summary.roomCode && (
+          <section className="card" style={{ display: 'grid', gap: 12 }}>
+            <div className="section-head">
+              <div>
+                <div className="kicker">{de ? '7-TAGE FREUNDES-DUELL' : '7-DAY ASYNC FRIEND CHALLENGE'}</div>
+                <h2 style={{ fontSize: '1.35rem' }}>
+                  {de ? 'Teile deinen Duell-Code:' : 'Share Challenge PIN:'} Q-{summary.roomCode}
+                </h2>
+              </div>
+              <button
+                type="button"
+                className="btn btn-gold btn-sm btn-sweep"
+                onClick={() => {
+                  navigator.clipboard?.writeText(`Q-${summary.roomCode}`).catch(() => {});
+                  sfx.click();
+                  onToast(
+                    de ? `Code Q-${summary.roomCode} kopiert!` : `Copied Q-${summary.roomCode} to clipboard!`,
+                    'success'
+                  );
+                }}
+              >
+                <span>{de ? 'Code kopieren' : 'Copy Challenge PIN'}</span>
+              </button>
+            </div>
+            <div style={{ display: 'grid', gap: 7 }}>
+              {summary.standings.map((row, idx) => (
+                <div
+                  key={`${row.name}-${idx}`}
+                  style={{
+                    padding: '9px 13px',
+                    borderRadius: 12,
+                    background: row.isMe ? 'color-mix(in srgb, var(--green) 11%, var(--white))' : 'var(--soft)',
+                    border: row.isMe ? '2px solid var(--green)' : '1px solid var(--line)',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                  }}
+                >
+                  <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+                    <strong>#{idx + 1}</strong>
+                    <span style={{ fontWeight: 750 }}>{row.name}</span>
+                  </div>
+                  <strong style={{ color: 'var(--green)' }}>
+                    {row.badge || `${row.score} pts`}
+                  </strong>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* ── Animated Hex Conquest Battle Replay (1x / 2x Speed!) ── */}
         {replay && replay.events.length > 0 && (
@@ -358,7 +445,7 @@ export const PodiumView: React.FC<PodiumViewProps> = ({
                       </span>
                     )}
                   </div>
-                  {r.note && (
+                  {r.note && r.note.trim().toLowerCase() !== r.answer.trim().toLowerCase() && (
                     <div className="muted" style={{ fontSize: '0.8rem' }}>
                       {r.note}
                     </div>

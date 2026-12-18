@@ -135,11 +135,39 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
   const [createdChallenge, setCreatedChallenge] = useState<{ code: string; pack: string } | null>(null);
   const [launchPackModal, setLaunchPackModal] = useState<OfficialPackMeta | null>(null);
 
-  // Studio editor state
-  const [quizTitle, setQuizTitle] = useState('Tabletop Night Custom Pack');
-  const [quizDesc, setQuizDesc] = useState('Ten custom bilingual trivia questions for game night.');
-  const [questions, setQuestions] = useState<CustomQuizQuestionDraft[]>(() => makeStarterQuestions());
+  // Studio editor state (persisted in localStorage so switching tabs/views never loses your draft!)
+  const STUDIO_DRAFT_KEY = 'quizhex-v70-studio-draft';
+  const initialDraft = useMemo(() => {
+    try {
+      const raw = localStorage.getItem(STUDIO_DRAFT_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.questions) && parsed.questions.length >= 10) {
+          return parsed as { id?: string; title: string; description: string; questions: CustomQuizQuestionDraft[] };
+        }
+      }
+    } catch {}
+    return null;
+  }, []);
+
+  const [editingDraftId, setEditingDraftId] = useState<string | null>(initialDraft?.id || null);
+  const [quizTitle, setQuizTitle] = useState(initialDraft?.title || 'Tabletop Night Custom Pack');
+  const [quizDesc, setQuizDesc] = useState(
+    initialDraft?.description || 'Ten custom bilingual trivia questions for game night.'
+  );
+  const [questions, setQuestions] = useState<CustomQuizQuestionDraft[]>(
+    () => initialDraft?.questions || makeStarterQuestions()
+  );
   const [editIdx, setEditIdx] = useState(0);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        STUDIO_DRAFT_KEY,
+        JSON.stringify({ id: editingDraftId, title: quizTitle, description: quizDesc, questions })
+      );
+    } catch {}
+  }, [editingDraftId, quizTitle, quizDesc, questions]);
 
   // Community catalog
   const [communityQuizzes, setCommunityQuizzes] = useState<any[]>([]);
@@ -183,7 +211,9 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         <div className="section-head">
           <div style={{ display: 'grid', gap: 4 }}>
             <div style={{ fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.12em', color: 'var(--spark)', textTransform: 'uppercase' }}>
-              {packs.length} BILINGUAL PACKS · CREATOR STUDIO · FRIEND CHALLENGES
+              {de
+                ? `${packs.length} ZWEISPRACHIGE PAKETE · QUIZ-EDITOR · FREUNDES-DUELLE`
+                : `${packs.length} BILINGUAL PACKS · CREATOR STUDIO · FRIEND CHALLENGES`}
             </div>
             <h1 style={{ fontSize: 'clamp(1.65rem, 2.5vw, 2.15rem)', color: '#fff' }}>
               {de ? 'Themenwelten & Quiz-Studio' : 'Explore Topic Collections & Build Your Own'}
@@ -231,9 +261,14 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
             }}
           >
             <div>
-              <div className="kicker">7-DAY ASYNC FRIEND CHALLENGE READY</div>
+              <div className="kicker">
+                {de ? '7-TAGE FREUNDES-DUELL BEREIT' : '7-DAY ASYNC FRIEND CHALLENGE READY'}
+              </div>
               <strong>
-                Code: Q-{createdChallenge.code} ({createdChallenge.pack})
+                Code: Q-{createdChallenge.code} (
+                {packs.find((p) => p.id === createdChallenge.pack)?.[de ? 'deTitle' : 'title'] ||
+                  createdChallenge.pack}
+                )
               </strong>
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
@@ -286,9 +321,9 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   <div className="journey-crest-top" style={{ padding: '11px 14px' }}>
                     <span className="journey-crest-badge">
                       <BrandIcon name={cj.icon} size={13} />
-                      <span>COLLECTION</span>
+                      <span>{de ? 'SAMMLUNG' : 'COLLECTION'}</span>
                     </span>
-                    {active && <span style={{ fontSize: '0.75rem', fontWeight: 800 }}>ACTIVE ✓</span>}
+                    {active && <span style={{ fontSize: '0.75rem', fontWeight: 800 }}>{de ? 'AKTIV ✓' : 'ACTIVE ✓'}</span>}
                   </div>
                   <div style={{ padding: '13px 15px 15px', display: 'grid', gap: 4 }}>
                     <strong style={{ fontSize: '1.04rem' }}>{de ? cj.deTitle : cj.title}</strong>
@@ -683,14 +718,21 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                       onToast('Add a title and at least 10 questions first', 'error');
                       return;
                     }
+                    const existingMatch = profile.customQuizzes.find(
+                      (x) =>
+                        x.id === editingDraftId ||
+                        x.title.trim().toLowerCase() === quizTitle.trim().toLowerCase()
+                    );
                     const draft: CustomQuizDraft = {
-                      id: `custom-${Date.now()}`,
+                      id: existingMatch?.id || `custom-${Date.now()}`,
                       title: quizTitle.trim(),
                       description: quizDesc.trim(),
                       questions,
                       updatedAt: Date.now(),
                     };
-                    onSaveCustomQuizzes([draft, ...profile.customQuizzes.slice(0, 9)]);
+                    setEditingDraftId(draft.id);
+                    const withoutDup = profile.customQuizzes.filter((x) => x.id !== draft.id);
+                    onSaveCustomQuizzes([draft, ...withoutDup.slice(0, 9)]);
                     sfx.launch();
                     onLaunchGame({
                       mode: 'classic',
@@ -706,12 +748,12 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               </div>
             </div>
 
-            <div className="grid-2">
-              <label style={{ fontSize: '0.84rem', fontWeight: 750, display: 'grid', gap: 5 }}>
+            <div className="grid-2" style={{ minWidth: 0 }}>
+              <label style={{ fontSize: '0.84rem', fontWeight: 750, display: 'grid', gap: 5, minWidth: 0 }}>
                 <span>{de ? 'Quiz-Titel' : 'Quiz Title'}</span>
                 <input className="field" value={quizTitle} maxLength={40} onChange={(e) => setQuizTitle(e.target.value)} />
               </label>
-              <label style={{ fontSize: '0.84rem', fontWeight: 750, display: 'grid', gap: 5 }}>
+              <label style={{ fontSize: '0.84rem', fontWeight: 750, display: 'grid', gap: 5, minWidth: 0 }}>
                 <span>{de ? 'Kurzbeschreibung' : 'Description'}</span>
                 <input className="field" value={quizDesc} maxLength={120} onChange={(e) => setQuizDesc(e.target.value)} />
               </label>
@@ -748,7 +790,21 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                     setEditIdx(questions.length);
                   }}
                 >
-                  + Add Q
+                  {de ? '+ Frage' : '+ Add Q'}
+                </button>
+              )}
+              {questions.length > 10 && (
+                <button
+                  type="button"
+                  className="v62-chip"
+                  style={{ minHeight: 32, padding: '4px 10px', color: '#d92342', borderColor: 'rgba(226,27,60,0.35)' }}
+                  onClick={() => {
+                    sfx.click();
+                    setQuestions((prev) => prev.filter((_, idx) => idx !== editIdx));
+                    setEditIdx((prev) => Math.max(0, Math.min(prev, questions.length - 2)));
+                  }}
+                >
+                  {de ? `F${editIdx + 1} löschen` : `Delete Q${editIdx + 1}`}
                 </button>
               )}
             </div>
@@ -830,23 +886,52 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   <div>
                     <strong>{cq.title}</strong>
                     <div className="muted" style={{ fontSize: '0.78rem' }}>
-                      {cq.questions.length} questions
+                      {cq.questions.length} {de ? 'Fragen' : 'questions'}
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    className="btn btn-accent btn-sm"
-                    onClick={() =>
-                      onLaunchGame({
-                        mode: 'classic',
-                        packId: 'custom',
-                        solo: true,
-                        customQuiz: cq,
-                      })
-                    }
-                  >
-                    {de ? 'Spielen' : 'Host & Play'}
-                  </button>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className="btn btn-accent btn-sm"
+                      style={{ flex: 1 }}
+                      onClick={() =>
+                        onLaunchGame({
+                          mode: 'classic',
+                          packId: 'custom',
+                          solo: true,
+                          customQuiz: cq,
+                        })
+                      }
+                    >
+                      {de ? 'Spielen' : 'Host & Play'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => {
+                        sfx.click();
+                        setEditingDraftId(cq.id);
+                        setQuizTitle(cq.title);
+                        setQuizDesc(cq.description);
+                        setQuestions(cq.questions);
+                        setEditIdx(0);
+                        onToast(de ? `„${cq.title}“ in den Editor geladen` : `Loaded "${cq.title}" into editor`, 'info');
+                      }}
+                    >
+                      {de ? 'Bearbeiten' : 'Edit'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-danger btn-sm"
+                      onClick={() => {
+                        sfx.click();
+                        onSaveCustomQuizzes(profile.customQuizzes.filter((x) => x.id !== cq.id));
+                        if (editingDraftId === cq.id) setEditingDraftId(null);
+                      }}
+                    >
+                      {de ? '×' : 'Delete'}
+                    </button>
+                  </div>
                 </div>
               ))
             )}

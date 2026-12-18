@@ -106,7 +106,7 @@ export const V62_PALETTES: Record<Exclude<ThemeId, 'custom'>, V62PaletteSpec> = 
     ink: '#f2f7f5',
     muted: '#b1c4bd',
     line: '#344442',
-    accent: '#3aa87e',
+    accent: '#278864',
     soft: '#2a3936',
     buttonText: '#ffffff',
     control: '#293b36',
@@ -211,35 +211,59 @@ function rgbToHex(rgb: [number, number, number]): string {
   return '#' + rgb.map((n) => Math.round(n).toString(16).padStart(2, '0')).join('');
 }
 
+function relativeLuminance(r: number, g: number, b: number): number {
+  const lin = (c: number) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+export function isPaletteDark(spec: V62PaletteSpec): boolean {
+  const [r, g, b] = hexToRgb(spec.bg);
+  return relativeLuminance(r, g, b) < 0.36;
+}
+
 export function resolvePalette(theme: ThemeId, customBg = '#1a1630', customAccent = '#d95b43'): V62PaletteSpec {
   if (theme !== 'custom' && V62_PALETTES[theme]) {
     return V62_PALETTES[theme];
   }
   const [bgR, bgG, bgB] = hexToRgb(customBg);
-  const [, , bgL] = rgbToHsl(bgR, bgG, bgB);
-  const isDark = bgL < 0.5;
+  const [bgH, bgS, bgL] = rgbToHsl(bgR, bgG, bgB);
+  const isDark = relativeLuminance(bgR, bgG, bgB) < 0.36;
   const [acR, acG, acB] = hexToRgb(customAccent);
   const [h, s] = rgbToHsl(acR, acG, acB);
+  const acLum = relativeLuminance(acR, acG, acB);
   const primary = s < 0.08 ? 205 : h;
+  const surfaceHue = bgS < 0.06 ? primary : bgH;
+  const surfaceSat = isDark ? clamp(bgS * 0.75, 0.1, 0.34) : clamp(bgS * 0.45, 0.08, 0.28);
   const secondary = (primary + 48) % 360;
   return {
     id: 'custom',
     name: 'Custom Palette',
     bg: customBg,
-    panel: isDark ? rgbToHex(hslToRgb(primary, 0.18, Math.min(0.24, bgL + 0.06))) : '#ffffff',
-    ink: isDark ? '#f6f4ff' : '#241e2e',
-    muted: isDark ? '#b7b9d1' : '#635b73',
-    line: isDark ? rgbToHex(hslToRgb(primary, 0.18, Math.min(0.35, bgL + 0.14))) : '#dfd9eb',
+    panel: isDark
+      ? rgbToHex(hslToRgb(surfaceHue, surfaceSat, clamp(bgL + 0.07, 0.14, 0.28)))
+      : '#ffffff',
+    ink: isDark ? '#f5f6ff' : '#1f1c29',
+    muted: isDark ? '#b7bfd4' : '#58536a',
+    line: isDark
+      ? rgbToHex(hslToRgb(surfaceHue, surfaceSat, clamp(bgL + 0.16, 0.24, 0.42)))
+      : rgbToHex(hslToRgb(surfaceHue, surfaceSat, clamp(bgL - 0.13, 0.76, 0.88))),
     accent: customAccent,
-    soft: isDark ? rgbToHex(hslToRgb(primary, 0.2, Math.min(0.3, bgL + 0.1))) : rgbToHex(hslToRgb(primary, 0.35, 0.94)),
-    buttonText: '#ffffff',
-    control: isDark ? rgbToHex(hslToRgb(primary, 0.2, Math.min(0.3, bgL + 0.1))) : rgbToHex(hslToRgb(primary, 0.25, 0.92)),
+    soft: isDark
+      ? rgbToHex(hslToRgb(surfaceHue, surfaceSat, clamp(bgL + 0.11, 0.19, 0.34)))
+      : rgbToHex(hslToRgb(surfaceHue, clamp(surfaceSat + 0.06, 0.1, 0.35), clamp(bgL - 0.05, 0.89, 0.95))),
+    buttonText: acLum > 0.34 ? '#1e150e' : '#ffffff',
+    control: isDark
+      ? rgbToHex(hslToRgb(surfaceHue, surfaceSat, clamp(bgL + 0.11, 0.19, 0.34)))
+      : rgbToHex(hslToRgb(surfaceHue, surfaceSat, clamp(bgL - 0.06, 0.88, 0.94))),
     stage: [
-      rgbToHex(hslToRgb(primary, 0.48, 0.3)),
-      rgbToHex(hslToRgb(primary, 0.56, 0.43)),
-      rgbToHex(hslToRgb(primary, 0.62, 0.63)),
+      rgbToHex(hslToRgb(primary, 0.48, 0.28)),
+      rgbToHex(hslToRgb(primary, 0.56, 0.4)),
+      rgbToHex(hslToRgb(primary, 0.62, 0.6)),
     ],
-    edge: rgbToHex(hslToRgb(primary, 0.5, 0.22)),
+    edge: rgbToHex(hslToRgb(primary, 0.5, 0.2)),
     halo: rgbToHex(hslToRgb(primary, 0.45, isDark ? 0.38 : 0.82)),
     spark: '#ffd67e',
     material: [primary, secondary, 42],
@@ -381,6 +405,35 @@ function getRecoloredArt(kind: ArtKind, key: string, spec: V62PaletteSpec): Prom
   return task;
 }
 
+const ALL_ART_KINDS: ArtKind[] = [
+  'tabletop',
+  'conquest',
+  'classic',
+  'interactive',
+  'trophy',
+  'creator',
+  'locker',
+  'shop',
+  'social',
+];
+let preloadedOnce = false;
+export function preloadAllArt(): void {
+  if (preloadedOnce || typeof window === 'undefined') return;
+  preloadedOnce = true;
+  const run = () => {
+    for (const k of ALL_ART_KINDS) {
+      loadOriginal(k).catch(() => {});
+    }
+  };
+  if ('requestIdleCallback' in window) {
+    (window as any).requestIdleCallback(run, { timeout: 1200 });
+  } else {
+    setTimeout(run, 150);
+  }
+}
+
+const resolvedDataUrls = new Map<string, string>();
+
 export const ThemedArt: React.FC<{
   kind: ArtKind;
   palette: V62PaletteSpec;
@@ -389,17 +442,29 @@ export const ThemedArt: React.FC<{
   className?: string;
   style?: React.CSSProperties;
 }> = ({ kind, palette, paletteKey, alt = '', className, style }) => {
-  const [src, setSrc] = useState<string>(() => getAssetUrl(kind));
+  const cacheKey = `${paletteKey}|${kind}`;
+  const [src, setSrc] = useState<string>(() => {
+    const ready = resolvedDataUrls.get(cacheKey);
+    if (ready) return ready;
+    if (paletteKey === 'sunset' && kind === 'tabletop') return getAssetUrl(kind);
+    return resolvedDataUrls.get(`sunset|${kind}`) || getAssetUrl(kind);
+  });
 
   useEffect(() => {
     let alive = true;
+    const ready = resolvedDataUrls.get(cacheKey);
+    if (ready) {
+      setSrc(ready);
+      return;
+    }
     getRecoloredArt(kind, paletteKey, palette).then((url) => {
+      resolvedDataUrls.set(cacheKey, url);
       if (alive) setSrc(url);
     });
     return () => {
       alive = false;
     };
-  }, [kind, paletteKey, palette]);
+  }, [cacheKey, kind, paletteKey, palette]);
 
   return <img src={src} alt={alt} className={className} style={style} draggable={false} />;
 };

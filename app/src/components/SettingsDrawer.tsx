@@ -60,7 +60,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                 type="button"
                 className="btn btn-secondary btn-sm"
                 onClick={onClose}
-                aria-label="Close options"
+                aria-label={de ? 'Optionen schließen' : 'Close options'}
               >
                 {de ? 'Fertig' : 'Done'}
               </button>
@@ -138,6 +138,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                         borderRadius: 13,
                         border: active ? '2px solid var(--green)' : '1px solid var(--line)',
                         background: active ? 'color-mix(in srgb, var(--green) 11%, var(--white))' : 'var(--soft)',
+                        color: 'var(--ink)',
                         cursor: 'pointer',
                         fontWeight: 750,
                         fontSize: '0.84rem',

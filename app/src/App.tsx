@@ -12,7 +12,7 @@ import type {
   ThemeId,
   ToastItem,
 } from './types';
-import { resolvePalette } from './lib/artRecolor';
+import { isPaletteDark, preloadAllArt, resolvePalette } from './lib/artRecolor';
 import { FALLBACK_PACKS } from './data/catalog';
 import { accountApi, experienceApi, hubApi } from './lib/apiClient';
 import { sfx } from './lib/sfx';
@@ -137,7 +137,12 @@ export const App: React.FC = () => {
   );
 
   useEffect(() => {
+    preloadAllArt();
+  }, []);
+
+  useEffect(() => {
     const root = document.documentElement;
+    root.style.setProperty('color-scheme', isPaletteDark(palette) ? 'dark' : 'light');
     root.style.setProperty('--paper', palette.bg);
     root.style.setProperty('--white', palette.panel);
     root.style.setProperty('--ink', palette.ink);

@@ -49,6 +49,16 @@ export const PartyLobbyView: React.FC<PartyLobbyViewProps> = ({
   const [mapSeed, setMapSeed] = useState(0);
   const [rouletteLitId, setRouletteLitId] = useState<string | null>(null);
   const [launching, setLaunching] = useState(false);
+  const [acting, setActing] = useState(false);
+
+  const friendlyChoiceLabel = (id: string | null | undefined): string => {
+    if (!id) return '';
+    const modeCard = PARTY_MODE_CARDS[id];
+    if (modeCard) return de ? modeCard.deTitle : modeCard.title;
+    const mapCard = CONQUEST_MAPS.find((m) => m.id === id);
+    if (mapCard) return de ? mapCard.deName : mapCard.name;
+    return id.toUpperCase();
+  };
 
   // Reset slate filters when ballot stage changes
   useEffect(() => {
@@ -198,21 +208,25 @@ export const PartyLobbyView: React.FC<PartyLobbyViewProps> = ({
   };
 
   const handleVote = async (choiceId: string) => {
-    if (!ballot) return;
+    if (!ballot || acting) return;
+    setActing(true);
     sfx.vote();
     try {
       const res = await hubApi.partyVote(party.code, party.token, ballot.round, choiceId);
       syncState(res.state);
     } catch (e: any) {
       onToast(e.message || 'Vote failed', 'error');
+    } finally {
+      setActing(false);
     }
   };
 
   const handleMysteryVote = async (pool: { id: string }[]) => {
-    if (!pool.length) return;
+    if (!pool.length || acting) return;
     const pick = pool[Math.floor(Math.random() * pool.length)];
     await handleVote(pick.id);
-    onToast(de ? `Zufallswahl: ${pick.id.toUpperCase()}!` : `Mystery vote cast for ${pick.id.toUpperCase()}!`, 'info');
+    const label = friendlyChoiceLabel(pick.id);
+    onToast(de ? `Zufallswahl: ${label}!` : `Mystery vote cast for ${label}!`, 'info');
   };
 
   const handleAddBot = async () => {
@@ -227,7 +241,8 @@ export const PartyLobbyView: React.FC<PartyLobbyViewProps> = ({
   };
 
   const handleLockWithRoulette = async () => {
-    if (!ballot || !ballot.canLock) return;
+    if (!ballot || !ballot.canLock || acting) return;
+    setActing(true);
     sfx.click();
     try {
       const res = await hubApi.partyBallotLock(party.code, party.token, ballot.round);
@@ -254,16 +269,22 @@ export const PartyLobbyView: React.FC<PartyLobbyViewProps> = ({
       syncState(res.state);
     } catch (e: any) {
       onToast(e.message || 'Could not lock ballot', 'error');
+    } finally {
+      setActing(false);
     }
   };
 
   const handleResetBallot = async () => {
+    if (acting) return;
+    setActing(true);
     sfx.click();
     try {
       const res = await hubApi.partyBallotReset(party.code, party.token);
       syncState(res.state);
     } catch (e: any) {
       onToast(e.message || 'Could not reset vote', 'error');
+    } finally {
+      setActing(false);
     }
   };
 
@@ -272,18 +293,23 @@ export const PartyLobbyView: React.FC<PartyLobbyViewProps> = ({
     try {
       await hubApi.partyReact(party.code, party.token, kind === 'hype' ? '🎉' : '⚡');
       const unvoted = party.players.length - (ballot?.cast || 0);
+      const iVoted = !!ballot?.mine;
       const msg =
         kind === 'hype'
           ? de
             ? 'feiert die Lobby an — macht euch bereit!'
             : 'hyped the table — get ready!'
-          : unvoted > 0
+          : !iVoted
             ? de
-              ? `stupst die Runde an (${unvoted} Stimme fehlt noch!)`
-              : `nudged the table (${unvoted} vote still open!)`
-            : de
-              ? 'ist startklar — Zeit zum Einloggen!'
-              : 'is locked and ready to roll!';
+              ? 'trommelt die Runde zur Abstimmung zusammen!'
+              : 'rallied the table — time to cast our votes!'
+            : unvoted > 0
+              ? de
+                ? `stupst die Runde an (${unvoted} Stimme fehlt noch!)`
+                : `nudged the table (${unvoted} vote still open!)`
+              : de
+                ? 'ist startklar — Zeit zum Einloggen!'
+                : 'is locked and ready to roll!';
       const res = await hubApi.partyChat(party.code, party.token, msg);
       syncState(res.state);
     } catch {}
@@ -368,6 +394,7 @@ export const PartyLobbyView: React.FC<PartyLobbyViewProps> = ({
           kind: 'mixed',
           count: 10,
           solo: isSoloHuman,
+          bots: Math.min(4, botCount),
         });
         await hubApi.partyGame(
           party.code,
@@ -555,11 +582,11 @@ export const PartyLobbyView: React.FC<PartyLobbyViewProps> = ({
               <span>
                 {ballot.lastTie && ballot.lastTie.length > 1
                   ? de
-                    ? `Roulette-Entscheidung zwischen ${ballot.lastTie.length} Favoriten → ${ballot.lastWinner.toUpperCase()} gewinnt!`
-                    : `Tie-Breaker Roulette spun across ${ballot.lastTie.length} tied picks → ${ballot.lastWinner.toUpperCase()} wins!`
+                    ? `Roulette-Entscheidung zwischen ${ballot.lastTie.length} Favoriten → ${friendlyChoiceLabel(ballot.lastWinner)} gewinnt!`
+                    : `Tie-Breaker Roulette spun across ${ballot.lastTie.length} tied picks → ${friendlyChoiceLabel(ballot.lastWinner)} wins!`
                   : de
-                    ? `Abstimmung entschieden: ${ballot.lastWinner.toUpperCase()}!`
-                    : `Table voted for ${ballot.lastWinner.toUpperCase()}!`}
+                    ? `Abstimmung entschieden: ${friendlyChoiceLabel(ballot.lastWinner)}!`
+                    : `Table voted for ${friendlyChoiceLabel(ballot.lastWinner)}!`}
               </span>
             </div>
           </motion.div>
@@ -680,7 +707,7 @@ export const PartyLobbyView: React.FC<PartyLobbyViewProps> = ({
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
                           <span className="kicker" style={{ fontSize: '0.68rem' }}>
                             <BrandIcon name={spec.icon} size={13} />
-                            <span>{spec.seats}</span>
+                            <span>{de ? spec.deSeats : spec.seats}</span>
                           </span>
                           <span style={{ fontWeight: 800, fontSize: '0.85rem', color: 'var(--green)' }}>
                             {opt.count} {opt.count === 1 ? (de ? 'Stimme' : 'Vote') : de ? 'Stimmen' : 'Votes'}
@@ -734,7 +761,7 @@ export const PartyLobbyView: React.FC<PartyLobbyViewProps> = ({
                 <button
                   type="button"
                   className="btn btn-accent btn-lg btn-sweep"
-                  disabled={!ballot.canLock}
+                  disabled={!ballot.canLock || acting}
                   onClick={handleLockWithRoulette}
                 >
                   <BrandIcon name="lock" size={16} />
@@ -770,8 +797,8 @@ export const PartyLobbyView: React.FC<PartyLobbyViewProps> = ({
                 {(
                   [
                     ['showdown', de ? '4er-Showdown' : 'Showdown 4'],
-                    ['europe', de ? 'Europa (11)' : 'Europe (11)'],
-                    ['world', de ? 'Welt (9)' : 'World (9)'],
+                    ['europe', de ? 'Europa (10)' : 'Europe (10)'],
+                    ['world', de ? 'Welt (10)' : 'World (10)'],
                     ['fictional', de ? 'Königreiche (2)' : 'Kingdoms (2)'],
                   ] as const
                 ).map(([id, label]) => (
@@ -854,13 +881,13 @@ export const PartyLobbyView: React.FC<PartyLobbyViewProps> = ({
 
             {party.host && (
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
-                <button type="button" className="btn btn-secondary" onClick={handleResetBallot}>
+                <button type="button" className="btn btn-secondary" disabled={acting} onClick={handleResetBallot}>
                   {de ? 'Neu abstimmen' : 'Restart Vote'}
                 </button>
                 <button
                   type="button"
                   className="btn btn-accent btn-lg btn-sweep"
-                  disabled={!ballot.canLock}
+                  disabled={!ballot.canLock || acting}
                   onClick={handleLockWithRoulette}
                 >
                   <BrandIcon name="lock" size={16} />
@@ -885,7 +912,7 @@ export const PartyLobbyView: React.FC<PartyLobbyViewProps> = ({
                 </h2>
               </div>
               {party.host && (
-                <button type="button" className="btn btn-secondary btn-sm" onClick={handleResetBallot}>
+                <button type="button" className="btn btn-secondary btn-sm" disabled={acting} onClick={handleResetBallot}>
                   {de ? 'Neue Abstimmung' : 'New Vote'}
                 </button>
               )}

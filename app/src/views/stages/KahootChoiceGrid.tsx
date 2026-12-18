@@ -79,7 +79,11 @@ export const KahootChoiceGrid: React.FC<KahootChoiceGridProps> = ({
           >
             <span className="kh-shape-box">{SHAPES[idx % 4]}</span>
             <span style={{ flex: 1, lineHeight: 1.28 }}>
-              {hidden ? '— 50/50 —' : <RichQuizText text={opt} flagSize={26} />}
+              {hidden
+                ? hiddenIndices.length === 1
+                  ? '— Scouted —'
+                  : '— 50/50 —'
+                : <RichQuizText text={opt} flagSize={26} />}
             </span>
             {selected && (
               <span

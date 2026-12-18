@@ -17,6 +17,12 @@ function basePath(): string {
   return (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 }
 
+function snapStep(val: number, min: number, max: number, step = 1): number {
+  const safeStep = step > 0 ? step : 1;
+  const num = Number.isFinite(val) ? val : min;
+  const clamped = Math.max(min, Math.min(max, num));
+  return Math.max(min, Math.min(max, min + Math.round((clamped - min) / safeStep) * safeStep));
+}
 function bi(v: any, de: boolean): string {
   if (Array.isArray(v)) return String(de ? v[1] ?? v[0] : v[0]);
   return String(v ?? '');
@@ -70,6 +76,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
             kind: launch.interactiveKind || 'mixed',
             count: launch.interactiveCount || 10,
             solo: launch.solo !== false,
+            bots: launch.interactiveBots || 0,
           });
           if (alive) {
             setToken(res.token);
@@ -188,8 +195,14 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
     });
   }, [state?.phase]);
 
-  const submitValue = async (value: any) => {
+  const submitValue = async (rawValue: any) => {
     if (!state || state.me?.answered || state.phase !== 'question') return;
+    const activeQ = state.question;
+    const value =
+      activeQ?.kind === 'closest'
+        ? snapStep(Number(rawValue), activeQ.min, activeQ.max, activeQ.step || 1)
+        : rawValue;
+    if (activeQ?.kind === 'closest') setSliderVal(value);
     sfx.click();
     try {
       const res = await interactiveApi.call({
@@ -392,7 +405,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
               )}
 
               {/* ── 3 & 4. F1 CIRCUIT & PROGRESSIVE IMAGE REVEAL (viewBox 0 0 240 240) ── */}
-              {(q.kind === 'circuit' || q.kind === 'image') && (
+              {(q.kind === 'circuit' || q.kind === 'image' || (q.kind === 'closest' && Array.isArray(q.points))) && (
                 <div
                   style={{
                     borderRadius: 16,
@@ -404,7 +417,7 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                   }}
                 >
                   <svg viewBox="0 0 240 240" style={{ width: '100%', maxWidth: 250, height: 220 }}>
-                    {q.kind === 'circuit' && Array.isArray(q.points) && (
+                    {(q.kind === 'circuit' || q.kind === 'closest') && Array.isArray(q.points) && (
                       <polyline
                         fill="none"
                         stroke="var(--green)"
@@ -463,6 +476,9 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                     background: 'var(--soft)',
                     border: '2px solid var(--line)',
                     textAlign: 'center',
+                    display: 'grid',
+                    gap: 6,
+                    justifyItems: 'center',
                   }}
                 >
                   <div className="kicker">{de ? 'REFERENZWERT' : 'REFERENCE BENCHMARK'}</div>
@@ -512,15 +528,18 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                           max={q.max}
                           step={q.step || 1}
                           value={sliderVal}
-                          onChange={(e) =>
-                            setSliderVal(Math.max(q.min, Math.min(q.max, Number(e.target.value) || q.min)))
-                          }
+                          onChange={(e) => {
+                            const parsed = Number(e.target.value);
+                            if (Number.isFinite(parsed)) {
+                              setSliderVal(snapStep(parsed, q.min, q.max, q.step || 1));
+                            }
+                          }}
                         />
                         <button
                           type="button"
                           className="btn btn-accent btn-sweep"
                           style={{ flex: 1 }}
-                          onClick={() => submitValue(sliderVal)}
+                          onClick={() => submitValue(snapStep(sliderVal, q.min, q.max, q.step || 1))}
                         >
                           <BrandIcon name="check" size={16} />
                           <span>{de ? 'Schätzung einloggen' : 'Lock In Estimate'}</span>
@@ -618,11 +637,22 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                         return (
                           <g
                             key={id}
+                            role={canClick ? 'button' : undefined}
+                            tabIndex={canClick ? 0 : undefined}
+                            aria-label={`${id} ${de ? deLbl : enLbl}`}
                             style={{ cursor: canClick ? 'pointer' : 'default' }}
                             onClick={() => {
                               if (!canClick) return;
                               sfx.click();
                               setRoutePath((prev) => [...prev, id]);
+                            }}
+                            onKeyDown={(e) => {
+                              if (!canClick) return;
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                sfx.click();
+                                setRoutePath((prev) => [...prev, id]);
+                              }
                             }}
                           >
                             <circle
@@ -803,14 +833,23 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
                   }}
                 >
                   <div>
-                    <strong>
-                      +{myLast?.points ?? 0} pts{' '}
-                      {q.kind === 'pin' && myLast?.error != null
-                        ? `(${Math.round(myLast.error)} km → ${q.answer})`
-                        : q.explanation
-                          ? `· ${bi(q.explanation, de)}`
-                          : ''}
-                    </strong>
+                    {q.kind !== 'closest' && (
+                      <strong>
+                        +{myLast?.points ?? 0} pts{' '}
+                        {q.kind === 'pin' && myLast?.error != null
+                          ? `(${Math.round(myLast.error)} km → ${q.answer})`
+                          : q.explanation
+                            ? `· ${bi(q.explanation, de)}`
+                            : ''}
+                      </strong>
+                    )}
+                    {q.kind === 'closest' && (
+                      <span className="muted" style={{ fontSize: '0.85rem', fontWeight: 750 }}>
+                        {de
+                          ? `Toleranz ±${q.tolerance} ${bi(q.unit, de)}`
+                          : `Target tolerance: ±${q.tolerance} ${bi(q.unit, de)}`}
+                      </span>
+                    )}
                   </div>
                   {state.solo && state.me?.host && (
                     <button
@@ -847,9 +886,12 @@ export const InteractiveStage: React.FC<InteractiveStageProps> = ({
               }}
             >
               <div>
-                <div style={{ fontWeight: 800 }}>{pl.name}</div>
+                <div style={{ fontWeight: 800, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <BrandIcon name={pl.bot ? 'bot' : 'user'} size={14} />
+                  <span>{pl.name}</span>
+                </div>
                 <div className="muted" style={{ fontSize: '0.76rem' }}>
-                  {pl.hits} {de ? 'Volltreffer' : 'direct hits'}
+                  {pl.hits} {pl.hits === 1 ? (de ? 'Volltreffer' : 'direct hit') : de ? 'Volltreffer' : 'direct hits'}
                 </div>
               </div>
               <strong>{pl.score}</strong>

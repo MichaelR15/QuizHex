@@ -79,7 +79,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div style={{ display: 'grid', gap: 26 }}>
       {/* ── V62 Illustrated Tabletop 3-Column Hero Stage ── */}
-      <section className="v62-tabletop-stage" aria-label="Ready to play">
+      <section className="v62-tabletop-stage" aria-label={de ? 'Bereit zum Spielen' : 'Ready to play'}>
         {/* Left: Ready to play? PIN + Create Room + Guided Finder */}
         <div className="v62-join-panel">
           <div style={{ display: 'grid', gap: 6 }}>
@@ -192,13 +192,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
 
         {/* Right: Floating Daily Conquest Hex-Map Card */}
-        <aside className="v62-daily-card" aria-label="Daily Conquest">
+        <aside className="v62-daily-card" aria-label={de ? 'Tages-Eroberung' : 'Daily Conquest'}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span className="kicker" style={{ fontSize: '0.67rem' }}>
               {de ? 'HEUTIGE MISSION' : 'TODAY’S MAP'}
             </span>
             <span className="voter-chip" style={{ fontSize: '0.7rem', padding: '2px 7px' }}>
-              1v2 AI
+              {de ? '1gg2 KI' : '1v2 AI'}
             </span>
           </div>
           <div
@@ -245,7 +245,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* ── Bottom Row: Choose your game world (4 Colour-Crested Spotlights + Guided Setup) ── */}
-      <section style={{ display: 'grid', gap: 14 }} aria-label="Choose your game">
+      <section style={{ display: 'grid', gap: 14 }} aria-label={de ? 'Wähle dein Spiel' : 'Choose your game'}>
         <div className="section-head">
           <div>
             <div className="kicker">{de ? '4 SPIELWELTEN ENTDECKEN' : '4 DISTINCT GAME WORLDS'}</div>
@@ -276,7 +276,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <span>{de ? 'STRATEGIE' : 'STRATEGY'}</span>
               </span>
               <span className="muted" style={{ fontSize: '0.73rem', fontWeight: 800 }}>
-                22 Maps
+                {de ? '22 Karten' : '22 Maps'}
               </span>
             </div>
             <div className="journey-card-body" style={{ padding: 15 }}>
@@ -337,10 +337,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div className="journey-crest-top" style={{ padding: '10px 14px' }}>
               <span className="journey-crest-badge">
                 <BrandIcon name="bolt" size={12} />
-                <span>GAME SHOW</span>
+                <span>{de ? 'GAME-SHOW' : 'GAME SHOW'}</span>
               </span>
               <span className="muted" style={{ fontSize: '0.73rem', fontWeight: 800 }}>
-                8 Modes
+                {de ? '8 Modi' : '8 Modes'}
               </span>
             </div>
             <div className="journey-card-body" style={{ padding: 15 }}>
@@ -398,7 +398,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <span>{de ? 'VISUELL' : 'PUZZLES'}</span>
               </span>
               <span className="muted" style={{ fontSize: '0.73rem', fontWeight: 800 }}>
-                11 Formats
+                {de ? '11 Formate' : '11 Formats'}
               </span>
             </div>
             <div className="journey-card-body" style={{ padding: 15 }}>
@@ -426,6 +426,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       interactivePack: 'mixed',
                       interactiveKind: 'mixed',
                       interactiveCount: 10,
+                      interactiveBots: 2,
                     });
                   }}
                 >
@@ -454,10 +455,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div className="journey-crest-top" style={{ padding: '10px 14px' }}>
               <span className="journey-crest-badge">
                 <BrandIcon name="trophy" size={12} />
-                <span>DAILY 10</span>
+                <span>{de ? 'TAGES-10' : 'DAILY 10'}</span>
               </span>
               <span className="muted" style={{ fontSize: '0.73rem', fontWeight: 800 }}>
-                {profile.dailyStreak}d Streak
+                {de ? `${profile.dailyStreak}T Serie` : `${profile.dailyStreak}d Streak`}
               </span>
             </div>
             <div className="journey-card-body" style={{ padding: 15 }}>

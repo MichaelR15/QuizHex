@@ -12,13 +12,13 @@ interface RoomChatProps {
   compact?: boolean;
 }
 
-export const REACTION_SPECS: { wire: string; label: string; icon: BrandIconName }[] = [
-  { wire: '🔥', label: 'Fire', icon: 'flame' },
-  { wire: '⚡', label: 'Clutch', icon: 'bolt' },
-  { wire: '🎉', label: 'Hype', icon: 'sparkle' },
-  { wire: '👑', label: 'Crown', icon: 'crown' },
-  { wire: '👏', label: 'GG', icon: 'star' },
-  { wire: '😱', label: 'Whoa', icon: 'target' },
+export const REACTION_SPECS: { wire: string; label: string; deLabel: string; icon: BrandIconName }[] = [
+  { wire: '🔥', label: 'Fire', deLabel: 'Feuer', icon: 'flame' },
+  { wire: '⚡', label: 'Clutch', deLabel: 'Stark', icon: 'bolt' },
+  { wire: '🎉', label: 'Hype', deLabel: 'Jubel', icon: 'sparkle' },
+  { wire: '👑', label: 'Crown', deLabel: 'Krone', icon: 'crown' },
+  { wire: '👏', label: 'GG', deLabel: 'GG', icon: 'star' },
+  { wire: '😱', label: 'Whoa', deLabel: 'Wow', icon: 'target' },
 ];
 
 export const RoomChat: React.FC<RoomChatProps> = ({
@@ -95,7 +95,7 @@ export const RoomChat: React.FC<RoomChatProps> = ({
       </div>
 
       {onReact && (
-        <div className="quips-bar" role="group" aria-label="Crowd reactions">
+        <div className="quips-bar" role="group" aria-label={de ? 'Reaktionen' : 'Crowd reactions'}>
           {REACTION_SPECS.map((rx) => (
             <button
               key={rx.wire}
@@ -108,7 +108,7 @@ export const RoomChat: React.FC<RoomChatProps> = ({
               }}
             >
               <BrandIcon name={rx.icon} size={14} />
-              <span>{rx.label}</span>
+              <span>{de ? rx.deLabel : rx.label}</span>
             </button>
           ))}
         </div>

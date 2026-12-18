@@ -84,6 +84,7 @@ export interface PartyVoteModeSpec {
   art: ArtKind;
   icon: BrandIconName;
   seats: string;
+  deSeats: string;
 }
 
 export const PARTY_MODE_CARDS: Record<string, PartyVoteModeSpec> = {
@@ -96,6 +97,7 @@ export const PARTY_MODE_CARDS: Record<string, PartyVoteModeSpec> = {
     art: 'conquest',
     icon: 'conquest',
     seats: '2–4 Players',
+    deSeats: '2–4 Spieler',
   },
   classic: {
     id: 'classic',
@@ -106,6 +108,7 @@ export const PARTY_MODE_CARDS: Record<string, PartyVoteModeSpec> = {
     art: 'classic',
     icon: 'play',
     seats: '2–20 Players',
+    deSeats: '2–20 Spieler',
   },
   royale: {
     id: 'royale',
@@ -116,6 +119,7 @@ export const PARTY_MODE_CARDS: Record<string, PartyVoteModeSpec> = {
     art: 'trophy',
     icon: 'shield',
     seats: '2–4 Players',
+    deSeats: '2–4 Spieler',
   },
   duel: {
     id: 'duel',
@@ -123,9 +127,10 @@ export const PARTY_MODE_CARDS: Record<string, PartyVoteModeSpec> = {
     deTitle: '1-gegen-1-Duell',
     tagline: '100 HP health bars! Fast streaks deal bonus combo damage.',
     deTagline: '100-LP-Balken! Schnelle Serien verursachen Kombo-Schaden.',
-    art: 'trophy',
+    art: 'locker',
     icon: 'swords',
     seats: '2 Players',
+    deSeats: '2 Spieler',
   },
   jackpot: {
     id: 'jackpot',
@@ -136,6 +141,7 @@ export const PARTY_MODE_CARDS: Record<string, PartyVoteModeSpec> = {
     art: 'shop',
     icon: 'gem',
     seats: '2–4 Players',
+    deSeats: '2–4 Spieler',
   },
   showdown: {
     id: 'showdown',
@@ -143,9 +149,10 @@ export const PARTY_MODE_CARDS: Record<string, PartyVoteModeSpec> = {
     deTitle: 'Kategorie-Showdown',
     tagline: 'Players take turns drafting 100 / 200 / 300-point board tiles!',
     deTagline: 'Wählt abwechselnd 100-, 200- oder 300-Punkte-Kategorien!',
-    art: 'classic',
+    art: 'creator',
     icon: 'layers',
     seats: '2–4 Players',
+    deSeats: '2–4 Spieler',
   },
   auction: {
     id: 'auction',
@@ -156,6 +163,7 @@ export const PARTY_MODE_CARDS: Record<string, PartyVoteModeSpec> = {
     art: 'shop',
     icon: 'flame',
     seats: '2–4 Players',
+    deSeats: '2–4 Spieler',
   },
   mix: {
     id: 'mix',
@@ -166,6 +174,7 @@ export const PARTY_MODE_CARDS: Record<string, PartyVoteModeSpec> = {
     art: 'social',
     icon: 'bolt',
     seats: '2–4 Players',
+    deSeats: '2–4 Spieler',
   },
   interactive: {
     id: 'interactive',
@@ -176,6 +185,7 @@ export const PARTY_MODE_CARDS: Record<string, PartyVoteModeSpec> = {
     art: 'interactive',
     icon: 'target',
     seats: '2–8 Players',
+    deSeats: '2–8 Spieler',
   },
   tournament: {
     id: 'tournament',
@@ -186,6 +196,7 @@ export const PARTY_MODE_CARDS: Record<string, PartyVoteModeSpec> = {
     art: 'trophy',
     icon: 'trophy',
     seats: '4 or 8 Players',
+    deSeats: '4 oder 8 Spieler',
   },
 };
 
@@ -302,7 +313,7 @@ export const COSMETIC_LOCKER_ITEMS: CosmeticItem[] = [
   { id: 'frame-none', slot: 'frame', name: 'Tabletop Classic', deName: 'Klassisch', cost: 0, ring: '2px solid var(--line)' },
   { id: 'frame-aurora', slot: 'frame', name: 'Aurora Mint', deName: 'Aurora', cost: 60, ring: '3px solid #26a67e' },
   { id: 'frame-solar', slot: 'frame', name: 'Solar Gold', deName: 'Sonnengold', cost: 100, ring: '3px solid #e3a018' },
-  { id: 'frame-ice', slot: 'frame', name: ' Sapphire Frost', deName: 'Saphirfrost', cost: 120, ring: '3px solid #2980df' },
+  { id: 'frame-ice', slot: 'frame', name: 'Sapphire Frost', deName: 'Saphirfrost', cost: 120, ring: '3px solid #2980df' },
   { id: 'victory-none', slot: 'victory', name: 'Standard Podium', deName: 'Standard-Podium', cost: 0 },
   { id: 'victory-stars', slot: 'victory', name: 'Starburst Confetti', deName: 'Sternenregen', cost: 70 },
   { id: 'victory-orbit', slot: 'victory', name: 'Golden Hex Orbit', deName: 'Goldener Hex-Orbit', cost: 120 },
@@ -339,7 +350,7 @@ export function getDailyConquestPick(packs: OfficialPackMeta[]): {
   }
   const geoMaps = CONQUEST_MAPS.filter((m) => m.region !== 'fictional');
   const map = geoMaps[(h >>> 0) % geoMaps.length] || CONQUEST_MAPS[12];
-  const pool = packs.filter((p) => p.id !== 'mixed');
+  const pool = packs.filter((p) => p.id !== 'mixed' && p.id !== map.id);
   const pack = pool[((h >>> 4) >>> 0) % Math.max(1, pool.length)] || FALLBACK_PACKS[5];
   return { date, map, pack };
 }

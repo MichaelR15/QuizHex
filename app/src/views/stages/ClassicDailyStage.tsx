@@ -386,10 +386,26 @@ const PracticeRunner: React.FC<{
               onSelect={handleAnswer}
             />
             {picked !== null && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-                <span className="muted" style={{ fontSize: '0.88rem' }}>
-                  {(de ? q.deExplanation : q.explanation) || ''}
-                </span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                <div style={{ display: 'grid', gap: 3 }}>
+                  {picked === -1 && (
+                    <strong style={{ color: '#e21b3c', fontSize: '0.9rem' }}>
+                      {de
+                        ? `Zeit abgelaufen! Richtig: ${qOpts[q.correct] || ''}`
+                        : `Time’s up! Correct answer: ${qOpts[q.correct] || ''}`}
+                    </strong>
+                  )}
+                  {(() => {
+                    const expl = (de ? q.deExplanation : q.explanation) || '';
+                    const ans = qOpts[q.correct] || '';
+                    if (!expl || expl.trim().toLowerCase() === ans.trim().toLowerCase()) return null;
+                    return (
+                      <span className="muted" style={{ fontSize: '0.88rem' }}>
+                        {expl}
+                      </span>
+                    );
+                  })()}
+                </div>
                 <button type="button" className="btn btn-accent btn-sweep" onClick={advance}>
                   <span>{idx + 1 < questions.length ? (de ? 'Weiter →' : 'Next →') : de ? 'Auswertung' : 'Finish'}</span>
                 </button>
@@ -439,25 +455,35 @@ const ChallengeRunner: React.FC<{
 
   useEffect(() => {
     if (!state?.me?.finished) return;
-    sfx.fanfare();
+    const results = state.results || [];
+    const won =
+      results.length > 1
+        ? !!results[0]?.isMe
+        : (state.me.score || 0) >= Math.ceil((state.total || 10) * 0.7);
+    if (won) sfx.fanfare();
     onFinish({
       mode: 'challenge',
       packId: state.pack,
       roomCode: state.code,
-      won: true,
+      won,
       score: (state.me.score || 0) * 100,
       correct: state.me.score || 0,
       total: state.total || 10,
       coinsEarned: 12 + (state.me.score || 0) * 2,
       xpEarned: 30 + (state.me.score || 0) * 10,
-      standings: (state.results || []).map((r: any) => ({
+      standings: results.map((r: any) => ({
         name: r.name,
         avatar: 'CH',
         score: r.score * 100,
         isMe: !!r.isMe,
-        badge: `${r.score}/10 · ${r.seconds}s`,
+        badge: `${r.score}/${state.total || 10} · ${r.seconds}s`,
       })),
-      review: [],
+      review: (state.review || []).map((item: any) => ({
+        prompt: de ? item.deText || item.text : item.text,
+        chosen: de ? item.deChosen || item.chosen : item.chosen,
+        answer: de ? item.deAnswer || item.answer : item.answer,
+        correct: !!item.correct,
+      })),
     });
   }, [state?.me?.finished]);
 
@@ -575,13 +601,18 @@ const ClassicRoomRunner: React.FC<{
             await classicApi.call({ action: 'packVote', code, token: tk, pack: 'custom' });
           } else {
             await classicApi.call({ action: 'packVote', code, token: tk, pack: launch.packId || 'mixed' });
+            await classicApi.call({ action: 'vote', code, token: tk, count: 10 });
           }
-          await classicApi.call({ action: 'vote', code, token: tk, count: 10 });
 
           if (launch.solo) {
             await classicApi.call({ action: 'addBot', code, token: tk });
             await classicApi.call({ action: 'addBot', code, token: tk });
-            const started = await classicApi.call({ action: 'start', code, token: tk });
+            const started = await classicApi.call({
+              action: 'start',
+              code,
+              token: tk,
+              customAll: !!launch.customQuiz,
+            });
             if (alive) {
               setToken(tk);
               setState(started.state);
@@ -743,7 +774,14 @@ const ClassicRoomRunner: React.FC<{
                 <div>
                   <div className="kicker">CLASSIC ROOM PIN · C-{state.code}</div>
                   <h2 style={{ fontSize: '1.5rem' }}>
-                    {state.players.length} {de ? 'Spieler im Raum' : 'Players Ready'}
+                    {state.players.length}{' '}
+                    {state.players.length === 1
+                      ? de
+                        ? 'Spieler im Raum'
+                        : 'Player Ready'
+                      : de
+                        ? 'Spieler im Raum'
+                        : 'Players Ready'}
                   </h2>
                 </div>
                 {state.isHost && (
@@ -799,6 +837,16 @@ const ClassicRoomRunner: React.FC<{
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                   <span className="kicker">{q.category}</span>
                   {q.double && <span className="voter-chip">2X DOUBLE POINTS!</span>}
+                  {state.me?.shield && (
+                    <span className="voter-chip" style={{ borderColor: '#1368ce', color: '#1368ce' }}>
+                      {de ? 'Schild aktiv ✓' : 'Shield Active ✓'}
+                    </span>
+                  )}
+                  {state.me?.boost && (
+                    <span className="voter-chip" style={{ borderColor: '#26890c', color: '#26890c' }}>
+                      2x Boost ✓
+                    </span>
+                  )}
                   {state.phase === 'question' && nowMs < (state.opensAt || 0) && (
                     <span className="voter-chip" style={{ background: 'color-mix(in srgb, var(--spark) 35%, var(--white))' }}>
                       {de ? 'Bereit machen…' : 'Get ready…'} {Math.max(1, Math.ceil(((state.opensAt || 0) - nowMs) / 1000))}s
@@ -820,7 +868,7 @@ const ClassicRoomRunner: React.FC<{
                       <button
                         key={pw}
                         type="button"
-                        disabled={!!state.me?.powers?.[pw]}
+                        disabled={!!state.me?.powers?.[pw] || nowMs < (state.opensAt || 0)}
                         className="v62-chip"
                         style={{ minHeight: 30, padding: '3px 9px', fontSize: '0.75rem' }}
                         onClick={async () => {
@@ -860,7 +908,9 @@ const ClassicRoomRunner: React.FC<{
                     flexWrap: 'wrap',
                   }}
                 >
-                  <strong style={{ fontSize: '0.84rem' }}>WAGER ROUND:</strong>
+                  <strong style={{ fontSize: '0.84rem' }}>
+                    WAGER ROUND {state.me?.wager > 0 ? `(Staked ${state.me.wager} ✓)` : ':'}
+                  </strong>
                   <input
                     type="range"
                     min={0}
@@ -873,18 +923,24 @@ const ClassicRoomRunner: React.FC<{
                   <button
                     type="button"
                     className="btn btn-gold btn-sm"
+                    disabled={state.me?.wager === Math.min(wagerAmt, 500, state.me.availableScore)}
                     onClick={async () => {
+                      const amt = Math.min(wagerAmt, 500, state.me.availableScore);
                       const res = await classicApi.call({
                         action: 'wager',
                         code: state.code,
                         token,
                         game: state.game,
-                        amount: Math.min(wagerAmt, 500, state.me.availableScore),
+                        amount: amt,
                       });
+                      sfx.vote();
                       setState(res.state);
+                      onToast(de ? `${amt} Pkt. gewettet!` : `Staked ${amt} pts on this round!`, 'success');
                     }}
                   >
-                    Stake {Math.min(wagerAmt, 500, state.me.availableScore)}
+                    {state.me?.wager === Math.min(wagerAmt, 500, state.me.availableScore) && state.me?.wager > 0
+                      ? `Staked ${state.me.wager} ✓`
+                      : `Stake ${Math.min(wagerAmt, 500, state.me.availableScore)}`}
                   </button>
                 </div>
               )}
@@ -897,7 +953,7 @@ const ClassicRoomRunner: React.FC<{
                 <form
                   onSubmit={async (e) => {
                     e.preventDefault();
-                    if (!typedDraft.trim()) return;
+                    if (!typedDraft.trim() || nowMs < (state.opensAt || 0)) return;
                     const val = q.kind === 'estimate' ? Number(typedDraft) : typedDraft.trim();
                     const res = await classicApi.call({
                       action: 'answer',
@@ -914,7 +970,7 @@ const ClassicRoomRunner: React.FC<{
                   <input
                     className="field"
                     type={q.kind === 'estimate' ? 'number' : 'text'}
-                    disabled={state.phase === 'reveal' || state.me?.choice !== null}
+                    disabled={state.phase === 'reveal' || state.me?.choice !== null || nowMs < (state.opensAt || 0)}
                     placeholder={q.kind === 'estimate' ? 'Enter number…' : 'Type your answer…'}
                     value={typedDraft}
                     onChange={(e) => setTypedDraft(e.target.value)}
@@ -922,9 +978,9 @@ const ClassicRoomRunner: React.FC<{
                   <button
                     type="submit"
                     className="btn btn-accent"
-                    disabled={state.phase === 'reveal' || state.me?.choice !== null}
+                    disabled={state.phase === 'reveal' || state.me?.choice !== null || nowMs < (state.opensAt || 0)}
                   >
-                    Submit
+                    {de ? 'Senden' : 'Submit'}
                   </button>
                 </form>
               ) : ['multi', 'order', 'match'].includes(q.kind) ? (
@@ -933,8 +989,9 @@ const ClassicRoomRunner: React.FC<{
                     options={de ? q.de?.options || q.options : q.options}
                     chosenIndex={state.me?.choice ?? multiDraft}
                     correctIndex={state.phase === 'reveal' ? q.correct : null}
-                    disabled={state.phase === 'reveal' || state.me?.choice !== null}
+                    disabled={state.phase === 'reveal' || state.me?.choice !== null || nowMs < (state.opensAt || 0)}
                     onSelect={(idx) => {
+                      if (nowMs < (state.opensAt || 0)) return;
                       setMultiDraft((prev) =>
                         prev.includes(idx) ? prev.filter((x) => x !== idx) : [...prev, idx]
                       );
@@ -944,7 +1001,7 @@ const ClassicRoomRunner: React.FC<{
                     <button
                       type="button"
                       className="btn btn-accent btn-sweep"
-                      disabled={multiDraft.length < 2}
+                      disabled={multiDraft.length < 2 || nowMs < (state.opensAt || 0)}
                       onClick={async () => {
                         const res = await classicApi.call({
                           action: 'answer',
@@ -991,32 +1048,45 @@ const ClassicRoomRunner: React.FC<{
                 />
               )}
 
-              {state.phase === 'reveal' && (
-                <div
-                  style={{
-                    padding: '12px 15px',
-                    borderRadius: 13,
-                    background: 'var(--soft)',
-                    border: '1px solid var(--line)',
-                  }}
-                >
-                  <strong>
-                    {state.me?.correct
-                      ? `+${state.me?.points || 0} pts!`
-                      : `${de ? 'Antwort:' : 'Answer:'} ${
-                          q.display ||
-                          (Array.isArray(q.correct) ? q.correct : [q.correct])
-                            .map((i: number) => (de ? q.de?.options?.[i] : q.options?.[i]))
-                            .join(' · ')
-                        }`}
-                  </strong>
-                  {(de ? q.deExplanation : q.explanation) && (
-                    <p className="muted" style={{ fontSize: '0.85rem', marginTop: 4 }}>
-                      {de ? q.deExplanation : q.explanation}
-                    </p>
-                  )}
-                </div>
-              )}
+              {state.phase === 'reveal' && (() => {
+                const answerText =
+                  q.display ||
+                  (q.kind === 'estimate' && q.correct != null
+                    ? String(q.correct)
+                    : (Array.isArray(q.correct) ? q.correct : [q.correct])
+                        .map((i: number) => (de ? q.de?.options?.[i] : q.options?.[i]))
+                        .filter(Boolean)
+                        .join(' · '));
+                const expl = (de ? q.deExplanation : q.explanation) || '';
+                const showExpl = expl && expl.trim().toLowerCase() !== String(answerText).trim().toLowerCase();
+                return (
+                  <div
+                    style={{
+                      padding: '12px 15px',
+                      borderRadius: 13,
+                      background: 'var(--soft)',
+                      border: '1px solid var(--line)',
+                    }}
+                  >
+                    <strong>
+                      {state.me?.correct
+                        ? `+${state.me?.points || 0} pts!${
+                            ['estimate', 'typed', 'order', 'match'].includes(q.kind) && answerText
+                              ? ` · ${de ? 'Exakt:' : 'Actual:'} ${answerText}`
+                              : ''
+                          }`
+                        : `${state.me?.shield ? (de ? 'Schild aktiv (+0) · ' : 'Shield blocked penalty (+0) · ') : ''}${
+                            de ? 'Antwort:' : 'Answer:'
+                          } ${answerText}`}
+                    </strong>
+                    {showExpl && (
+                      <p className="muted" style={{ fontSize: '0.85rem', marginTop: 4 }}>
+                        {expl}
+                      </p>
+                    )}
+                  </div>
+                );
+              })()}
             </section>
           )}
         </div>

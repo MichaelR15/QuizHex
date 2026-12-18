@@ -210,9 +210,18 @@ export const ConquestStage: React.FC<ConquestStageProps> = ({
   const remainingSec = state.deadline
     ? Math.max(0, Math.ceil((state.deadline - nowMs) / 1000))
     : 0;
+  const matchEndSec =
+    state.tempo === 'rush' && state.endAt
+      ? Math.max(0, Math.ceil((state.endAt - nowMs) / 1000))
+      : 0;
+  const cooldownSec =
+    state.me?.status === 'cooldown' && state.me?.nextAt
+      ? Math.max(1, Math.ceil((state.me.nextAt - nowMs) / 1000))
+      : 0;
   const meStatus = state.me?.status || 'waiting';
   const q = state.question;
-  const qText = q ? (de ? q.de?.text || q.text : q.text) : '';
+  const rawQText = q ? (de ? q.de?.text || q.text : q.text) : '';
+  const qText = rawQText ? rawQText.charAt(0).toUpperCase() + rawQText.slice(1) : '';
   const qOpts: string[] = q ? (de ? q.de?.options || q.options : q.options) : [];
   const scoutHintIdx =
     typeof state.powers?.hint === 'number' ? [state.powers.hint] : [];
@@ -239,6 +248,12 @@ export const ConquestStage: React.FC<ConquestStageProps> = ({
 
   const handleCapture = async (tileId: string) => {
     if (!legalSet.has(tileId) || !state.me?.qid) return;
+    const targetTile = tiles.find((t: any) => t.id === tileId);
+    const prevSide = targetTile?.owner;
+    const prevOwnerName =
+      typeof prevSide === 'number'
+        ? state.players.find((x: any) => x.side === prevSide)?.name
+        : null;
     sfx.correct();
     try {
       const res = await conquestApi.call({
@@ -248,6 +263,12 @@ export const ConquestStage: React.FC<ConquestStageProps> = ({
         tile: tileId,
         qid: state.me.qid,
       });
+      if (prevOwnerName) {
+        onToast(
+          de ? `Gebiet von ${prevOwnerName} erobert!` : `Stole territory from ${prevOwnerName}!`,
+          'success'
+        );
+      }
       setState(res.state);
     } catch (e: any) {
       onToast(e.message || 'Could not claim tile', 'error');
@@ -300,11 +321,27 @@ export const ConquestStage: React.FC<ConquestStageProps> = ({
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          {remainingSec > 0 && (
-            <span className="v62-chip" style={{ cursor: 'default', borderColor: remainingSec <= 5 ? '#e21b3c' : 'var(--line)' }}>
+          {state.tempo === 'rush' && matchEndSec > 0 && (
+            <span className="v62-chip" style={{ cursor: 'default' }}>
               <BrandIcon name="clock" size={15} />
-              <span>{remainingSec}s</span>
+              <span>
+                {de ? 'Match' : 'Match'} {Math.floor(matchEndSec / 60)}:{String(matchEndSec % 60).padStart(2, '0')}
+              </span>
             </span>
+          )}
+          {meStatus === 'cooldown' ? (
+            <span className="v62-chip" style={{ cursor: 'default', borderColor: '#e21b3c', color: '#e21b3c' }}>
+              <BrandIcon name="clock" size={15} />
+              <span>{de ? `Abklingzeit ${cooldownSec}s` : `Cooldown ${cooldownSec}s`}</span>
+            </span>
+          ) : (
+            remainingSec > 0 &&
+            !(state.tempo === 'rush' && remainingSec === matchEndSec) && (
+              <span className="v62-chip" style={{ cursor: 'default', borderColor: remainingSec <= 5 ? '#e21b3c' : 'var(--line)' }}>
+                <BrandIcon name="clock" size={15} />
+                <span>{remainingSec}s</span>
+              </span>
+            )
           )}
           <button type="button" className="btn btn-secondary btn-sm" onClick={onExit}>
             {de ? 'Beenden' : 'Exit Battle'}
@@ -386,9 +423,13 @@ export const ConquestStage: React.FC<ConquestStageProps> = ({
                       ? de
                         ? 'Beantworte die Frage unten, um anzugreifen!'
                         : 'Answer the trivia prompt below to unlock your territorial strike!'
-                      : de
-                        ? 'Rivalen ziehen — Karte aktualisiert live…'
-                        : 'Rivals resolving moves on the board…'}
+                      : meStatus === 'cooldown'
+                        ? de
+                          ? `Knapp daneben! ${cooldownSec}s Abklingzeit — nächste Frage folgt sofort…`
+                          : `Missed! ${cooldownSec}s cooldown — next trivia strike loading…`
+                        : de
+                          ? 'Rivalen ziehen — Karte aktualisiert live…'
+                          : 'Rivals resolving moves on the board…'}
                 </strong>
               </div>
 
@@ -473,18 +514,24 @@ export const ConquestStage: React.FC<ConquestStageProps> = ({
                           ★
                         </text>
                       )}
-                      {t.capital === null && t.bonus && !isLegal && (
-                        <text
-                          x={cx}
-                          y={cy + 3}
-                          textAnchor="middle"
-                          fontSize="7.5"
-                          fontWeight="800"
-                          fill={owned ? '#ffffff' : '#5a3c28'}
-                        >
-                          +3
-                        </text>
-                      )}
+                      {t.capital === null && t.bonus && !isLegal && (() => {
+                        const bonusVal =
+                          state.worldRules && t.special
+                            ? ({ city: 3, port: 2, airport: 2, resource: 3 } as Record<string, number>)[t.special] || 3
+                            : 3;
+                        return (
+                          <text
+                            x={cx}
+                            y={cy + 3}
+                            textAnchor="middle"
+                            fontSize="7.5"
+                            fontWeight="800"
+                            fill={owned ? '#ffffff' : '#5a3c28'}
+                          >
+                            +{bonusVal}
+                          </text>
+                        );
+                      })()}
                     </g>
                   );
                 })}
@@ -571,7 +618,34 @@ export const ConquestStage: React.FC<ConquestStageProps> = ({
                         {pl.name} {pl.isMe ? (de ? '(Du)' : '(You)') : ''}
                       </div>
                       <div style={{ fontSize: '0.75rem', opacity: 0.78, fontWeight: 700 }}>
-                        {sc?.tiles ?? 0} {de ? 'Felder' : 'hexes'} · {pl.status}
+                        {sc?.tiles ?? 0}{' '}
+                        {(sc?.tiles ?? 0) === 1
+                          ? de
+                            ? 'Feld'
+                            : 'hex'
+                          : de
+                            ? 'Felder'
+                            : 'hexes'}{' '}
+                        ·{' '}
+                        {pl.status === 'question'
+                          ? de
+                            ? 'Antwortet'
+                            : 'Answering'
+                          : pl.status === 'answered'
+                            ? de
+                              ? 'Eingeloggt'
+                              : 'Locked in'
+                            : pl.status === 'claim'
+                              ? de
+                                ? 'Erobert Feld'
+                                : 'Claiming hex'
+                              : pl.status === 'cooldown'
+                                ? de
+                                  ? 'Abklingzeit'
+                                  : 'Cooldown'
+                                : de
+                                  ? 'Bereit'
+                                  : 'Ready'}
                       </div>
                     </div>
                   </div>
@@ -593,12 +667,32 @@ export const ConquestStage: React.FC<ConquestStageProps> = ({
               }}
             >
               {state.last.type === 'capture'
-                ? `${state.last.player} ${de ? 'eroberte Feld' : 'captured hex'} (${state.last.tile})`
+                ? (() => {
+                    const stolenFrom =
+                      typeof state.last.previous === 'number'
+                        ? state.players.find((x: any) => x.side === state.last.previous)?.name
+                        : null;
+                    return stolenFrom
+                      ? de
+                        ? `${state.last.player} eroberte ein Gebiet von ${stolenFrom}!`
+                        : `${state.last.player} stole a hex from ${stolenFrom}!`
+                      : de
+                        ? `${state.last.player} besetzte ein neutrales Gebiet!`
+                        : `${state.last.player} claimed a neutral hex!`;
+                  })()
                 : state.last.type === 'shrink'
                   ? de
                     ? 'Küstenfelder versinken im Meer!'
                     : 'Survival tide! Coastal hexes sank into the sea!'
-                  : `${state.last.correct} ${de ? 'Spieler lagen richtig' : 'commanders answered right'}`}
+                  : `${state.last.correct} ${
+                      state.last.correct === 1
+                        ? de
+                          ? 'Kommandant lag richtig'
+                          : 'commander answered right'
+                        : de
+                          ? 'Kommandanten lagen richtig'
+                          : 'commanders answered right'
+                    }`}
             </div>
           )}
         </aside>

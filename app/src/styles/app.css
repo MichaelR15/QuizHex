@@ -668,8 +668,8 @@ textarea {
 .kh-answer-btn.idx-3 { background: var(--kh-green); box-shadow: 0 5px 0 var(--kh-green-lip); }
 
 .kh-answer-btn.dimmed {
-  opacity: 0.34;
-  filter: grayscale(0.45);
+  opacity: 0.56;
+  filter: saturate(0.72);
 }
 .kh-answer-btn.winner {
   outline: 4px solid var(--spark);
@@ -923,13 +923,14 @@ textarea {
 
 .toast-stack {
   position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 74px;
+  right: 20px;
   z-index: 150;
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 8px;
+  max-width: min(420px, calc(100vw - 32px));
   pointer-events: none;
 }
 

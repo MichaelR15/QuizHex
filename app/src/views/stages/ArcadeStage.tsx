@@ -15,13 +15,49 @@ interface ArcadeStageProps {
   onToast: (msg: string, tone?: 'info' | 'success' | 'error') => void;
 }
 
-const RULE_TITLES: Record<string, { en: string; de: string; desc: string }> = {
-  royale: { en: 'SURVIVAL ROYALE', de: 'SURVIVAL ROYALE', desc: 'Wrong answers cost 1 Heart — stay alive!' },
-  duel: { en: '1V1 HEALTH DUEL', de: '1V1-DUELL', desc: 'Fast streak combos deal extra HP damage!' },
-  jackpot: { en: 'JACKPOT WHEEL', de: 'JACKPOT-RAD', desc: 'Correct answers roll for 2x, 3x, or a Shield!' },
-  showdown: { en: 'CATEGORY SHOWDOWN', de: 'KATEGORIE-SHOWDOWN', desc: 'Spotlight player drafts a 100 / 200 / 300-pt tile!' },
-  auction: { en: 'HEX AUCTION', de: 'HEX-AUKTION', desc: 'Slide your secret point wager BEFORE seeing the question!' },
-  ghost: { en: 'GHOST TIME TRIAL', de: 'GEISTER-RENNEN', desc: '10 sprint questions — outrun the benchmark ghost!' },
+const RULE_TITLES: Record<string, { en: string; de: string; desc: string; deDesc: string }> = {
+  royale: {
+    en: 'SURVIVAL ROYALE',
+    de: 'SURVIVAL ROYALE',
+    desc: 'Wrong answers cost 1 Heart — stay alive!',
+    deDesc: 'Falsche Antworten kosten 1 Herz — bleib im Spiel!',
+  },
+  duel: {
+    en: '1V1 HEALTH DUEL',
+    de: '1V1-DUELL',
+    desc: 'Fast streak combos deal extra HP damage!',
+    deDesc: 'Schnelle Trefferserien verursachen Kombo-Schaden!',
+  },
+  jackpot: {
+    en: 'JACKPOT WHEEL',
+    de: 'JACKPOT-RAD',
+    desc: 'Correct answers roll for 2x, 3x, or a Shield!',
+    deDesc: 'Treffer drehen um 2x, 3x Punkte oder ein Schutzschild!',
+  },
+  showdown: {
+    en: 'CATEGORY SHOWDOWN',
+    de: 'KATEGORIE-SHOWDOWN',
+    desc: 'Spotlight player drafts a 100 / 200 / 300-pt tile!',
+    deDesc: 'Aktiver Spieler wählt eine 100-, 200- oder 300-Punkte-Kachel!',
+  },
+  auction: {
+    en: 'HEX AUCTION',
+    de: 'HEX-AUKTION',
+    desc: 'Slide your secret point wager BEFORE seeing the question!',
+    deDesc: 'Setze dein geheimes Punktegebot VOR der Frage!',
+  },
+  tournament: {
+    en: 'TOURNAMENT BRACKET',
+    de: 'K.-O.-TURNIERBAUM',
+    desc: '3-round knockout match — outscore your bracket rival to advance!',
+    deDesc: '3-Fragen-K.-o.-Runde — schlage deinen Duellgegner für die nächste Stufe!',
+  },
+  ghost: {
+    en: 'GHOST TIME TRIAL',
+    de: 'GEISTER-RENNEN',
+    desc: '10 sprint questions — outrun the benchmark ghost!',
+    deDesc: '10 Sprint-Fragen — schlage die Zwischenzeiten des Geistes!',
+  },
 };
 
 export const ArcadeStage: React.FC<ArcadeStageProps> = ({
@@ -105,6 +141,7 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
     recordedRoundsRef.current.add(state.round);
     const meSlot = state.me?.slot;
     const myLast = (state.last || []).find((x: any) => x.slot === meSlot);
+    if (!myLast && state.me?.eliminated) return;
     if (myLast?.ok) sfx.correct();
     else if (myLast) sfx.wrong();
 
@@ -187,7 +224,7 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
       won,
       score: mePl?.score ?? 0,
       correct: mePl?.correct ?? 0,
-      total: Math.max(1, state.rounds || 5),
+      total: Math.max(1, reviewRef.current.length || state.played || state.rounds || 5),
       coinsEarned: 12 + (mePl?.correct ?? 0) * 3 + (won ? 18 : 0),
       xpEarned: 30 + (mePl?.correct ?? 0) * 10 + (won ? 35 : 0),
       canPublishGhost:
@@ -211,8 +248,25 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
 
   const activeRule = state.rule || state.mode;
   const ruleSpec = RULE_TITLES[activeRule] || RULE_TITLES.royale;
+  const ruleSubtitle =
+    state.mode === 'mix' && activeRule === 'royale'
+      ? de
+        ? 'Schnelligkeitsrunde — falsche Antworten kosten −30 Pkt.!'
+        : 'Speed pressure round — wrong answers cost −30 pts!'
+      : state.mode === 'mix' && activeRule === 'duel'
+        ? de
+          ? 'Serien-Kombo-Runde — Trefferserien bringen +10 bis +60 Bonuspunkte!'
+          : 'Combo streak round — consecutive hits add +10 to +60 bonus pts!'
+        : state.mode === 'ghost' && !state.ghost
+          ? de
+            ? '10 Sprint-Fragen — stelle einen neuen Geister-Rekord auf!'
+            : '10 sprint questions — set a fast benchmark ghost to publish!'
+          : de
+            ? ruleSpec.deDesc
+            : ruleSpec.desc;
   const mePlayer = (state.players || []).find((p: any) => p.isMe);
-  const meMaxBid = Math.floor((mePlayer?.score ?? 0) / 5) * 5;
+  const meFullScore = Math.max(0, mePlayer?.score ?? 0);
+  const meMaxBid = Math.floor(meFullScore / 5) * 5;
   const remainingMs = state.deadline ? Math.max(0, state.deadline - nowMs) : 0;
   const totalWindow = state.phase === 'question' ? 20000 : 12000;
   const timerPct = Math.min(100, Math.max(0, (remainingMs / totalWindow) * 100));
@@ -295,8 +349,34 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
                   {de ? ruleSpec.de : ruleSpec.en}
                 </strong>
               </div>
-              <span style={{ fontSize: '0.84rem', opacity: 0.92 }}>{ruleSpec.desc}</span>
+              <span style={{ fontSize: '0.84rem', opacity: 0.92 }}>{ruleSubtitle}</span>
             </motion.div>
+          )}
+
+          {/* Eliminated / Spectating Banner */}
+          {state.phase !== 'lobby' && state.me?.eliminated && (
+            <div
+              className="card"
+              style={{
+                padding: '11px 16px',
+                background: 'color-mix(in srgb, #e21b3c 11%, var(--white))',
+                borderColor: '#e21b3c',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 10,
+                flexWrap: 'wrap',
+              }}
+            >
+              <strong style={{ fontSize: '0.9rem' }}>
+                {de
+                  ? 'Ausgeschieden — du schaust den verbleibenden Rivalen bis zum Podium zu…'
+                  : 'Eliminated — Spectating remaining rivals to the Final Podium…'}
+              </strong>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={onExit}>
+                {de ? 'Zum Tisch zurück' : 'Leave Early'}
+              </button>
+            </div>
           )}
 
           {/* Lobby State */}
@@ -396,9 +476,9 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     {[
                       ['Safe 0', 0],
-                      ['25%', Math.floor(((mePlayer?.score ?? 0) * 0.25) / 5) * 5],
-                      ['50%', Math.floor(((mePlayer?.score ?? 0) * 0.5) / 5) * 5],
-                      ['ALL IN!', meMaxBid],
+                      ['25%', Math.floor((meFullScore * 0.25) / 5) * 5],
+                      ['50%', Math.floor((meFullScore * 0.5) / 5) * 5],
+                      ['ALL IN!', meFullScore],
                     ].map(([lbl, val]) => (
                       <button
                         key={String(lbl)}
@@ -416,13 +496,14 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
                     className="btn btn-accent btn-lg btn-sweep"
                     onClick={async () => {
                       sfx.vote();
+                      const safeBid = bidValue === meFullScore ? meFullScore : Math.min(bidValue, meMaxBid);
                       try {
                         const res = await arcadeApi.call({
                           action: 'bid',
                           code: state.code,
                           token,
                           round: state.round,
-                          value: Math.min(bidValue, meMaxBid),
+                          value: safeBid,
                         });
                         setState(res.state);
                       } catch (e: any) {
@@ -432,7 +513,9 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
                   >
                     <BrandIcon name="lock" size={16} />
                     <span>
-                      {de ? `${Math.min(bidValue, meMaxBid)} Punkte bieten!` : `Lock ${Math.min(bidValue, meMaxBid)} Pt Bid!`}
+                      {de
+                        ? `${bidValue === meFullScore ? meFullScore : Math.min(bidValue, meMaxBid)} Punkte bieten!`
+                        : `Lock ${bidValue === meFullScore ? meFullScore : Math.min(bidValue, meMaxBid)} Pt Bid!`}
                     </span>
                   </button>
                 </div>
@@ -578,21 +661,44 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
                     : 'LIVE SCOREBOARD'}
             </div>
 
-            {state.mode === 'ghost' && state.ghost && (
-              <div
-                style={{
-                  padding: '10px 12px',
-                  borderRadius: 12,
-                  background: 'var(--soft)',
-                  border: '1px solid var(--line)',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                }}
-              >
-                <span style={{ fontWeight: 750 }}>Recorded Ghost</span>
-                <strong>{state.ghost.score} pts</strong>
-              </div>
-            )}
+            {state.mode === 'ghost' && state.ghost && (() => {
+              const myScore = mePlayer?.score ?? 0;
+              const ghostScore = state.ghost.score ?? 0;
+              const delta = myScore - ghostScore;
+              const splitPct = Math.max(8, Math.min(92, 50 + Math.round((delta / 150) * 40)));
+              return (
+                <div
+                  style={{
+                    padding: '10px 12px',
+                    borderRadius: 12,
+                    background: 'var(--soft)',
+                    border: '1px solid var(--line)',
+                    display: 'grid',
+                    gap: 7,
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span style={{ fontWeight: 750 }}>{de ? 'Paket-Geist' : 'Recorded Ghost'}</span>
+                    <strong>{ghostScore} pts</strong>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', fontWeight: 800 }}>
+                    <span>{de ? 'Live-Zwischenzeit' : 'Live Split Delta'}</span>
+                    <span style={{ color: delta >= 0 ? '#26890c' : '#e21b3c' }}>
+                      {delta > 0 ? `+${delta} pts ahead` : delta < 0 ? `${delta} pts behind` : 'Dead even'}
+                    </span>
+                  </div>
+                  <div className="timer-track" style={{ height: 8 }}>
+                    <div
+                      className="timer-fill"
+                      style={{
+                        width: `${splitPct}%`,
+                        background: delta >= 0 ? '#26890c' : '#e21b3c',
+                      }}
+                    />
+                  </div>
+                </div>
+              );
+            })()}
 
             {(state.players || []).map((pl: any) => (
               <div
@@ -613,18 +719,24 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
                     <strong style={{ fontSize: '0.9rem' }}>{pl.name}</strong>
                     {pl.shield && <BrandIcon name="shield" size={14} />}
                   </div>
-                  <strong>{pl.score}</strong>
+                  <strong>{pl.score} pts</strong>
                 </div>
 
-                {(state.mode === 'duel' || activeRule === 'duel') && state.mode === 'duel' && (
-                  <div className="timer-track" style={{ height: 8 }}>
-                    <div
-                      className="timer-fill"
-                      style={{
-                        width: `${pl.hp}%`,
-                        background: pl.hp > 40 ? '#26890c' : '#e21b3c',
-                      }}
-                    />
+                {state.mode === 'duel' && (
+                  <div style={{ display: 'grid', gap: 4 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', fontWeight: 800 }}>
+                      <span className="muted">HP</span>
+                      <span style={{ color: pl.hp > 40 ? '#26890c' : '#e21b3c' }}>{pl.hp} / 100 HP</span>
+                    </div>
+                    <div className="timer-track" style={{ height: 8 }}>
+                      <div
+                        className="timer-fill"
+                        style={{
+                          width: `${pl.hp}%`,
+                          background: pl.hp > 40 ? '#26890c' : '#e21b3c',
+                        }}
+                      />
+                    </div>
                   </div>
                 )}
 
@@ -640,10 +752,10 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
 
           {/* Visual Tournament Knockout Bracket Tree */}
           {state.mode === 'tournament' && Array.isArray(state.bracket) && state.bracket.length > 0 && (
-            <section className="card" style={{ display: 'grid', gap: 10 }}>
+            <section className="card" style={{ display: 'grid', gap: 10, maxHeight: 350, overflowY: 'auto' }}>
               <div className="kicker">
                 <BrandIcon name="trophy" size={14} />
-                <span>KNOCKOUT BRACKET</span>
+                <span>{de ? 'TURNIERBAUM' : 'KNOCKOUT BRACKET'}</span>
               </div>
               {state.bracket.map((st: any) => (
                 <div key={st.stage} style={{ display: 'grid', gap: 6 }}>
@@ -653,6 +765,8 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
                   {st.pairs.map((pair: any, idx: number) => {
                     const pa = state.players.find((p: any) => p.slot === pair.a);
                     const pb = state.players.find((p: any) => p.slot === pair.b);
+                    const scoreA = typeof pair.aScore === 'number' ? pair.aScore : (pa?.stageScore ?? 0);
+                    const scoreB = typeof pair.bScore === 'number' ? pair.bScore : (pb?.stageScore ?? 0);
                     return (
                       <div
                         key={idx}
@@ -667,12 +781,12 @@ export const ArcadeStage: React.FC<ArcadeStageProps> = ({
                         }}
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: pair.winner === pair.a ? 800 : 600 }}>
-                          <span>{pa?.name || `P${pair.a}`}</span>
-                          <span>{pa?.stageScore ?? 0}</span>
+                          <span>{pa?.name || `P${pair.a}`} {pair.winner === pair.a ? '✓' : ''}</span>
+                          <span>{scoreA}</span>
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: pair.winner === pair.b ? 800 : 600 }}>
-                          <span>{pb?.name || `P${pair.b}`}</span>
-                          <span>{pb?.stageScore ?? 0}</span>
+                          <span>{pb?.name || `P${pair.b}`} {pair.winner === pair.b ? '✓' : ''}</span>
+                          <span>{scoreB}</span>
                         </div>
                       </div>
                     );

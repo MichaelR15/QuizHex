@@ -65,6 +65,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
   const [step, setStep] = useState<1 | 2 | 3>(initialWorld ? 3 : 1);
   const [tableMode, setTableMode] = useState<TablePlayersMode>('bots');
   const [world, setWorld] = useState<GuidedWorldId>(initialWorld || 'conquest');
+  const [worldPicked, setWorldPicked] = useState<boolean>(!!initialWorld);
   const [selectedPack, setSelectedPack] = useState<string>('mixed');
   const [showAllPacksModal, setShowAllPacksModal] = useState(false);
   const [packSearch, setPackSearch] = useState('');
@@ -72,6 +73,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
   useEffect(() => {
     if (initialWorld) {
       setWorld(initialWorld);
+      setWorldPicked(true);
       setStep(3);
       onClearInitialWorld?.();
     }
@@ -323,7 +325,8 @@ export const GamesView: React.FC<GamesViewProps> = ({
         solo: !hostLobby,
         interactivePack: iPack,
         interactiveKind: iKind,
-        interactiveCount: arenaPlaylist === 'custom' && arenaCount > 5 ? 5 : arenaCount,
+        interactiveCount: iKind === 'diagram' && arenaCount > 10 ? 10 : arenaCount,
+        interactiveBots: !hostLobby && tableMode === 'bots' ? 2 : 0,
       });
       return;
     }
@@ -373,9 +376,17 @@ export const GamesView: React.FC<GamesViewProps> = ({
     }
     if (world === 'arcade') {
       const m = ARCADE_MODES.find((x) => x.id === arcadeMode);
-      return `${m ? (de ? m.deTitle : m.title) : arcadeMode} · ${
-        arcadeMode === 'tournament' ? `${tournamentSize}-Player Bracket` : `${arcadeRounds} Rounds`
-      } · ${de ? currentPackMeta?.deTitle : currentPackMeta?.title}`;
+      const lenStr =
+        arcadeMode === 'tournament'
+          ? `${tournamentSize}-${de ? 'Spieler-Baum' : 'Player Bracket'}`
+          : arcadeMode === 'ghost'
+            ? de
+              ? '10 Sprint-Fragen'
+              : '10 Sprint Qs'
+            : `${arcadeRounds} ${de ? 'Runden' : 'Rounds'}`;
+      return `${m ? (de ? m.deTitle : m.title) : arcadeMode} · ${lenStr} · ${
+        de ? currentPackMeta?.deTitle : currentPackMeta?.title
+      }`;
     }
     if (world === 'interactive') {
       return `${arenaPlaylist.toUpperCase()} · ${arenaCount} ${de ? 'Rätsel' : 'Puzzles'}`;
@@ -398,6 +409,14 @@ export const GamesView: React.FC<GamesViewProps> = ({
     currentPackMeta,
     de,
   ]);
+
+  const effectiveTicketCrowd =
+    (world === 'arcade' && arcadeMode === 'ghost') ||
+    (world === 'classic' && classicVariant !== 'powerups')
+      ? de
+        ? 'Solo-Run'
+        : 'Solo Run'
+      : tableModeLabel;
 
   //Reusable Topic Picker Block for Step 3
   const renderTopicBlock = (stepNum: number) => (
@@ -451,7 +470,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
   return (
     <div style={{ display: 'grid', gap: 22 }}>
       {/* ── GUIDED JOURNEY HEADER & 3-STEP PROGRESS BAR ── */}
-      <section className="journey-banner" aria-label="Game Night Setup Journey">
+      <section className="journey-banner" aria-label={de ? 'Spielabend-Einrichtung' : 'Game Night Setup Journey'}>
         <div className="section-head">
           <div style={{ display: 'grid', gap: 4 }}>
             <div style={{ fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.12em', color: 'var(--spark)', textTransform: 'uppercase' }}>
@@ -486,7 +505,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
           )}
         </div>
 
-        <div className="journey-stepper" role="navigation" aria-label="Setup steps">
+        <div className="journey-stepper" role="navigation" aria-label={de ? 'Einrichtungsschritte' : 'Setup steps'}>
           <button
             type="button"
             className={`journey-step-pill ${step === 1 ? 'active' : 'done'}`}
@@ -520,7 +539,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
                 {de ? 'Schritt 2 · Welt' : 'Step 2 · Experience'}
               </div>
               <strong style={{ fontSize: '0.92rem' }}>
-                {step < 2
+                {!worldPicked && step <= 2
                   ? de
                     ? '4 Spielwelten'
                     : 'Choose Game World'
@@ -567,12 +586,22 @@ export const GamesView: React.FC<GamesViewProps> = ({
           >
             {/* Path 1: Battle AI Rivals */}
             <div
+              role="button"
+              tabIndex={0}
               className="journey-choice-card"
               style={{ '--crest': '#ba5941' } as React.CSSProperties}
               onClick={() => {
                 sfx.click();
                 setTableMode('bots');
                 setStep(2);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  sfx.click();
+                  setTableMode('bots');
+                  setStep(2);
+                }
               }}
             >
               <div className="journey-crest-top">
@@ -581,7 +610,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
                   <span>{de ? 'SOFORT SPIELBEREIT' : 'INSTANT ACTION'}</span>
                 </span>
                 <span className="muted" style={{ fontSize: '0.78rem', fontWeight: 800 }}>
-                  1 Player + Smart AI
+                  {de ? '1 Spieler + KI' : '1 Player + Smart AI'}
                 </span>
               </div>
               <div className="journey-card-body">
@@ -604,12 +633,22 @@ export const GamesView: React.FC<GamesViewProps> = ({
 
             {/* Path 2: Play With Friends */}
             <div
+              role="button"
+              tabIndex={0}
               className="journey-choice-card"
               style={{ '--crest': '#1368ce' } as React.CSSProperties}
               onClick={() => {
                 sfx.click();
                 setTableMode('friends');
                 setStep(2);
+              }}
+              onKeyDown={(e) => {
+                if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault();
+                  sfx.click();
+                  setTableMode('friends');
+                  setStep(2);
+                }
               }}
             >
               <div className="journey-crest-top">
@@ -618,7 +657,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
                   <span>{de ? 'GRUPPE' : 'GROUP NIGHT'}</span>
                 </span>
                 <span className="muted" style={{ fontSize: '0.78rem', fontWeight: 800 }}>
-                  2–20 Players · 1 PIN
+                  {de ? '2–20 Spieler · 1 PIN' : '2–20 Players · 1 PIN'}
                 </span>
               </div>
               <div className="journey-card-body">
@@ -664,14 +703,28 @@ export const GamesView: React.FC<GamesViewProps> = ({
 
             {/* Path 3: Solo Brain Run & Daily */}
             <div
+              role="button"
+              tabIndex={0}
               className="journey-choice-card"
               style={{ '--crest': '#d89e00' } as React.CSSProperties}
               onClick={() => {
                 sfx.click();
                 setTableMode('solo');
                 setWorld('classic');
+                setWorldPicked(true);
                 setClassicVariant('daily');
                 setStep(3);
+              }}
+              onKeyDown={(e) => {
+                if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault();
+                  sfx.click();
+                  setTableMode('solo');
+                  setWorld('classic');
+                  setWorldPicked(true);
+                  setClassicVariant('daily');
+                  setStep(3);
+                }
               }}
             >
               <div className="journey-crest-top">
@@ -680,7 +733,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
                   <span>{de ? 'SOLO & TAGESQUIZ' : 'DAILY & SOLO MASTERY'}</span>
                 </span>
                 <span className="muted" style={{ fontSize: '0.78rem', fontWeight: 800 }}>
-                  2–5 Min Runs
+                  {de ? '2–5 Min. Runden' : '2–5 Min Runs'}
                 </span>
               </div>
               <div className="journey-card-body">
@@ -749,6 +802,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
                   onClick={() => {
                     sfx.click();
                     setWorld(wId);
+                    setWorldPicked(true);
                     setStep(3);
                   }}
                 >
@@ -986,8 +1040,8 @@ export const GamesView: React.FC<GamesViewProps> = ({
                         <div style={{ display: 'flex', gap: 6 }}>
                           {(
                             [
-                              ['europe', de ? 'Europa (11)' : 'Europe (11)'],
-                              ['world', de ? 'Weltweit (9)' : 'World (9)'],
+                              ['europe', de ? 'Europa (10)' : 'Europe (10)'],
+                              ['world', de ? 'Weltweit (10)' : 'World (10)'],
                               ['fictional', de ? 'Königreiche (2)' : 'Kingdoms (2)'],
                             ] as const
                           ).map(([reg, lbl]) => (
@@ -1055,24 +1109,36 @@ export const GamesView: React.FC<GamesViewProps> = ({
                       </div>
 
                       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', paddingTop: 2 }}>
-                        <span className="muted" style={{ fontSize: '0.8rem', fontWeight: 750 }}>
-                          {de ? 'Kartengröße:' : 'Map Size:'}
-                        </span>
-                        {([2, 3, 4] as const).map((sc) => (
-                          <button
-                            key={sc}
-                            type="button"
-                            className={`v62-chip ${conquestScale === sc ? 'party-live' : ''}`}
-                            style={{ minHeight: 30, padding: '3px 9px' }}
-                            onClick={() => setConquestScale(sc)}
-                          >
-                            {sc === 2 ? 'Compact' : sc === 3 ? 'Standard' : 'Large'}
-                          </button>
-                        ))}
+                        {conquestPath !== 'editor' && (
+                          <>
+                            <span className="muted" style={{ fontSize: '0.8rem', fontWeight: 750 }}>
+                              {de ? 'Kartengröße:' : 'Map Size:'}
+                            </span>
+                            {([2, 3, 4] as const).map((sc) => (
+                              <button
+                                key={sc}
+                                type="button"
+                                className={`v62-chip ${conquestScale === sc ? 'party-live' : ''}`}
+                                style={{ minHeight: 30, padding: '3px 9px' }}
+                                onClick={() => setConquestScale(sc)}
+                              >
+                                {sc === 2
+                                  ? de
+                                    ? 'Kompakt'
+                                    : 'Compact'
+                                  : sc === 3
+                                    ? 'Standard'
+                                    : de
+                                      ? 'Groß'
+                                      : 'Large'}
+                              </button>
+                            ))}
+                          </>
+                        )}
 
                         {tableMode !== 'friends' && (
                           <>
-                            <span className="muted" style={{ fontSize: '0.8rem', fontWeight: 750, marginLeft: 6 }}>
+                            <span className="muted" style={{ fontSize: '0.8rem', fontWeight: 750, marginLeft: conquestPath !== 'editor' ? 6 : 0 }}>
                               {de ? 'Rivalen:' : 'AI Rivals:'}
                             </span>
                             {[1, 2, 3].map((b) => (
@@ -1229,7 +1295,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
                             className={`option-tile ${tournamentSize === sz ? 'selected' : ''}`}
                             onClick={() => setTournamentSize(sz)}
                           >
-                            <strong>{sz}-Player Knockout Bracket</strong>
+                            <strong>{`${sz}-${de ? 'Spieler K.-o.-Turnierbaum' : 'Player Knockout Bracket'}`}</strong>
                             <span className="muted" style={{ fontSize: '0.78rem' }}>
                               {sz === 4 ? 'Semifinals → Grand Final (6 Qs)' : 'Quarterfinals → Semis → Final (9 Qs)'}
                             </span>
@@ -1295,7 +1361,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
                 <aside className="briefing-preview-card">
                   <div className="kicker">
                     <BrandIcon name="target" size={14} />
-                    <span>438 VISUAL PUZZLES · 11 MECHANICS</span>
+                    <span>{de ? '438 VISUELLE RÄTSEL · 11 MECHANIKEN' : '438 VISUAL PUZZLES · 11 MECHANICS'}</span>
                   </div>
                   <div className="journey-art-stage" style={{ height: 175 }}>
                     <ThemedArt kind="interactive" palette={palette} paletteKey={paletteKey} alt="Interactive Arena" />
@@ -1386,7 +1452,17 @@ export const GamesView: React.FC<GamesViewProps> = ({
                             {cnt} {de ? 'Rätsel' : 'Puzzles'}
                           </strong>
                           <span className="muted" style={{ fontSize: '0.77rem' }}>
-                            {cnt === 5 ? '~2 min sprint' : cnt === 10 ? 'Standard run' : 'Full gauntlet'}
+                            {cnt === 5
+                              ? de
+                                ? '~2 Min. Sprint'
+                                : '~2 min sprint'
+                              : cnt === 10
+                                ? de
+                                  ? 'Standard-Runde'
+                                  : 'Standard run'
+                                : de
+                                  ? 'Volles Programm'
+                                  : 'Full gauntlet'}
                           </span>
                         </button>
                       ))}
@@ -1449,8 +1525,8 @@ export const GamesView: React.FC<GamesViewProps> = ({
                         [
                           ['powerups', de ? 'Klassisch + Joker & Wetten' : 'Classic + Power-Ups & Wagers', de ? 'Gegen Bots oder Freunde mit 50/50, 2x Boost & Raum-Chat.' : 'Full show with 50/50, 2x Boost, Wager rounds & live scoreboard.'],
                           ['daily', de ? 'Offizielles Tagesquiz (10 Fragen)' : 'Official Daily Quiz (10 Qs)', de ? 'Ein Versuch pro Tag für deine Serie & Tages-Bestenliste.' : 'Today’s 10 global questions to build your daily streak.'],
-                          ['blitz', de ? '10s Blitz-Sprint' : '10-Second Blitz Sprint', de ? 'Reiner Adrenalin-Test mit 10 Sekunden pro Frage.' : 'Fast-paced 10-second timer per question for extra speed bonus.'],
-                          ['practice', de ? 'Entspanntes Themen-Training' : 'Focused Topic Practice', de ? 'Sofortige Erklärungen nach jeder einzelnen Frage.' : 'Immediate answer explanations after every single question.'],
+                          ['blitz', de ? '10s Blitz-Sprint (Solo)' : '10-Second Blitz Sprint (Solo)', de ? 'Reiner Solo-Adrenalin-Test mit 10 Sekunden pro Frage.' : 'Solo speed sprint with a 10-second timer per question.'],
+                          ['practice', de ? 'Entspanntes Themen-Training (Solo)' : 'Focused Topic Practice (Solo)', de ? 'Sofortige Erklärungen nach jeder einzelnen Frage.' : 'Immediate answer explanations after every single question.'],
                         ] as const
                       ).map(([vId, title, desc]) => (
                         <button
@@ -1483,7 +1559,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
                   {de ? 'DEIN TISCH-TICKET · BEREIT ZUM START' : 'YOUR TABLE TICKET · READY TO LAUNCH'}
                 </span>
                 <strong style={{ fontSize: '1.14rem', fontFamily: 'Fredoka, sans-serif' }}>
-                  {tableModeLabel} · {de ? worldMeta[world].deTitle : worldMeta[world].title} · {ticketDetail}
+                  {effectiveTicketCrowd} · {de ? worldMeta[world].deTitle : worldMeta[world].title} · {ticketDetail}
                 </strong>
               </div>
 
